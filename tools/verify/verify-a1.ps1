@@ -703,7 +703,9 @@ if ($Steps -contains 'rc') {
     Save-GameLogs $Pyro 'run' 'rc-pyrotech-gametest'
     $r = Get-GameTestResult (Join-Path $Out 'rc-pyrotech-gametest-latest.log')
     $debug = Join-Path $Out 'rc-pyrotech-gametest-debug.log'
-    $fromJar = Select-String -Path $debug -Pattern ("Found valid mod file athenaeum-" + [regex]::Escape($ver) + "\.jar with \{athenaeum\}") -Quiet -ErrorAction SilentlyContinue
+    # fg.deobf loads the release candidate as its deobfuscated copy athenaeum-<ver>_mapped_official_1.20.1.jar
+    # (run 20261206-144511: the exact-name pattern missed it; test defect)
+    $fromJar = Select-String -Path $debug -Pattern ("Found valid mod file athenaeum-" + [regex]::Escape($ver) + "(_mapped_\S+)?\.jar with \{athenaeum\}") -Quiet -ErrorAction SilentlyContinue
     $fromDirs = Select-String -Path $debug -Pattern 'Athenaeum\\build\\(classes|resources)' -Quiet -ErrorAction SilentlyContinue
     $rc4 = Invoke-Gradle $Pyro 'rc-pyrotech-gametest-restart.log' @('-Dpyrotech.useMavenAthenaeum=true', 'runGameTestServer')
     Save-GameLogs $Pyro 'run' 'rc-pyrotech-gametest-restart'
@@ -791,6 +793,7 @@ if ($Steps -contains 'clean-server') {
         $proc = Start-Process -FilePath (Join-Path $env:JAVA_HOME 'bin\java.exe') -WorkingDirectory $dir -PassThru -WindowStyle Minimized `
             -ArgumentList '@user_jvm_args.txt', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/win_args.txt', 'nogui' `
             -RedirectStandardInput $stdin -RedirectStandardOutput (Join-Path $Out "clean-server-$name-console.log") -RedirectStandardError (Join-Path $Out "clean-server-$name-stderr.log")
+        $null = $proc.Handle   # keeps the handle so ExitCode is available after the process ends
         if (-not $proc.WaitForExit($StartupTimeoutSec * 1000)) { & taskkill.exe /PID $proc.Id /T /F | Out-Null }
         Save-GameLogs $csRoot $name "clean-server-$name"
         $latest = Join-Path $Out "clean-server-$name-latest.log"
