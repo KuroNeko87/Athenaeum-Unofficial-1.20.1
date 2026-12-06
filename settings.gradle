@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+    }
+    // The version is declared here (not in build.gradle) so this build script also works when
+    // Athenaeum is included as a subproject of ../Pyrotech (GRADLE_STRATEGY Option B).
+    plugins {
+        id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+}
+
+rootProject.name = 'athenaeum'

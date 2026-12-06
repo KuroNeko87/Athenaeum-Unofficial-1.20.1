@@ -1,0 +1,72 @@
+id,package,class,status,milestone,replacement,decision
+ATH-C-002,(root),ModAthenaeum,done,A1,Athenaeum,D-A01
+ATH-C-003,(root),ModAthenaeumConfig,done,A1,AthenaeumConfig,D-A01
+ATH-C-024,integration,IIntegrationPluginHandler,done,A1,IIntegrationPlugin,D-A04
+ATH-C-025,integration,IntegrationPluginHandlerRegistry,done,A1,IntegrationLoader,D-A04
+ATH-C-026,integration,SimplePluginHandler,done,A1,"IntegrationLoader.add(target, className)",D-A04
+ATH-C-027,integration.crafttweaker,IntegrationPluginHandler,replaced,A1,IntegrationLoader (consumer-owned CraftTweaker plugin),D-A07
+ATH-C-028,integration.crafttweaker,ModuleIntegration,replaced,A1,IntegrationLoader (consumer-owned CraftTweaker plugin),D-A07
+ATH-C-029,integration.crafttweaker,PluginDelegate,replaced,A1,IntegrationLoader (consumer-owned CraftTweaker plugin),D-A07
+ATH-C-030,integration.crafttweaker,PluginModDelegate,replaced,A1,IntegrationLoader (consumer-owned CraftTweaker plugin),D-A07
+ATH-C-039,integration.jei,IntegrationPluginHandler,replaced_native,A1,JEI @JeiPlugin discovery,D-A13
+ATH-C-040,integration.jei,PluginDelegate,replaced_native,A1,JEI @JeiPlugin discovery,D-A13
+ATH-C-063,inventory,IObservableFluidTank,done,A2,ObservableFluidTank.Listener,D-A20
+ATH-C-064,inventory,IObservableStackHandler,done,A2,ObservableItemHandler.Listener,D-A20
+ATH-C-068,inventory,LargeItemStackHandler,done,A2,api.inventory.LargeItemHandler + LargeStacks (CountLarge kept),D-A22
+ATH-C-069,inventory,LargeObservableStackHandler,done,A2,api.inventory.LargeItemHandler (observable),D-A22
+ATH-C-071,inventory,ObservableFluidTank,done,A2,api.inventory.ObservableFluidTank (also reports setFluid),D-A20
+ATH-C-072,inventory,ObservableStackHandler,done,A2,api.inventory.ObservableItemHandler,D-A20
+ATH-C-073,inventory,PredicateSlotItemHandler,replaced,A2,FilteredItemHandler + ItemFilter (menu Slot part: A8 GUI library),D-A22
+ATH-C-074,module,IFMLStateEventRoute,replaced_native,A1,Forge mod/event buses (lifecycle routing dropped),D-A05
+ATH-C-075,module,ModuleBase,done,A1,IModule + ModuleSpec (lifecycle hooks dropped),D-A05
+ATH-C-076,module,ModuleConstructor,replaced_native,A1,@Mod constructor + ModuleManager.create,D-A05
+ATH-C-077,module,ModuleEventRouter,replaced_native,A1,Forge mod/event buses (lifecycle routing dropped),D-A05
+ATH-C-078,module,ModuleManager,done,A1,ModuleManager + athenaeum:module_enabled recipe/loot conditions,D-A05
+ATH-C-079,module,ModuleRegistry,replaced_native,A1,ModuleManager (per-mod registry of modules),D-A05
+ATH-C-086,network.tile,ITileDataService,done,A2,api.blockentity.BlockEntitySync,D-A20
+ATH-C-087,network.tile,SCPacketTileData,done,A2,internal BlockEntityDataPacket (Athenaeum channel),D-A20
+ATH-C-088,network.tile,TileDataService,done,A2,"internal SyncTracker (per-level, explicit release: #8 fix)",D-A20
+ATH-C-089,network.tile,TileDataServiceContainer,replaced,A2,single Athenaeum channel; no per-mod service container,D-A20
+ATH-C-091,network.tile,TileDataTracker,done,A2,SyncedDataSet,D-A20
+ATH-C-095,network.tile.data,TileDataBoolean,done,A2,SyncedBoolean,D-A20
+ATH-C-097,network.tile.data,TileDataEnum,done,A2,SyncedEnum,D-A20
+ATH-C-098,network.tile.data,TileDataFloat,done,A2,SyncedFloat (epsilon),D-A20
+ATH-C-099,network.tile.data,TileDataFluidTank,done,A2,SyncedFluidTank,D-A20
+ATH-C-100,network.tile.data,TileDataInteger,done,A2,SyncedInt,D-A20
+ATH-C-101,network.tile.data,TileDataItemStack,done,A2,SyncedItemStack,D-A20
+ATH-C-102,network.tile.data,TileDataItemStackHandler,done,A2,SyncedItemHandler (per-slot deltas),D-A20
+ATH-C-103,network.tile.data,TileDataLargeItemStackHandler,done,A2,"SyncedItemHandler (count-safe: CountLarge NBT, varint wire)",D-A22
+ATH-C-104,network.tile.data,TileDataString,done,A2,SyncedString,D-A20
+ATH-C-105,network.tile.spi,ITileData,done,A2,ISyncedData,D-A20
+ATH-C-106,network.tile.spi,ITileDataContainer,done,A2,ISyncedDataHost,D-A20
+ATH-C-108,network.tile.spi,ITileDataFluidTank,replaced,A2,ObservableFluidTank + SyncedFluidTank,D-A20
+ATH-C-109,network.tile.spi,ITileDataItemStackHandler,replaced,A2,ObservableItemHandler + SyncedItemHandler,D-A20
+ATH-C-110,network.tile.spi,TileDataBase,done,A2,SyncedDataBase,D-A20
+ATH-C-111,network.tile.spi,TileEntityDataBase,done,A2,SyncedBlockEntity,D-A20
+ATH-C-140,registry,IRegistryEventHandler,replaced_native,A1,DeferredRegister / RegisterEvent,D-A06
+ATH-C-141,registry,Registry,done,A1,RegistryBundle (DeferredRegister/RegistryObject),D-A04
+ATH-C-142,registry,RegistryEventHandler,replaced_native,A1,DeferredRegister / RegisterEvent,D-A06
+ATH-C-143,registry,RegistryEventHandlerNoOp,replaced_native,A1,DeferredRegister / RegisterEvent,D-A06
+ATH-C-144,registry.strategy,IClientModelRegistrationStrategy,replaced_native,A1,JSON models / datagen,D-A06
+ATH-C-145,registry.strategy,IForgeRegistryEventRegistrationStrategy,replaced_native,A1,DeferredRegister,D-A06
+ATH-C-146,registry.strategy,ITileEntityRegistrationStrategy,replaced_native,A1,RegistryBundle.blockEntity,D-A06
+ATH-C-150,spi,BlockPartialBase,done,A1,PartialBlocks.properties(...),D-A13
+ATH-C-151,spi,IBlockColored,replaced_native,A1,RegisterColorHandlersEvent,D-A13
+ATH-C-152,spi,IBlockVariant,replaced_native,A1,StringRepresentable + flattened registry names (Pyrotech D-02),D-A13
+ATH-C-153,spi,IVariant,replaced_native,A1,StringRepresentable + flattened registry names (Pyrotech D-02),D-A13
+ATH-C-156,spi,TileEntityBase,done,A2,SyncedBlockEntity,D-A20
+ATH-C-041,interaction.api,InteractionBounds,done,A3,InteractionZone.Builder box/pixels (normalized; BLOCK/SLAB are one-line boxes),D-A31
+ATH-C-047,interaction.spi,IBlockInteractable,done,A3,api.interaction.Interactions.use (+ trace/pick),D-A27
+ATH-C-048,interaction.spi,IInteraction,done,A3,api.interaction.InteractionZone + Interaction (render hooks: A4),D-A27
+ATH-C-052,interaction.spi,ITileInteractable,done,A3,api.interaction.Interactable (+ InteractionLayout),D-A27
+ATH-C-053,interaction.spi,InteractionBase,done,A3,api.interaction.InteractionZone (sides/hands/types/priority),D-A27
+ATH-C-058,interaction.util,InteractionRayTraceData,done,A3,api.interaction.ZoneHit,D-A27
+ATH-C-059,interaction.util,InteractionRayTracer,done,A3,api.interaction.ZoneSpace + internal ZoneTracer/ZoneOrdering,D-A25
+ATH-C-055,interaction.spi,InteractionItemStack,done,A3+A4,api.interaction.ItemSlotInteraction (display hooks A4: display/textOffset),D-A27
+ATH-C-042,interaction.api,InteractionRenderers,done,A4,api.client.render.ZoneRenderers + internal.client.render.ItemSlotRenderer/GhostRenderTypes/GhostBuffers,D-A33
+ATH-C-043,interaction.api,Quaternion,done,A4,JOML Quaternionf inside api.render.Transform (copied out; never exposed),D-A33
+ATH-C-044,interaction.api,Transform,done,A4,api.render.Transform (immutable) + DisplayTransform,D-A33
+ATH-C-051,interaction.spi,IInteractionRenderer,done,A4,api.client.render.ZoneRenderer,D-A33
+ATH-C-057,interaction.spi,TESRInteractable,done,A4,api.client.render.InteractableRenderer (generic; register per type),D-A33
+ATH-C-188,util,ParticleHelper,done,A4,api.render.ProgressParticles,D-A33
+ATH-C-194,util,RenderHelper,in_progress,A4,vanilla ItemRenderer#renderStatic + Font#drawInBatch (item/text parts); fluid/model helpers with first consumers,D-A33

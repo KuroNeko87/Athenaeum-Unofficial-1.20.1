@@ -1,0 +1,1 @@
+{ "type": "athenaeum_testmod:cycle_x", "input": { "item": "minecraft:stick" }, "result": { "item": "minecraft:paper" }, "time": 10 }

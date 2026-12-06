@@ -1,0 +1,219 @@
+{
+ "classes_1.12": 201,
+ "classification": {
+  "Modernize": 97,
+  "Modernize (deferred)": 19,
+  "Preserve": 7,
+  "Remove": 41,
+  "Replace with native": 37
+ },
+ "classification_by_lines": {
+  "Modernize": 6854,
+  "Modernize (deferred)": 1253,
+  "Preserve": 428,
+  "Remove": 2879,
+  "Replace with native": 3665
+ },
+ "consumer_class_counts": {
+  "artisan_automation_1.12": 46,
+  "artisan_workstumps_1.12": 47,
+  "artisan_worktables_1.12": 45,
+  "artisan_worktables_1.16": 28,
+  "pyrotech": 96,
+  "watercan_1.12": 7
+ },
+ "consumer_file_usages": {
+  "artisan_automation_1.12": 103,
+  "artisan_workstumps_1.12": 96,
+  "artisan_worktables_1.12": 151,
+  "artisan_worktables_1.16": 84,
+  "pyrotech": 1187,
+  "watercan_1.12": 8
+ },
+ "only_in_1.16": [
+  "AthenaeumMod",
+  "AthenaeumModClientConfig",
+  "ConfigHelper",
+  "IMessage",
+  "IMessageHandler",
+  "JsonConfigHelper",
+  "KeyHelper",
+  "MessageReplyRunner",
+  "NetworkAPI",
+  "PathHelper",
+  "ReflectionHelper",
+  "ThreadedMessageReplyHandler",
+  "TileDataContainerBase",
+  "TileHelper"
+ ],
+ "public_methods_1.12": 657,
+ "pyrotech_closure_classes": 132,
+ "pyrotech_direct_classes": 96,
+ "pyrotech_methods_used": 255,
+ "stats": {
+  "1.12.2": {
+   "java_files": 201,
+   "lines": 16344
+  },
+  "1.14 (develop/1.14)": {
+   "java_files": 55,
+   "lines": 3722
+  },
+  "1.16.4": {
+   "java_files": 80,
+   "lines": 5871
+  }
+ },
+ "subsystem_rationale": {
+  "Base classes (TileEntityBase, BlockBase, ...)": "Modernize \u2013 BlockEntity/Block base classes.",
+  "Block property helpers": "Replace with native \u2013 BlockStateProperties / Property<T>.",
+  "CraftTweaker integration (MTLib helpers)": "Remove \u2013 MTLib-era action helpers have no 1.20 equivalent; CT 14 provides IRecipeManager/IRuntimeAction natively. Downstream mods implement their own managers.",
+  "GUI element library": "Modernize (deferred) \u2013 Container-GUI widgets used by Artisan Worktables/Automation (GUI mods); Pyrotech is GUI-less (only GuiHelper used, 1 file). Upstream already ported it to 1.16. Out of A1\u2013A7 scope; candidate optional athenaeum module when a GUI downstream port is authorized.",
+  "GameStages helper (Stages)": "Modernize \u2013 Generic stage-requirement value type + optional provider adapter (GameStages 1.20.1). Keeps Stages logic (and/or trees) used by Pyrotech & Artisan.",
+  "General-purpose utilities": "Mixed (per class) \u2013 Per-class decision; see method inventory.",
+  "Integration plugin loader": "Modernize \u2013 Optional-integration bootstrap keyed by mod id (ModList + reflective class load).",
+  "Interaction framework / click zones": "Modernize \u2013 Primary requirement (brief \u00a75). Rebuild on VoxelShape/AABB zones, server-authoritative Block#use/attack dispatch, RenderHighlightEvent + BER feedback.",
+  "Inventory & fluid abstractions": "Modernize \u2013 Ported in 1.14/1.16 (inventory.spi). Port to 1.20.1 IItemHandler/IFluidHandler.",
+  "Item-string parser": "Replace with native \u2013 ResourceLocation + Ingredient/TagKey codecs; meta parsing obsolete after flattening. Keep a legacy-string adapter for config migration only.",
+  "JEI integration helpers": "Modernize \u2013 Optional, generic JEI drawable/category helpers for in-world devices (only if used by consumers); isolated optional package.",
+  "Mod bootstrap/config": "Modernize \u2013 @Mod entry + ForgeConfigSpec.",
+  "Module management": "Modernize \u2013 Lightweight module/feature-toggle manager (config-gated, conditions for recipes/loot) without 1.12 lifecycle-routing; upstream dropped it in 1.16.",
+  "Packet base classes": "Replace with native \u2013 SimpleChannel message records/encoders. Thin adapter only.",
+  "Packet service": "Replace with native \u2013 Forge SimpleChannel. Keep a thin registration helper (as 1.16 network.spi.packet did).",
+  "Recipe infrastructure": "Modernize \u2013 1.12 content is small (CompoundIngredientPublic, IRecipeSingle(Fluid)Output, IngredientFluidStack). Modern Athenaeum recipe module adds generic codecs (FluidIngredient, counted/weighted outputs) + the inheritance engine (from util.RecipeHelper.inherit).",
+  "Reference data (EnumMaterial, colours)": "Modernize \u2013 Material table with Tier impls (flint, bone, modded metals) \u2013 data-driven where possible.",
+  "Registration utilities": "Replace with native \u2013 DeferredRegister/RegistryObject. Optional helper for model/blockstate datagen is out of scope; registration strategies removed.",
+  "Texture atlas packer (dev tool)": "Remove \u2013 Build-time tool, not runtime library.",
+  "Tile data sync": "Modernize \u2013 Already ported to 1.14/1.16 by upstream (network.spi.tile.*). Port forward to 1.20.1 BlockEntity update tags/packets.",
+  "Tile helpers": "Modernize \u2013 BlockEntity helpers.",
+  "ZenDoc annotations (CraftTweaker doc export)": "Replace with native \u2013 @ZenDoc* annotations + exporter that generated CraftTweaker docs. CraftTweaker 14 has native documentation annotations (@Document) and doc generation; downstream mods annotate their own managers."
+ },
+ "subsystems": {
+  "Base classes (TileEntityBase, BlockBase, ...)": {
+   "classes": 8,
+   "in_1.16": 0,
+   "lines": 237,
+   "pyrotech_closure": 5
+  },
+  "Block property helpers": {
+   "classes": 1,
+   "in_1.16": 0,
+   "lines": 46,
+   "pyrotech_closure": 0
+  },
+  "CraftTweaker integration (MTLib helpers)": {
+   "classes": 6,
+   "in_1.16": 0,
+   "lines": 1017,
+   "pyrotech_closure": 2
+  },
+  "GUI element library": {
+   "classes": 20,
+   "in_1.16": 18,
+   "lines": 1738,
+   "pyrotech_closure": 1
+  },
+  "GameStages helper (Stages)": {
+   "classes": 2,
+   "in_1.16": 0,
+   "lines": 167,
+   "pyrotech_closure": 2
+  },
+  "General-purpose utilities": {
+   "classes": 33,
+   "in_1.16": 5,
+   "lines": 2905,
+   "pyrotech_closure": 26
+  },
+  "Integration plugin loader": {
+   "classes": 9,
+   "in_1.16": 0,
+   "lines": 364,
+   "pyrotech_closure": 9
+  },
+  "Interaction framework / click zones": {
+   "classes": 19,
+   "in_1.16": 0,
+   "lines": 1793,
+   "pyrotech_closure": 19
+  },
+  "Inventory & fluid abstractions": {
+   "classes": 14,
+   "in_1.16": 14,
+   "lines": 898,
+   "pyrotech_closure": 10
+  },
+  "Item-string parser": {
+   "classes": 3,
+   "in_1.16": 0,
+   "lines": 226,
+   "pyrotech_closure": 3
+  },
+  "Mod bootstrap/config": {
+   "classes": 3,
+   "in_1.16": 0,
+   "lines": 87,
+   "pyrotech_closure": 2
+  },
+  "Module management": {
+   "classes": 6,
+   "in_1.16": 0,
+   "lines": 697,
+   "pyrotech_closure": 6
+  },
+  "Packet base classes": {
+   "classes": 3,
+   "in_1.16": 3,
+   "lines": 125,
+   "pyrotech_closure": 2
+  },
+  "Packet service": {
+   "classes": 6,
+   "in_1.16": 2,
+   "lines": 390,
+   "pyrotech_closure": 6
+  },
+  "Recipe infrastructure": {
+   "classes": 4,
+   "in_1.16": 0,
+   "lines": 122,
+   "pyrotech_closure": 3
+  },
+  "Reference data (EnumMaterial, colours)": {
+   "classes": 2,
+   "in_1.16": 0,
+   "lines": 128,
+   "pyrotech_closure": 2
+  },
+  "Registration utilities": {
+   "classes": 9,
+   "in_1.16": 0,
+   "lines": 687,
+   "pyrotech_closure": 7
+  },
+  "Texture atlas packer (dev tool)": {
+   "classes": 17,
+   "in_1.16": 0,
+   "lines": 1309,
+   "pyrotech_closure": 0
+  },
+  "Tile data sync": {
+   "classes": 27,
+   "in_1.16": 24,
+   "lines": 1713,
+   "pyrotech_closure": 22
+  },
+  "Tile helpers": {
+   "classes": 2,
+   "in_1.16": 0,
+   "lines": 29,
+   "pyrotech_closure": 0
+  },
+  "ZenDoc annotations (CraftTweaker doc export)": {
+   "classes": 7,
+   "in_1.16": 0,
+   "lines": 401,
+   "pyrotech_closure": 7
+  }
+ }
+}

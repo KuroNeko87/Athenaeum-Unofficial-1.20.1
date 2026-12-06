@@ -1,0 +1,9 @@
+{
+  "__comment": "Athenaeum lifecycle fixture: datapack REMOVAL of a vanilla campfire recipe (dev test mod only).",
+  "conditions": [ { "type": "forge:false" } ],
+  "type": "minecraft:campfire_cooking",
+  "ingredient": { "item": "minecraft:cod" },
+  "result": "minecraft:cooked_cod",
+  "experience": 0.35,
+  "cookingtime": 600
+}

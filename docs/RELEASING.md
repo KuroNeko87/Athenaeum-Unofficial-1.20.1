@@ -1,0 +1,61 @@
+# Building and releasing Athenaeum Unofficial
+
+Applies from 1.20.1-1.0.0 (A7.2, D-A57, D-A59). Versioning and compatibility: COMPATIBILITY.md.
+
+## 1. Toolchain (the documented build conditions)
+| Item | Value |
+|---|---|
+| JDK | 17 (Eclipse Temurin 17 recommended); Gradle itself runs on the JDK in `JAVA_HOME` |
+| Gradle | the wrapper in the repository (`gradle/wrapper/gradle-wrapper.properties`), never a local install |
+| ForgeGradle | `[6.0.24,6.2)` (settings.gradle) |
+| Minecraft / Forge / mappings | 1.20.1 / 47.3.0 / official 1.20.1 (gradle.properties) |
+| Network | Forge, Mojang, Maven Central (ASM for the build tooling only) and the optional-integration repositories listed in build.gradle; the first build downloads them into the Gradle cache |
+
+Nothing machine-specific is committed. To use a particular JDK without changing `JAVA_HOME`, put
+`org.gradle.java.home=<path to JDK 17>` in `%USERPROFILE%\.gradle\gradle.properties` (Windows) or
+`~/.gradle/gradle.properties`. The verification script sets `JAVA_HOME` from `-JavaHome`.
+
+## 2. Building
+```
+gradlew clean build              # library jar, sources and javadoc jars, every release check
+gradlew releaseArtifacts         # + build/release (distributables, SHA256SUMS, SHA512SUMS) and build/repo (Maven)
+```
+`build` runs: compilation of every source set, reobfuscation, `verifyReleaseJar` (no test mod, fixtures, scripts,
+optional-mod classes or nested jars; only Forge and Minecraft mandatory; licence files; SRG names),
+`verifyReleaseArtifacts` (sources jar, javadoc jar of the public tiers only, POM without dependencies, licence files),
+`licenseHeaderCheck` (Apache-2.0 modification notice on every distributed source file), `apiDocCheck` and
+`apiCompatCheck`.
+
+### 2.1 Release outputs
+| File | Content |
+|---|---|
+| `build/release/athenaeum-<version>.jar` | the distributable mod (reobfuscated) |
+| `build/release/athenaeum-<version>-sources.jar` | sources of the library (main source set only) |
+| `build/release/athenaeum-<version>-javadoc.jar` | javadoc of `api` and `integration` |
+| `build/release/athenaeum-<version>.pom` | Maven POM (no dependencies: Forge and Minecraft are provided by the platform) |
+| `build/release/SHA256SUMS`, `SHA512SUMS` | checksums of the four files above, computed from the files themselves |
+| `build/repo/com/kuroneko87/athenaeum/<version>/` | file-based Maven repository with the same artifacts and Gradle's per-file checksums |
+
+## 3. Reproducibility
+Every archive Gradle writes uses `preserveFileTimestamps = false` and `reproducibleFileOrder = true`, and the javadoc is
+generated with `-notimestamp`. The verify step `release` builds the bundle twice from `clean` and compares the files:
+- **byte-identical**: same SHA-256;
+- **normalized-equivalent**: different bytes, but the same entries with the same contents (only zip metadata such as
+  timestamps differs).
+
+Only byte-identical artifacts are described as reproducible. Results are recorded in TEST_MATRIX (step `release`) and
+in §5 below for the released version.
+
+## 4. Release procedure
+1. Version: `mod_version` in gradle.properties (`1.20.1-X.Y.Z`, candidates `-rc.N`). CHANGELOG section for the version.
+2. API: `gradlew apiCompatCheck` passes; at a major or minor release with additions, `gradlew apiBaseline` rewrites
+   `api/athenaeum-1.0.0.api` deliberately (commit it with the release).
+3. Run the verification (`tools/verify/verify-a1.ps1`; a release candidate gets the full regression, a version-only change
+   from a validated candidate gets `build,release` plus the production smoke test).
+4. `gradlew clean releaseArtifacts`; the files under `build/release` are the release.
+5. Follow docs/release/RELEASE_CHECKLIST.md (tagging and publication are the maintainer's actions).
+
+## 5. Release record
+| Version | Byte-identical | Normalized-equivalent only | Notes |
+|---|---|---|---|
+| 1.20.1-1.0.0-rc.1 | **all four files** (run 20261206-131656) | none | JDK 17.0.5, Gradle 8.8 wrapper. Checksums superseded: NOTICE and `mod_credits` changed afterwards (D-A61), so the rc.1 artifacts are rebuilt and re-recorded at the regression |

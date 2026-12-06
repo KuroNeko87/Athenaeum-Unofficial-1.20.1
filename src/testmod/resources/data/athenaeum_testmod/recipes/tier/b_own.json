@@ -1,0 +1,1 @@
+{ "type": "athenaeum_testmod:tier_b", "input": { "item": "minecraft:feather" }, "result": { "item": "minecraft:leather" }, "time": 70 }

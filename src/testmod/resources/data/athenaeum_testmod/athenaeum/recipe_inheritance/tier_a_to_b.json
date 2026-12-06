@@ -1,0 +1,1 @@
+{ "exclude": ["athenaeum_testmod:tier/a_excluded_source", "athenaeum_testmod:tier_a/tier/a_excluded_derived"] }

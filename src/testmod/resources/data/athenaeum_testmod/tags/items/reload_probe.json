@@ -1,0 +1,5 @@
+{
+  "__comment": "Athenaeum A2.2 fixture: filters must follow tag reloads. The lifecycle_extra pack adds minecraft:stick.",
+  "replace": false,
+  "values": [ "minecraft:apple" ]
+}

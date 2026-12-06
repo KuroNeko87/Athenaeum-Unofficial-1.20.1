@@ -1,0 +1,20 @@
+.gradle/
+.gradle-*/
+build/
+out/
+run/
+runs/
+*.iml
+.idea/
+.vscode/
+logs/
+libs/
+# extracted reference sources and downstream design-input clones (keep the zips)
+reference/*/
+downstream/
+__pycache__/
+# verification runs (logs, screenshots) stay local; the performance baseline is versioned (D-A51)
+/verification/*
+!/verification/perf-baseline.txt
+# pending commit message, consumed by tools/git/commit-pending.ps1
+.commitmsg

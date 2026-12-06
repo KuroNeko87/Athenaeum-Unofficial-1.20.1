@@ -1,0 +1,1 @@
+{ "type": "athenaeum_testmod:tier_a", "input": { "item": "minecraft:bone" }, "result": { "item": "minecraft:paper" }, "time": 10 }

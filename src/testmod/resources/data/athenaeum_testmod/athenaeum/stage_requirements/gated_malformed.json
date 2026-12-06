@@ -1,0 +1,1 @@
+{ "all_of": "athenaeum_test", "_comment": "expected malformed (A5.2 fixture): all_of must be a list" }

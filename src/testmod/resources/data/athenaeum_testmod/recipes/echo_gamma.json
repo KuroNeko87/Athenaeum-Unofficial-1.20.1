@@ -1,0 +1,6 @@
+{
+  "conditions": [ { "type": "athenaeum:module_enabled", "mod": "athenaeum_testmod", "module": "gamma" } ],
+  "type": "athenaeum_testmod:echo",
+  "input": { "item": "minecraft:stick" },
+  "result": { "item": "minecraft:lantern" }
+}

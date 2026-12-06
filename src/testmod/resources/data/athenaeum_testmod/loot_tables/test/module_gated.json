@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [ { "condition": "athenaeum:module_enabled", "mod": "athenaeum_testmod", "module": "alpha" } ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:stick" } ]
+    }
+  ]
+}

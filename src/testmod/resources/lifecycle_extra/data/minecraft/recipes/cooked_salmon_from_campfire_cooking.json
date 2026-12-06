@@ -1,0 +1,9 @@
+{
+  "__comment": "Athenaeum lifecycle fixture (opt-in pack): removal on reload.",
+  "conditions": [ { "type": "forge:false" } ],
+  "type": "minecraft:campfire_cooking",
+  "ingredient": { "item": "minecraft:salmon" },
+  "result": "minecraft:cooked_salmon",
+  "experience": 0.35,
+  "cookingtime": 600
+}

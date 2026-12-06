@@ -1,0 +1,775 @@
+id,class,package,method,static,abstract,returns,params,pyrotech_refs,downstream_refs,in_1.16,class_classification,status
+ATH-M-0001,ConfigChangedEventHandler,(root),onConfigChangedEvent,True,False,void,ConfigChangedEvent.OnConfigChangedEvent event,0,0,False,Remove,not_started
+ATH-M-0002,ContainerBase,gui,transferStackInSlot,False,False,ItemStack,"EntityPlayer player, int slotIndex",0,5,True,Modernize (deferred),not_started
+ATH-M-0003,ContainerBase,gui,<init>,False,False,,InventoryPlayer inventoryPlayer,0,0,False,Modernize (deferred),not_started
+ATH-M-0004,GuiContainerBase,gui,getFontRenderer,False,False,FontRenderer,,0,6,True,Modernize (deferred),not_started
+ATH-M-0005,GuiContainerBase,gui,getItemRender,False,False,RenderItem,,0,5,True,Modernize (deferred),not_started
+ATH-M-0006,GuiContainerBase,gui,handleMouseInput,False,False,void,,0,0,False,Modernize (deferred),not_started
+ATH-M-0007,GuiContainerBase,gui,guiContainerOffsetXGet,False,False,int,,0,2,True,Modernize (deferred),not_started
+ATH-M-0008,GuiContainerBase,gui,guiContainerOffsetYGet,False,False,int,,0,2,True,Modernize (deferred),not_started
+ATH-M-0009,GuiContainerBase,gui,isPointInRegion,False,False,boolean,"int rectX, int rectY, int rectWidth, int rectHeight, int pointX, int pointY",0,0,True,Modernize (deferred),not_started
+ATH-M-0010,GuiContainerBase,gui,drawScaledTexturedModalRectFromIcon,False,False,void,"int x, int y, TextureAtlasSprite icon, int width, int height",0,0,True,Modernize (deferred),not_started
+ATH-M-0011,GuiContainerBase,gui,drawScaledTexturedModalRectFromIconAnchorBottomLeft,False,False,void,"int x, int y, TextureAtlasSprite icon, int width, int height",0,0,True,Modernize (deferred),not_started
+ATH-M-0012,GuiContainerBase,gui,drawSizedModalRect,False,False,void,"int x1, int y1, int x2, int y2, Color color",0,0,False,Modernize (deferred),not_started
+ATH-M-0013,GuiContainerBase,gui,drawRotatedTexturedModalSquare,False,False,void,"int x, int y, int textureX, int textureY, int size, int rotation",0,0,True,Modernize (deferred),not_started
+ATH-M-0014,GuiContainerBase,gui,drawString,False,False,void,"String format, int x, int y",0,6,True,Modernize (deferred),not_started
+ATH-M-0015,GuiContainerBase,gui,drawString,False,False,void,"String format, int x, int y, int color",0,6,True,Modernize (deferred),not_started
+ATH-M-0016,GuiContainerBase,gui,getGuiLeft,False,False,int,,0,0,True,Modernize (deferred),not_started
+ATH-M-0017,GuiContainerBase,gui,getGuiTop,False,False,int,,0,0,True,Modernize (deferred),not_started
+ATH-M-0018,GuiContainerBase,gui,<init>,False,False,,"ContainerBase container, int width, int height",0,0,False,Modernize (deferred),not_started
+ATH-M-0019,GuiHandler,gui,getServerGuiElement,False,False,Object,"int ID, EntityPlayer player, World world, int x, int y, int z",0,0,False,Modernize (deferred),not_started
+ATH-M-0020,GuiHandler,gui,getClientGuiElement,False,False,Object,"int ID, EntityPlayer player, World world, int x, int y, int z",0,0,False,Modernize (deferred),not_started
+ATH-M-0021,GuiHelper,gui,drawModalRectWithCustomSizedTexture,True,False,void,"int x, int y, int z, float u, float v, int width, int height, float textureWidth, float textureHeight",0,8,True,Replace with native,not_started
+ATH-M-0022,GuiHelper,gui,drawStringOutlined,True,False,void,"String translateKey, int x, int y, FontRenderer fontRenderer, int textShadowColor",0,11,True,Replace with native,not_started
+ATH-M-0023,GuiHelper,gui,drawTexturedRect,True,False,void,"Minecraft minecraft, ResourceLocation texture, int x, int y, int width, int height, int zLevel, double u0, double v0, double u1, double v1",1,5,True,Replace with native,not_started
+ATH-M-0024,GuiHelper,gui,drawColoredRect,True,False,void,"BufferBuilder renderer, int x, int y, int width, int height, int red, int green, int blue, int alpha",0,0,True,Replace with native,not_started
+ATH-M-0025,GuiHelper,gui,drawDurabilityBar,True,False,void,"int xPosition, int yPosition, double durabilityPercentage, int color, int width",0,0,False,Replace with native,not_started
+ATH-M-0026,GuiHelper,gui,drawVerticalScaledTexturedModalRectFromIconAnchorBottomLeft,True,False,void,"int x, int y, float z, TextureAtlasSprite icon, int width, int height",1,0,True,Replace with native,not_started
+ATH-M-0027,GuiHelper,gui,drawScaledTexturedModalRectFromIconAnchorBottomLeft,True,False,void,"int x, int y, float z, TextureAtlasSprite icon, int width, int height",0,0,True,Replace with native,not_started
+ATH-M-0028,GuiHelper,gui,getFluidHeight,True,False,int,"int fluidAmount, int fluidCapacity, int displayHeight",0,0,True,Replace with native,not_started
+ATH-M-0029,GuiHelper,gui,getFluidHeightScalar,True,False,float,"int fluidAmount, int fluidCapacity, int displayHeight",0,0,True,Replace with native,not_started
+ATH-M-0030,GuiHelper,gui,getFluidY,True,False,int,"int fluidAmount, int fluidCapacity, int displayHeight, int offsetY",0,0,True,Replace with native,not_started
+ATH-M-0031,GuiHelper,gui,drawScaledTexturedModalRectFromIcon,True,False,void,"int x, int y, float z, TextureAtlasSprite icon, int width, int height",0,0,True,Replace with native,not_started
+ATH-M-0032,GuiHelper,gui,drawSizedModalRect,True,False,void,"int x1, int y1, int x2, int y2, float z, Color color",0,0,False,Replace with native,not_started
+ATH-M-0033,GuiHelper,gui,drawRotatedTexturedModalSquare,True,False,void,"int x, int y, float z, int textureX, int textureY, int size, int rotation",0,0,True,Replace with native,not_started
+ATH-M-0034,SlotMovable,gui,slotMove,False,False,void,"int positionX, int positionY",0,0,False,Modernize (deferred),not_started
+ATH-M-0035,SlotMovable,gui,slotMoveToOrigin,False,False,void,,0,0,False,Modernize (deferred),not_started
+ATH-M-0036,SlotMovable,gui,<init>,False,False,,"IInventory inventoryIn, int index, int xPosition, int yPosition",0,0,False,Modernize (deferred),not_started
+ATH-M-0037,Texture,gui,getResourceLocation,False,False,ResourceLocation,,0,0,True,Modernize (deferred),not_started
+ATH-M-0038,Texture,gui,getPositionX,False,False,int,,0,1,True,Modernize (deferred),not_started
+ATH-M-0039,Texture,gui,getPositionY,False,False,int,,0,1,True,Modernize (deferred),not_started
+ATH-M-0040,Texture,gui,getWidth,False,False,int,,0,3,True,Modernize (deferred),not_started
+ATH-M-0041,Texture,gui,getHeight,False,False,int,,0,2,True,Modernize (deferred),not_started
+ATH-M-0042,Texture,gui,<init>,False,False,,"ResourceLocation resourceLocation, int positionX, int positionY, int width, int height",0,34,False,Modernize (deferred),not_started
+ATH-M-0043,GuiElementBase,gui.element,drawBackgroundLayer,False,True,void,"float partialTicks, int mouseX, int mouseY",0,6,True,Modernize (deferred),not_started
+ATH-M-0044,GuiElementBase,gui.element,drawForegroundLayer,False,True,void,"int mouseX, int mouseY",0,8,True,Modernize (deferred),not_started
+ATH-M-0045,GuiElementBase,gui.element,handleMouseInput,False,False,void,,0,0,False,Modernize (deferred),not_started
+ATH-M-0046,GuiElementBase,gui.element,update,False,False,void,float partialTicks,0,0,True,Modernize (deferred),not_started
+ATH-M-0047,GuiElementBase,gui.element,elementIsVisible,False,False,boolean,"int mouseX, int mouseY",0,4,True,Modernize (deferred),not_started
+ATH-M-0048,GuiElementBase,gui.element,setVisible,False,False,void,boolean visible,0,0,True,Modernize (deferred),not_started
+ATH-M-0049,GuiElementBase,gui.element,elementIsMouseInside,False,False,boolean,"int mouseX, int mouseY",0,6,True,Modernize (deferred),not_started
+ATH-M-0050,GuiElementBase,gui.element,<init>,False,False,,"GuiContainerBase guiBase, int elementX, int elementY, int elementWidth, int elementHeight",0,0,False,Modernize (deferred),not_started
+ATH-M-0051,GuiElementFluidTankBase,gui.element,drawBackgroundLayer,False,False,void,"float partialTicks, int mouseX, int mouseY",0,0,True,Modernize (deferred),not_started
+ATH-M-0052,GuiElementFluidTankBase,gui.element,<init>,False,False,,"GuiContainerBase guiBase, int elementX, int elementY, int elementWidth, int elementHeight, FluidTank fluidTank",0,0,False,Modernize (deferred),not_started
+ATH-M-0053,GuiElementFluidTankHorizontal,gui.element,<init>,False,False,,"GuiContainerBase guiBase, FluidTank fluidTank, int elementX, int elementY, int elementWidth, int elementHeight",0,0,False,Modernize (deferred),not_started
+ATH-M-0054,GuiElementFluidTankVertical,gui.element,<init>,False,False,,"GuiContainerBase guiBase, FluidTank fluidTank, int elementX, int elementY, int elementWidth, int elementHeight",0,0,False,Modernize (deferred),not_started
+ATH-M-0055,GuiElementItemStack,gui.element,drawBackgroundLayer,False,False,void,"float partialTicks, int mouseX, int mouseY",0,0,True,Modernize (deferred),not_started
+ATH-M-0056,GuiElementItemStack,gui.element,drawForegroundLayer,False,False,void,"int mouseX, int mouseY",0,0,True,Modernize (deferred),not_started
+ATH-M-0057,GuiElementItemStack,gui.element,tooltipTextGet,False,False,List<String>,List<String> tooltip,0,0,True,Modernize (deferred),not_started
+ATH-M-0058,GuiElementItemStack,gui.element,<init>,False,False,,"Supplier<ItemStack> itemStackSupplier, float alpha, GuiContainerBase guiBase, int elementX, int elementY",0,0,False,Modernize (deferred),not_started
+ATH-M-0059,GuiElementTextureBase,gui.element,<init>,False,False,,"GuiContainerBase guiBase, int elementX, int elementY, int elementWidth, int elementHeight, Texture[] textures",0,0,False,Modernize (deferred),not_started
+ATH-M-0060,GuiElementTextureButtonBase,gui.element,elementClicked,False,False,void,"int mouseX, int mouseY, int mouseButton",0,14,True,Modernize (deferred),not_started
+ATH-M-0061,GuiElementTextureButtonBase,gui.element,<init>,False,False,,"GuiContainerBase guiBase, Texture[] textures, int elementX, int elementY, int elementWidth, int elementHeight",0,0,False,Modernize (deferred),not_started
+ATH-M-0062,GuiElementTextureRectangle,gui.element,drawBackgroundLayer,False,False,void,"float partialTicks, int mouseX, int mouseY",0,9,True,Modernize (deferred),not_started
+ATH-M-0063,GuiElementTextureRectangle,gui.element,drawForegroundLayer,False,False,void,"int mouseX, int mouseY",0,4,True,Modernize (deferred),not_started
+ATH-M-0064,GuiElementTextureRectangle,gui.element,<init>,False,False,,"GuiContainerBase guiBase, Texture texture, int elementX, int elementY, int elementWidth, int elementHeight",0,6,False,Modernize (deferred),not_started
+ATH-M-0065,GuiElementTextureRectangle,gui.element,<init>,False,False,,"GuiContainerBase guiBase, Texture[] textures, int elementX, int elementY, int elementWidth, int elementHeight",0,6,False,Modernize (deferred),not_started
+ATH-M-0066,GuiElementTiledTextureAtlasSpriteBase,gui.element,drawBackgroundLayer,False,False,void,"float partialTicks, int mouseX, int mouseY",0,0,True,Modernize (deferred),not_started
+ATH-M-0067,GuiElementTiledTextureAtlasSpriteBase,gui.element,drawForegroundLayer,False,False,void,"int mouseX, int mouseY",0,0,True,Modernize (deferred),not_started
+ATH-M-0068,GuiElementTiledTextureAtlasSpriteBase,gui.element,<init>,False,False,,"GuiContainerBase guiBase, int elementX, int elementY, int elementWidth, int elementHeight",0,0,False,Modernize (deferred),not_started
+ATH-M-0069,GuiElementTitle,gui.element,drawBackgroundLayer,False,False,void,"float partialTicks, int mouseX, int mouseY",0,0,True,Modernize (deferred),not_started
+ATH-M-0070,GuiElementTitle,gui.element,drawForegroundLayer,False,False,void,"int mouseX, int mouseY",0,0,True,Modernize (deferred),not_started
+ATH-M-0071,GuiElementTitle,gui.element,<init>,False,False,,"GuiContainerBase guiBase, String titleKey, int elementX, int elementY",0,6,False,Modernize (deferred),not_started
+ATH-M-0072,IntegrationPluginHandlerRegistry,integration,registerIntegrationHandler,False,False,void,"String modId, String handler",0,0,False,Modernize,not_started
+ATH-M-0073,IntegrationPluginHandlerRegistry,integration,initializeIntegrationHandlers,False,False,void,,0,0,False,Modernize,not_started
+ATH-M-0074,IntegrationPluginHandlerRegistry,integration,registerIntegrationPlugins,False,False,void,"Map<String, Set<String>> plugins",0,0,False,Modernize,not_started
+ATH-M-0075,IntegrationPluginHandlerRegistry,integration,<init>,False,False,,"String modId, ModuleRegistry moduleRegistry",0,0,False,Modernize,not_started
+ATH-M-0076,SimplePluginHandler,integration,execute,False,False,void,String plugin,0,0,False,Modernize,not_started
+ATH-M-0077,IntegrationPluginHandler,integration.crafttweaker,execute,False,False,void,String plugin,0,0,False,Modernize,not_started
+ATH-M-0078,IntegrationPluginHandler,integration.crafttweaker,getModuleClass,False,False,Class<? extends ModuleBase>,,0,0,False,Modernize,not_started
+ATH-M-0079,ModuleIntegration,integration.crafttweaker,onPreInitializationEvent,False,False,void,FMLPreInitializationEvent event,0,0,False,Modernize,not_started
+ATH-M-0080,ModuleIntegration,integration.crafttweaker,onPostInitializationEvent,False,False,void,FMLPostInitializationEvent event,0,0,False,Modernize,not_started
+ATH-M-0081,ModuleIntegration,integration.crafttweaker,<init>,False,False,,,0,0,False,Modernize,not_started
+ATH-M-0082,PluginDelegate,integration.crafttweaker,addAddition,True,False,void,"String modId, IAction action",0,0,False,Modernize,not_started
+ATH-M-0083,PluginDelegate,integration.crafttweaker,addRemoval,True,False,void,"String modId, IAction action",0,0,False,Modernize,not_started
+ATH-M-0084,CTInputHelper,integration.crafttweaker.mtlib.helpers,isABlock,True,False,boolean,IItemStack block,0,0,False,Replace with native,not_started
+ATH-M-0085,CTInputHelper,integration.crafttweaker.mtlib.helpers,getMultiDimensionalArray,True,False,T[][],"Class<T> clazz, T[] array, int height, int width",0,0,False,Replace with native,not_started
+ATH-M-0086,CTInputHelper,integration.crafttweaker.mtlib.helpers,toStacks,True,False,IItemStack[],IIngredient[] ingredients,0,0,False,Replace with native,not_started
+ATH-M-0087,CTInputHelper,integration.crafttweaker.mtlib.helpers,isABlock,True,False,boolean,ItemStack block,0,0,False,Replace with native,not_started
+ATH-M-0088,CTInputHelper,integration.crafttweaker.mtlib.helpers,toStack,True,False,ItemStack,IItemStack iStack,6,2,False,Replace with native,not_started
+ATH-M-0089,CTInputHelper,integration.crafttweaker.mtlib.helpers,toIngredient,True,False,IIngredient,ItemStack stack,7,3,False,Replace with native,not_started
+ATH-M-0090,CTInputHelper,integration.crafttweaker.mtlib.helpers,toIngredient,True,False,IIngredient,FluidStack stack,7,3,False,Replace with native,not_started
+ATH-M-0091,CTInputHelper,integration.crafttweaker.mtlib.helpers,toIItemStack,True,False,IItemStack,ItemStack stack,0,3,False,Replace with native,not_started
+ATH-M-0092,CTInputHelper,integration.crafttweaker.mtlib.helpers,toILiquidStack,True,False,ILiquidStack,FluidStack stack,0,0,False,Replace with native,not_started
+ATH-M-0093,CTInputHelper,integration.crafttweaker.mtlib.helpers,toStacks,True,False,ItemStack[],IItemStack[] iStack,0,0,False,Replace with native,not_started
+ATH-M-0094,CTInputHelper,integration.crafttweaker.mtlib.helpers,toObject,True,False,Object,IIngredient iStack,0,0,False,Replace with native,not_started
+ATH-M-0095,CTInputHelper,integration.crafttweaker.mtlib.helpers,toObjects,True,False,Object[],IIngredient[] ingredient,0,0,False,Replace with native,not_started
+ATH-M-0096,CTInputHelper,integration.crafttweaker.mtlib.helpers,toString,True,False,String,IOreDictEntry entry,3,0,False,Replace with native,not_started
+ATH-M-0097,CTInputHelper,integration.crafttweaker.mtlib.helpers,toFluid,True,False,FluidStack,ILiquidStack iStack,1,1,False,Replace with native,not_started
+ATH-M-0098,CTInputHelper,integration.crafttweaker.mtlib.helpers,getFluid,True,False,Fluid,ILiquidStack iStack,0,0,False,Replace with native,not_started
+ATH-M-0099,CTInputHelper,integration.crafttweaker.mtlib.helpers,toFluids,True,False,FluidStack[],ILiquidStack[] iStack,0,0,False,Replace with native,not_started
+ATH-M-0100,CTInputHelper,integration.crafttweaker.mtlib.helpers,toShapedObjects,True,False,Object[],IIngredient[][] ingredients,0,0,False,Replace with native,not_started
+ATH-M-0101,CTInputHelper,integration.crafttweaker.mtlib.helpers,toNonNullList,True,False,NonNullList<R>,R[] items,0,0,False,Replace with native,not_started
+ATH-M-0102,CTInputHelper,integration.crafttweaker.mtlib.helpers,toIngredient,True,False,Ingredient,IIngredient ingredient,7,3,False,Replace with native,not_started
+ATH-M-0103,CTInputHelper,integration.crafttweaker.mtlib.helpers,toIngredientMatrix,True,False,Ingredient[][],IIngredient[][] ingredients,0,0,False,Replace with native,not_started
+ATH-M-0104,CTInputHelper,integration.crafttweaker.mtlib.helpers,toIngredientArray,True,False,Ingredient[],IIngredient[] ingredients,1,0,False,Replace with native,not_started
+ATH-M-0105,CTInputHelper,integration.crafttweaker.mtlib.helpers,getMatchingStacks,True,False,List<ItemStack>,"List<ItemStack> itemStackList, int amount, List<ItemStack> result",0,2,False,Replace with native,not_started
+ATH-M-0106,CTInputHelper,integration.crafttweaker.mtlib.helpers,getMatchingStacks,True,False,List<ItemStack>,"IIngredient ingredient, List<ItemStack> result",0,2,False,Replace with native,not_started
+ATH-M-0107,CTInputHelper,integration.crafttweaker.mtlib.helpers,getAmount,False,False,int,,0,6,False,Replace with native,not_started
+ATH-M-0108,CTInputHelper,integration.crafttweaker.mtlib.helpers,getMatchingStacks,False,False,ItemStack[],,0,2,False,Replace with native,not_started
+ATH-M-0109,CTInputHelper,integration.crafttweaker.mtlib.helpers,apply,False,False,boolean,ItemStack itemStack,14,0,False,Replace with native,not_started
+ATH-M-0110,CTLogHelper,integration.crafttweaker.mtlib.helpers,logPrinted,True,False,void,IPlayer player,0,0,False,Replace with native,not_started
+ATH-M-0111,CTLogHelper,integration.crafttweaker.mtlib.helpers,log,True,False,void,"IPlayer player, String message",0,0,False,Replace with native,not_started
+ATH-M-0112,CTLogHelper,integration.crafttweaker.mtlib.helpers,print,True,False,void,String string,0,0,False,Replace with native,not_started
+ATH-M-0113,CTLogHelper,integration.crafttweaker.mtlib.helpers,logError,True,False,void,String message,2,27,False,Replace with native,not_started
+ATH-M-0114,CTLogHelper,integration.crafttweaker.mtlib.helpers,logError,True,False,void,"String message, Throwable exception",2,27,False,Replace with native,not_started
+ATH-M-0115,CTLogHelper,integration.crafttweaker.mtlib.helpers,logErrorFromZenMethod,True,False,void,String message,1,8,False,Replace with native,not_started
+ATH-M-0116,CTLogHelper,integration.crafttweaker.mtlib.helpers,logWarning,True,False,void,String message,0,2,False,Replace with native,not_started
+ATH-M-0117,CTLogHelper,integration.crafttweaker.mtlib.helpers,logInfo,True,False,void,String message,0,1,False,Replace with native,not_started
+ATH-M-0118,CTLogHelper,integration.crafttweaker.mtlib.helpers,getStackDescription,True,False,String,Object object,6,1,False,Replace with native,not_started
+ATH-M-0119,CTLogHelper,integration.crafttweaker.mtlib.helpers,getStackDescription,True,False,String,IIngredient stack,6,1,False,Replace with native,not_started
+ATH-M-0120,CTLogHelper,integration.crafttweaker.mtlib.helpers,getStackDescription,True,False,String,FluidStack stack,6,1,False,Replace with native,not_started
+ATH-M-0121,CTLogHelper,integration.crafttweaker.mtlib.helpers,getListDescription,True,False,String,List<?> objects,0,0,False,Replace with native,not_started
+ATH-M-0122,CTLogHelper,integration.crafttweaker.mtlib.helpers,getCraftingDescription,True,False,String,IRecipe recipe,0,0,False,Replace with native,not_started
+ATH-M-0123,CTLogHelper,integration.crafttweaker.mtlib.helpers,getCraftingDescription,True,False,String,ShapelessOreRecipe recipe,0,0,False,Replace with native,not_started
+ATH-M-0124,CTLogHelper,integration.crafttweaker.mtlib.helpers,getCraftingDescription,True,False,String,ShapelessRecipes recipe,0,0,False,Replace with native,not_started
+ATH-M-0125,CTLogHelper,integration.crafttweaker.mtlib.helpers,getCraftingDescription,True,False,String,ShapedOreRecipe recipe,0,0,False,Replace with native,not_started
+ATH-M-0126,CTLogHelper,integration.crafttweaker.mtlib.helpers,getCraftingDescription,True,False,String,ShapedRecipes recipe,0,0,False,Replace with native,not_started
+ATH-M-0127,CTReflectionHelper,integration.crafttweaker.mtlib.helpers,getInstance,True,False,T,"Constructor<T> constructor, Object... arguments",0,0,False,Remove,not_started
+ATH-M-0128,CTReflectionHelper,integration.crafttweaker.mtlib.helpers,getConstructor,True,False,Constructor<?>,"final String className, final Class<?>... argumentTypes",0,0,False,Remove,not_started
+ATH-M-0129,CTReflectionHelper,integration.crafttweaker.mtlib.helpers,getConstructor,True,False,Constructor<T>,"Class<T> clazz, Class<?>... types",0,0,False,Remove,not_started
+ATH-M-0130,CTReflectionHelper,integration.crafttweaker.mtlib.helpers,getObject,True,False,T,"Object object, String... fieldNames",0,0,False,Remove,not_started
+ATH-M-0131,CTReflectionHelper,integration.crafttweaker.mtlib.helpers,getFinalObject,True,False,T,"Object object, String... fieldNames",0,0,False,Remove,not_started
+ATH-M-0132,CTReflectionHelper,integration.crafttweaker.mtlib.helpers,getStaticObject,True,False,T,"Class<?> clazz, String... fieldNames",0,0,False,Remove,not_started
+ATH-M-0133,CTReflectionHelper,integration.crafttweaker.mtlib.helpers,getStaticObject,True,False,T,"String className, String... fieldNames",0,0,False,Remove,not_started
+ATH-M-0134,CTReflectionHelper,integration.crafttweaker.mtlib.helpers,setPrivateValue,True,False,void,"Class cls, Object o, String field, Object var",0,0,False,Remove,not_started
+ATH-M-0135,CTStackHelper,integration.crafttweaker.mtlib.helpers,areEqual,True,False,boolean,"ItemStack stack1, ItemStack stack2",0,0,False,Remove,not_started
+ATH-M-0136,CTStackHelper,integration.crafttweaker.mtlib.helpers,areEqual,True,False,boolean,"FluidStack stack1, FluidStack stack2",0,0,False,Remove,not_started
+ATH-M-0137,CTStackHelper,integration.crafttweaker.mtlib.helpers,areEqualOrNull,True,False,boolean,"ItemStack stack1, ItemStack stack2",0,0,False,Remove,not_started
+ATH-M-0138,CTStackHelper,integration.crafttweaker.mtlib.helpers,areEqualOrNull,True,False,boolean,"FluidStack stack1, FluidStack stack2",0,0,False,Remove,not_started
+ATH-M-0139,CTStackHelper,integration.crafttweaker.mtlib.helpers,matches,True,False,boolean,"IIngredient ingredient, IItemStack itemStack",0,0,False,Remove,not_started
+ATH-M-0140,CTStackHelper,integration.crafttweaker.mtlib.helpers,matches,True,False,boolean,"IIngredient ingredient, IItemStack[] itemStack",0,0,False,Remove,not_started
+ATH-M-0141,CTStackHelper,integration.crafttweaker.mtlib.helpers,matches,True,False,boolean,"IIngredient ingredient, ILiquidStack liquidStack",0,0,False,Remove,not_started
+ATH-M-0142,CTStringHelper,integration.crafttweaker.mtlib.helpers,toLowerCase,True,False,List<String>,List<String> stringList,0,0,False,Remove,not_started
+ATH-M-0143,CTStringHelper,integration.crafttweaker.mtlib.helpers,join,True,False,String,"Collection<String> list, String conjunction",0,0,False,Remove,not_started
+ATH-M-0144,CTStringHelper,integration.crafttweaker.mtlib.helpers,wildcardToRegex,True,False,String,String expression,0,0,False,Remove,not_started
+ATH-M-0145,BaseUndoable,integration.crafttweaker.mtlib.utils,describe,False,False,String,,0,0,False,Remove,not_started
+ATH-M-0146,BaseUndoable,integration.crafttweaker.mtlib.utils,equals,False,False,boolean,Object obj,0,0,False,Remove,not_started
+ATH-M-0147,BaseUndoable,integration.crafttweaker.mtlib.utils,hashCode,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0148,BaseUndoable,integration.crafttweaker.mtlib.utils,<init>,False,False,,String name,0,0,False,Remove,not_started
+ATH-M-0149,GameStages,integration.gamestages,allowed,True,False,boolean,"EntityPlayer player, Stages stages",4,0,False,Modernize,not_started
+ATH-M-0150,Stages,integration.gamestages,getMode,False,False,Mode,,0,0,False,Modernize,not_started
+ATH-M-0151,Stages,integration.gamestages,getList,False,False,List<Object>,,0,0,False,Modernize,not_started
+ATH-M-0152,Stages,integration.gamestages,allowed,False,False,boolean,Collection<String> playerStages,4,0,False,Modernize,not_started
+ATH-M-0153,Stages,integration.gamestages,and,True,False,Stages,Object[] stages,4,0,False,Modernize,not_started
+ATH-M-0154,Stages,integration.gamestages,or,True,False,Stages,Object[] stages,4,0,False,Modernize,not_started
+ATH-M-0155,Stages,integration.gamestages,not,True,False,Stages,String stage,4,0,False,Modernize,not_started
+ATH-M-0156,Stages,integration.gamestages,not,True,False,Stages,Stages stages,4,0,False,Modernize,not_started
+ATH-M-0157,IntegrationPluginHandler,integration.jei,execute,False,False,void,String pluginClass,0,0,False,Modernize,not_started
+ATH-M-0158,PluginDelegate,integration.jei,registerPlugin,True,False,void,IModPlugin plugin,0,0,False,Modernize,not_started
+ATH-M-0159,PluginDelegate,integration.jei,registerItemSubtypes,False,False,void,ISubtypeRegistry subtypeRegistry,0,0,False,Modernize,not_started
+ATH-M-0160,PluginDelegate,integration.jei,registerIngredients,False,False,void,IModIngredientRegistration registry,0,0,False,Modernize,not_started
+ATH-M-0161,PluginDelegate,integration.jei,registerCategories,False,False,void,IRecipeCategoryRegistration registry,0,0,False,Modernize,not_started
+ATH-M-0162,PluginDelegate,integration.jei,register,False,False,void,IModRegistry registry,0,0,False,Modernize,not_started
+ATH-M-0163,PluginDelegate,integration.jei,onRuntimeAvailable,False,False,void,IJeiRuntime jeiRuntime,0,0,False,Modernize,not_started
+ATH-M-0164,InteractionRenderers,interaction.api,renderSolidPass,False,False,void,"IInteractionItemStack interaction, World world, RenderItem renderItem, BlockPos pos, IBlockState blockState, float partialTicks",9,0,False,Modernize,not_started
+ATH-M-0165,InteractionRenderers,interaction.api,renderSolidPassText,False,False,void,"IInteractionItemStack interaction, World world, FontRenderer fontRenderer, int yaw, Vec3d offset, BlockPos pos, IBlockState blockState, float partialTicks",9,0,False,Modernize,not_started
+ATH-M-0166,InteractionRenderers,interaction.api,renderAdditivePass,False,False,boolean,"IInteractionItemStack interaction, World world, RenderItem renderItem, EnumFacing hitSide, Vec3d hitVec, BlockPos hitPos, IBlockState blockState, ItemStack heldItemMainHand, float partialTicks",9,0,False,Modernize,not_started
+ATH-M-0167,InteractionRenderers,interaction.api,renderItemModel,True,False,void,"RenderItem renderItem, ItemStack itemStack, Transform transform",5,0,False,Modernize,not_started
+ATH-M-0168,InteractionRenderers,interaction.api,renderItemCount,True,False,void,"FontRenderer fontRenderer, int yaw, ItemStack itemStack, Transform transform, Vec3d offset",3,0,False,Modernize,not_started
+ATH-M-0169,InteractionRenderers,interaction.api,renderItemModelCustom,True,False,void,"RenderItem renderItem, ItemStack itemStack, Transform transform",12,0,False,Modernize,not_started
+ATH-M-0170,InteractionRenderers,interaction.api,setupAdditiveGLState,True,False,void,,13,0,False,Modernize,not_started
+ATH-M-0171,InteractionRenderers,interaction.api,cleanupAdditiveGLState,True,False,void,,13,0,False,Modernize,not_started
+ATH-M-0172,InteractionRenderers,interaction.api,setupItemTransforms,True,False,void,Transform transform,6,0,False,Modernize,not_started
+ATH-M-0173,InteractionRenderers,interaction.api,renderItemCount,True,False,void,"FontRenderer fontRenderer, int yaw, int count, Vec3d offset",3,0,False,Modernize,not_started
+ATH-M-0174,Quaternion,interaction.api,setFromAxisAngle,False,False,Quaternion,"float x, float y, float z, float angle",0,0,False,Modernize,not_started
+ATH-M-0175,Quaternion,interaction.api,multLocal,False,False,Quaternion,Quaternion q1,0,0,False,Modernize,not_started
+ATH-M-0176,Quaternion,interaction.api,mult,False,False,Quaternion,"Quaternion q1, Quaternion res",0,0,False,Modernize,not_started
+ATH-M-0177,Quaternion,interaction.api,<init>,False,False,,,1,0,False,Modernize,not_started
+ATH-M-0178,Quaternion,interaction.api,<init>,False,False,,Quaternion rotation,1,0,False,Modernize,not_started
+ATH-M-0179,Transform,interaction.api,translate,True,False,Vec3d,,49,2,False,Modernize,not_started
+ATH-M-0180,Transform,interaction.api,translate,True,False,Vec3d,"double x, double y, double z",49,2,False,Modernize,not_started
+ATH-M-0181,Transform,interaction.api,rotate,True,False,Quaternion,,54,6,False,Modernize,not_started
+ATH-M-0182,Transform,interaction.api,rotate,True,False,Quaternion,Quaternion[] rotations,54,6,False,Modernize,not_started
+ATH-M-0183,Transform,interaction.api,rotate,True,False,Quaternion,"double x, double y, double z, double angle",54,6,False,Modernize,not_started
+ATH-M-0184,Transform,interaction.api,scale,True,False,Vec3d,,41,2,False,Modernize,not_started
+ATH-M-0185,Transform,interaction.api,scale,True,False,Vec3d,"double x, double y, double z",41,2,False,Modernize,not_started
+ATH-M-0186,Transform,interaction.api,<init>,False,False,,"Vec3d translation, Quaternion rotation, Vec3d scale",39,2,False,Modernize,not_started
+ATH-M-0187,InteractionMouseScrollEventHandler,interaction.event,on,False,False,void,MouseEvent event,0,0,False,Modernize,not_started
+ATH-M-0188,InteractionMouseScrollEventHandler,interaction.event,<init>,False,False,,IPacketService packetService,1,1,False,Modernize,not_started
+ATH-M-0189,CSPacketInteractionMouseWheel,interaction.network,fromBytes,False,False,void,ByteBuf buf,0,0,False,Modernize,not_started
+ATH-M-0190,CSPacketInteractionMouseWheel,interaction.network,toBytes,False,False,void,ByteBuf buf,0,0,False,Modernize,not_started
+ATH-M-0191,CSPacketInteractionMouseWheel,interaction.network,onMessage,False,False,IMessage,"CSPacketInteractionMouseWheel message, MessageContext ctx",0,0,False,Modernize,not_started
+ATH-M-0192,CSPacketInteractionMouseWheel,interaction.network,<init>,False,False,,,0,0,False,Modernize,not_started
+ATH-M-0193,CSPacketInteractionMouseWheel,interaction.network,<init>,False,False,,"BlockPos origin, int wheelDelta, EnumFacing facing, Vec3d hitVec",0,0,False,Modernize,not_started
+ATH-M-0194,InteractionBase,interaction.spi,getInteractionBounds,False,False,AxisAlignedBB,"World world, BlockPos pos, IBlockState blockState",0,0,False,Modernize,not_started
+ATH-M-0195,InteractionBase,interaction.spi,allowInteractionWithSide,False,False,boolean,EnumFacing facing,0,0,False,Modernize,not_started
+ATH-M-0196,InteractionBase,interaction.spi,shouldRenderAdditivePassForStackInSlot,False,False,boolean,"boolean sneaking, ItemStack heldItemMainHand",0,0,False,Modernize,not_started
+ATH-M-0197,InteractionBase,interaction.spi,<init>,False,False,,"EnumFacing[] sides, AxisAlignedBB bounds",0,0,False,Modernize,not_started
+ATH-M-0198,InteractionBucketBase,interaction.spi,interact,False,False,boolean,"EnumType type, T tile, World world, BlockPos hitPos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing hitSide, float hitX, float hitY, float hitZ",0,0,False,Modernize,not_started
+ATH-M-0199,InteractionBucketBase,interaction.spi,<init>,False,False,,"IFluidHandler fluidHandler, EnumFacing[] sides, AxisAlignedBB bounds",0,0,False,Modernize,not_started
+ATH-M-0200,InteractionItemStack,interaction.spi,getTransform,False,False,Transform,"World world, BlockPos pos, IBlockState blockState, ItemStack itemStack, float partialTicks",4,0,False,Modernize,not_started
+ATH-M-0201,InteractionItemStack,interaction.spi,getStackInSlot,False,False,ItemStack,,77,0,False,Modernize,not_started
+ATH-M-0202,InteractionItemStack,interaction.spi,extract,False,False,ItemStack,"int amount, boolean simulate",0,0,False,Modernize,not_started
+ATH-M-0203,InteractionItemStack,interaction.spi,insert,False,False,ItemStack,"ItemStack itemStack, boolean simulate",1,0,False,Modernize,not_started
+ATH-M-0204,InteractionItemStack,interaction.spi,isEmpty,False,False,boolean,,88,0,False,Modernize,not_started
+ATH-M-0205,InteractionItemStack,interaction.spi,isItemStackValid,False,False,boolean,ItemStack itemStack,5,0,False,Modernize,not_started
+ATH-M-0206,InteractionItemStack,interaction.spi,interact,False,False,boolean,"EnumType type, T tile, World world, BlockPos hitPos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing hitSide, float hitX, float hitY, float hitZ",5,0,False,Modernize,not_started
+ATH-M-0207,InteractionItemStack,interaction.spi,renderSolidPass,False,False,void,"World world, RenderItem renderItem, BlockPos pos, IBlockState blockState, float partialTicks",20,0,False,Modernize,not_started
+ATH-M-0208,InteractionItemStack,interaction.spi,renderSolidPassText,False,False,void,"World world, FontRenderer fontRenderer, int yaw, Vec3d offset, BlockPos pos, IBlockState blockState, float partialTicks",8,0,False,Modernize,not_started
+ATH-M-0209,InteractionItemStack,interaction.spi,getTextOffset,False,False,Vec3d,"EnumFacing tileFacing, EnumFacing playerHorizontalFacing, EnumFacing sideHit",6,1,False,Modernize,not_started
+ATH-M-0210,InteractionItemStack,interaction.spi,renderAdditivePass,False,False,boolean,"World world, RenderItem renderItem, EnumFacing hitSide, Vec3d hitVec, BlockPos hitPos, IBlockState blockState, ItemStack heldItemMainHand, float partialTicks",16,0,False,Modernize,not_started
+ATH-M-0211,InteractionItemStack,interaction.spi,forceRenderAdditivePassWhileSneaking,False,False,boolean,,1,0,False,Modernize,not_started
+ATH-M-0212,InteractionItemStack,interaction.spi,shouldRenderAdditivePassForHeldItem,False,False,boolean,ItemStack heldItemMainHand,0,0,False,Modernize,not_started
+ATH-M-0213,InteractionItemStack,interaction.spi,shouldRenderAdditivePassForStackInSlot,False,False,boolean,"boolean sneaking, ItemStack heldItemMainHand",0,0,False,Modernize,not_started
+ATH-M-0214,InteractionItemStack,interaction.spi,<init>,False,False,,"ItemStackHandler[] stackHandlers, int slot, EnumFacing[] sides, AxisAlignedBB bounds, Transform transform",0,0,False,Modernize,not_started
+ATH-M-0215,InteractionUseItemBase,interaction.spi,allowInteractionWithType,False,False,boolean,EnumType type,0,0,False,Modernize,not_started
+ATH-M-0216,InteractionUseItemBase,interaction.spi,interact,False,False,boolean,"EnumType type, T tile, World world, BlockPos hitPos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing hitSide, float hitX, float hitY, float hitZ",0,0,False,Modernize,not_started
+ATH-M-0217,InteractionUseItemBase,interaction.spi,<init>,False,False,,"EnumFacing[] sides, AxisAlignedBB bounds",0,0,False,Modernize,not_started
+ATH-M-0218,TESRInteractable,interaction.spi,render,False,False,void,"T te, double x, double y, double z, float partialTicks, int destroyStage, float alpha",0,0,False,Modernize,not_started
+ATH-M-0219,InteractionRayTraceData,interaction.util,compareTo,False,False,int,InteractionRayTraceData o,0,0,False,Modernize,not_started
+ATH-M-0220,InteractionRayTraceData,interaction.util,getDistanceSq,False,False,double,,0,0,False,Modernize,not_started
+ATH-M-0221,InteractionRayTraceData,interaction.util,getRayTraceResult,False,False,RayTraceResult,,0,0,False,Modernize,not_started
+ATH-M-0222,InteractionRayTraceData,interaction.util,getInteraction,False,False,IInteraction,,2,1,False,Modernize,not_started
+ATH-M-0223,InteractionRayTracer,interaction.util,collisionRayTrace,True,False,RayTraceResult,"RayTraceResult result, T tile, IBlockState blockState, World world, BlockPos pos, Vec3d start, Vec3d end",0,0,False,Modernize,not_started
+ATH-M-0224,DynamicItemLimitedStackHandler,inventory,insertItem,False,False,ItemStack,"int slot, ItemStack stack, boolean simulate",0,0,True,Remove,not_started
+ATH-M-0225,DynamicItemLimitedStackHandler,inventory,insertItem,False,False,ItemStack,"ItemStack itemStack, boolean simulate",0,0,True,Remove,not_started
+ATH-M-0226,DynamicItemLimitedStackHandler,inventory,<init>,False,False,,"int initialSize, int itemCapacity",0,0,False,Remove,not_started
+ATH-M-0227,DynamicStackHandler,inventory,setSize,False,False,void,int size,0,0,True,Modernize,not_started
+ATH-M-0228,DynamicStackHandler,inventory,getTotalItemCount,False,False,int,,9,0,True,Modernize,not_started
+ATH-M-0229,DynamicStackHandler,inventory,getFirstNonEmptyItemStack,False,False,ItemStack,,3,0,True,Modernize,not_started
+ATH-M-0230,DynamicStackHandler,inventory,insertItem,False,False,ItemStack,"int slot, ItemStack stack, boolean simulate",14,0,True,Modernize,not_started
+ATH-M-0231,DynamicStackHandler,inventory,extractItem,False,False,ItemStack,"int slot, int amount, boolean simulate",16,0,True,Modernize,not_started
+ATH-M-0232,DynamicStackHandler,inventory,extractRandomItem,False,False,ItemStack,"boolean simulate, Random random",0,0,True,Modernize,not_started
+ATH-M-0233,DynamicStackHandler,inventory,extractItem,False,False,ItemStack,boolean simulate,16,0,True,Modernize,not_started
+ATH-M-0234,DynamicStackHandler,inventory,setStackInSlot,False,False,void,"int slot, ItemStack stack",0,0,True,Modernize,not_started
+ATH-M-0235,DynamicStackHandler,inventory,insertItem,False,False,ItemStack,"ItemStack itemStack, boolean simulate",14,0,True,Modernize,not_started
+ATH-M-0236,DynamicStackHandler,inventory,clearStacks,False,False,void,,1,0,True,Modernize,not_started
+ATH-M-0237,DynamicStackHandler,inventory,<init>,False,False,,int initialSize,0,0,False,Modernize,not_started
+ATH-M-0238,LIFOStackHandler,inventory,addObserverContentsCleared,False,False,void,IContentsClearedEventHandler handler,0,0,True,Modernize,not_started
+ATH-M-0239,LIFOStackHandler,inventory,clear,False,False,void,,0,0,True,Modernize,not_started
+ATH-M-0240,LIFOStackHandler,inventory,insertItem,False,False,ItemStack,"int slot, ItemStack stack, boolean simulate",6,0,True,Modernize,not_started
+ATH-M-0241,LIFOStackHandler,inventory,extractItem,False,False,ItemStack,"int slot, int amount, boolean simulate",8,0,True,Modernize,not_started
+ATH-M-0242,LIFOStackHandler,inventory,getLastNonEmptyStack,False,False,ItemStack,,0,0,True,Modernize,not_started
+ATH-M-0243,LIFOStackHandler,inventory,getLastNonEmptyIndex,False,False,int,,1,0,True,Modernize,not_started
+ATH-M-0244,LIFOStackHandler,inventory,getFirstEmptyIndex,False,False,int,,2,0,True,Modernize,not_started
+ATH-M-0245,LIFOStackHandler,inventory,<init>,False,False,,int size,0,0,False,Modernize,not_started
+ATH-M-0246,LargeDynamicItemLimitedStackHandler,inventory,insertItem,False,False,ItemStack,"int slot, ItemStack stack, boolean simulate",4,0,True,Modernize,not_started
+ATH-M-0247,LargeDynamicItemLimitedStackHandler,inventory,insertItem,False,False,ItemStack,"ItemStack itemStack, boolean simulate",4,0,True,Modernize,not_started
+ATH-M-0248,LargeDynamicItemLimitedStackHandler,inventory,<init>,False,False,,"int initialSize, int itemCapacity",0,0,False,Modernize,not_started
+ATH-M-0249,LargeDynamicStackHandler,inventory,serializeNBT,False,False,NBTTagCompound,,5,0,True,Modernize,not_started
+ATH-M-0250,LargeDynamicStackHandler,inventory,deserializeNBT,False,False,void,NBTTagCompound nbt,5,0,True,Modernize,not_started
+ATH-M-0251,LargeDynamicStackHandler,inventory,<init>,False,False,,int initialSize,1,0,False,Modernize,not_started
+ATH-M-0252,LargeItemStackHandler,inventory,serializeNBT,False,False,NBTTagCompound,,0,0,True,Modernize,not_started
+ATH-M-0253,LargeItemStackHandler,inventory,deserializeNBT,False,False,void,NBTTagCompound nbt,0,0,True,Modernize,not_started
+ATH-M-0254,LargeItemStackHandler,inventory,<init>,False,False,,,0,0,False,Modernize,not_started
+ATH-M-0255,LargeItemStackHandler,inventory,<init>,False,False,,int size,0,0,False,Modernize,not_started
+ATH-M-0256,LargeItemStackHandler,inventory,<init>,False,False,,NonNullList<ItemStack> stacks,0,0,False,Modernize,not_started
+ATH-M-0257,LargeObservableStackHandler,inventory,addObserver,False,False,void,IContentsChangedEventHandler handler,7,0,True,Modernize,not_started
+ATH-M-0258,LargeObservableStackHandler,inventory,<init>,False,False,,int size,0,0,False,Modernize,not_started
+ATH-M-0259,ObservableEnergyStorage,inventory,addObserver,False,False,void,IContentsChangedEventHandler handler,0,0,True,Modernize,not_started
+ATH-M-0260,ObservableEnergyStorage,inventory,receiveEnergy,False,False,int,"int maxReceive, boolean simulate",0,0,True,Modernize,not_started
+ATH-M-0261,ObservableEnergyStorage,inventory,extractEnergy,False,False,int,"int maxExtract, boolean simulate",0,1,True,Modernize,not_started
+ATH-M-0262,ObservableEnergyStorage,inventory,serializeNBT,False,False,NBTTagCompound,,0,0,True,Modernize,not_started
+ATH-M-0263,ObservableEnergyStorage,inventory,deserializeNBT,False,False,void,NBTTagCompound nbt,0,0,True,Modernize,not_started
+ATH-M-0264,ObservableEnergyStorage,inventory,<init>,False,False,,int capacity,0,0,False,Modernize,not_started
+ATH-M-0265,ObservableEnergyStorage,inventory,<init>,False,False,,"int capacity, int maxTransfer",0,0,False,Modernize,not_started
+ATH-M-0266,ObservableEnergyStorage,inventory,<init>,False,False,,"int capacity, int maxReceive, int maxExtract",0,0,False,Modernize,not_started
+ATH-M-0267,ObservableEnergyStorage,inventory,<init>,False,False,,"int capacity, int maxReceive, int maxExtract, int energy",0,0,False,Modernize,not_started
+ATH-M-0268,ObservableFluidTank,inventory,addObserver,False,False,void,IContentsChangedEventHandler handler,12,1,True,Modernize,not_started
+ATH-M-0269,ObservableFluidTank,inventory,fillInternal,False,False,int,"FluidStack resource, boolean doFill",13,2,False,Modernize,not_started
+ATH-M-0270,ObservableFluidTank,inventory,drainInternal,False,False,FluidStack,"int maxDrain, boolean doDrain",4,4,False,Modernize,not_started
+ATH-M-0271,ObservableFluidTank,inventory,setCapacity,False,False,void,int capacity,0,1,True,Modernize,not_started
+ATH-M-0272,ObservableFluidTank,inventory,<init>,False,False,,int capacity,0,0,False,Modernize,not_started
+ATH-M-0273,ObservableFluidTank,inventory,<init>,False,False,,"@Nullable FluidStack fluidStack, int capacity",0,0,False,Modernize,not_started
+ATH-M-0274,ObservableFluidTank,inventory,<init>,False,False,,"Fluid fluid, int amount, int capacity",0,0,False,Modernize,not_started
+ATH-M-0275,ObservableStackHandler,inventory,addObserver,False,False,void,IContentsChangedEventHandler handler,28,11,True,Modernize,not_started
+ATH-M-0276,ObservableStackHandler,inventory,<init>,False,False,,int size,0,8,False,Modernize,not_started
+ATH-M-0277,PredicateSlotItemHandler,inventory,isItemValid,False,False,boolean,ItemStack stack,0,4,True,Modernize,not_started
+ATH-M-0278,PredicateSlotItemHandler,inventory,<init>,False,False,,"Predicate<ItemStack> predicate, IItemHandler itemHandler, int index, int xPosition, int yPosition",0,0,False,Modernize,not_started
+ATH-M-0279,ModuleBase,module,getName,False,False,String,,0,5,False,Modernize,not_started
+ATH-M-0280,ModuleBase,module,getPriority,False,False,int,,0,0,False,Modernize,not_started
+ATH-M-0281,ModuleBase,module,getConfigurationDirectory,False,False,File,,7,0,False,Modernize,not_started
+ATH-M-0282,ModuleBase,module,compareTo,False,False,int,ModuleBase otherModule,0,0,False,Modernize,not_started
+ATH-M-0283,ModuleBase,module,onRegister,False,False,void,Registry registry,38,12,False,Modernize,not_started
+ATH-M-0284,ModuleBase,module,onClientRegister,False,False,void,Registry registry,32,12,False,Modernize,not_started
+ATH-M-0285,ModuleBase,module,onNetworkRegister,False,False,void,IPacketRegistry registry,3,5,False,Modernize,not_started
+ATH-M-0286,ModuleBase,module,onRegisterBlockEvent,False,False,void,RegistryEvent.Register<Block> event,0,0,False,Modernize,not_started
+ATH-M-0287,ModuleBase,module,onRegisterItemEvent,False,False,void,RegistryEvent.Register<Item> event,0,0,False,Modernize,not_started
+ATH-M-0288,ModuleBase,module,onRegisterPotionEvent,False,False,void,RegistryEvent.Register<Potion> event,0,0,False,Modernize,not_started
+ATH-M-0289,ModuleBase,module,onRegisterBiomeEvent,False,False,void,RegistryEvent.Register<Biome> event,0,0,False,Modernize,not_started
+ATH-M-0290,ModuleBase,module,onRegisterSoundEvent,False,False,void,RegistryEvent.Register<SoundEvent> event,0,0,False,Modernize,not_started
+ATH-M-0291,ModuleBase,module,onRegisterPotionTypeEvent,False,False,void,RegistryEvent.Register<PotionType> event,0,0,False,Modernize,not_started
+ATH-M-0292,ModuleBase,module,onRegisterEnchantmentEvent,False,False,void,RegistryEvent.Register<Enchantment> event,0,0,False,Modernize,not_started
+ATH-M-0293,ModuleBase,module,onRegisterVillagerProfessionEvent,False,False,void,RegistryEvent.Register<VillagerRegistry.VillagerProfession> event,0,0,False,Modernize,not_started
+ATH-M-0294,ModuleBase,module,onRegisterEntityEvent,False,False,void,RegistryEvent.Register<EntityEntry> event,0,0,False,Modernize,not_started
+ATH-M-0295,ModuleBase,module,onRegisterRecipesEvent,False,False,void,RegistryEvent.Register<IRecipe> event,14,1,False,Modernize,not_started
+ATH-M-0296,ModuleBase,module,onRegisterTileEntitiesEvent,False,False,void,,0,0,False,Modernize,not_started
+ATH-M-0297,ModuleBase,module,onClientRegisterModelsEvent,False,False,void,ModelRegistryEvent event,0,0,False,Modernize,not_started
+ATH-M-0298,ModuleBase,module,onConstructionEvent,False,False,void,FMLConstructionEvent event,2,2,False,Modernize,not_started
+ATH-M-0299,ModuleBase,module,onPreInitializationEvent,False,False,void,FMLPreInitializationEvent event,17,8,False,Modernize,not_started
+ATH-M-0300,ModuleBase,module,onInitializationEvent,False,False,void,FMLInitializationEvent event,9,4,False,Modernize,not_started
+ATH-M-0301,ModuleBase,module,onPostInitializationEvent,False,False,void,FMLPostInitializationEvent event,7,0,False,Modernize,not_started
+ATH-M-0302,ModuleBase,module,onLoadCompleteEvent,False,False,void,FMLLoadCompleteEvent event,1,0,False,Modernize,not_started
+ATH-M-0303,ModuleBase,module,onClientPreInitializationEvent,False,False,void,FMLPreInitializationEvent event,18,6,False,Modernize,not_started
+ATH-M-0304,ModuleBase,module,onClientInitializationEvent,False,False,void,FMLInitializationEvent event,4,4,False,Modernize,not_started
+ATH-M-0305,ModuleBase,module,onClientPostInitializationEvent,False,False,void,FMLPostInitializationEvent event,2,0,False,Modernize,not_started
+ATH-M-0306,ModuleBase,module,onServerAboutToStartEvent,False,False,void,FMLServerAboutToStartEvent event,1,0,False,Modernize,not_started
+ATH-M-0307,ModuleBase,module,onServerStartingEvent,False,False,void,FMLServerStartingEvent event,1,0,False,Modernize,not_started
+ATH-M-0308,ModuleBase,module,onServerStartedEvent,False,False,void,FMLServerStartedEvent event,1,0,False,Modernize,not_started
+ATH-M-0309,ModuleBase,module,onServerStoppingEvent,False,False,void,FMLServerStoppingEvent event,1,0,False,Modernize,not_started
+ATH-M-0310,ModuleBase,module,onServerStoppedEvent,False,False,void,FMLServerStoppedEvent event,1,0,False,Modernize,not_started
+ATH-M-0311,ModuleBase,module,<init>,False,False,,"int priority, String modId",0,0,False,Modernize,not_started
+ATH-M-0312,ModuleEventRouter,module,onRegisterBlockEvent,False,False,void,RegistryEvent.Register<Block> event,0,0,False,Modernize,not_started
+ATH-M-0313,ModuleEventRouter,module,onRegisterItemEvent,False,False,void,RegistryEvent.Register<Item> event,0,0,False,Modernize,not_started
+ATH-M-0314,ModuleEventRouter,module,onRegisterPotionEvent,False,False,void,RegistryEvent.Register<Potion> event,0,0,False,Modernize,not_started
+ATH-M-0315,ModuleEventRouter,module,onRegisterBiomeEvent,False,False,void,RegistryEvent.Register<Biome> event,0,0,False,Modernize,not_started
+ATH-M-0316,ModuleEventRouter,module,onRegisterSoundEvent,False,False,void,RegistryEvent.Register<SoundEvent> event,0,0,False,Modernize,not_started
+ATH-M-0317,ModuleEventRouter,module,onRegisterPotionTypeEvent,False,False,void,RegistryEvent.Register<PotionType> event,0,0,False,Modernize,not_started
+ATH-M-0318,ModuleEventRouter,module,onRegisterEnchantmentEvent,False,False,void,RegistryEvent.Register<Enchantment> event,0,0,False,Modernize,not_started
+ATH-M-0319,ModuleEventRouter,module,onRegisterVillagerProfessionEvent,False,False,void,RegistryEvent.Register<VillagerRegistry.VillagerProfession> event,0,0,False,Modernize,not_started
+ATH-M-0320,ModuleEventRouter,module,onRegisterEntityEvent,False,False,void,RegistryEvent.Register<EntityEntry> event,0,0,False,Modernize,not_started
+ATH-M-0321,ModuleEventRouter,module,onRegisterRecipesEvent,False,False,void,RegistryEvent.Register<IRecipe> event,0,0,False,Modernize,not_started
+ATH-M-0322,ModuleEventRouter,module,onClientRegisterModelsEvent,False,False,void,ModelRegistryEvent event,0,0,False,Modernize,not_started
+ATH-M-0323,ModuleEventRouter,module,<init>,False,False,,List<ModuleBase> moduleList,0,0,False,Modernize,not_started
+ATH-M-0324,ModuleManager,module,registerModules,False,False,void,Class<? extends ModuleBase>... moduleClassArray,2,6,False,Modernize,not_started
+ATH-M-0325,ModuleManager,module,registerIntegrationHandler,False,False,void,"String modId, String handler",0,0,False,Modernize,not_started
+ATH-M-0326,ModuleManager,module,onConstructionEvent,False,False,void,,2,6,False,Modernize,not_started
+ATH-M-0327,ModuleManager,module,routeFMLStateEvent,False,False,void,FMLStateEvent event,10,40,False,Modernize,not_started
+ATH-M-0328,ModuleManager,module,<init>,False,False,,String modId,1,4,False,Modernize,not_started
+ATH-M-0329,ModuleRegistry,module,registerModules,False,False,void,Class<? extends ModuleBase>... moduleClassArray,0,0,False,Modernize,not_started
+ATH-M-0330,NetworkEntityIdSupplier,network,get,False,False,int,,0,0,False,Replace with native,not_started
+ATH-M-0331,NetworkEntityIdSupplier,network,getAndIncrement,False,False,int,,0,0,False,Replace with native,not_started
+ATH-M-0332,PacketRegistry,network,register,False,False,IPacketRegistry,"Class<? extends IMessageHandler<Q, A>> messageHandler, Class<Q> requestMessageType, Side side",0,0,False,Replace with native,not_started
+ATH-M-0333,PacketRegistry,network,register,False,False,IPacketRegistry,"IMessageHandler<Q, A> messageHandler, Class<Q> requestMessageType, Side side",0,0,False,Replace with native,not_started
+ATH-M-0334,PacketRegistry,network,<init>,False,False,,ThreadedNetworkWrapper threadedNetworkWrapper,0,0,False,Replace with native,not_started
+ATH-M-0335,PacketService,network,sendToAllAround,False,False,void,"IMessage message, int dimension, double x, double y, double z, double range",0,0,False,Replace with native,not_started
+ATH-M-0336,PacketService,network,sendToAllAround,False,False,void,"IMessage message, int dimension, double x, double y, double z",0,0,False,Replace with native,not_started
+ATH-M-0337,PacketService,network,sendToAllAround,False,False,void,"IMessage message, int dimension, BlockPos blockPos, double range",0,0,False,Replace with native,not_started
+ATH-M-0338,PacketService,network,sendToAllAround,False,False,void,"IMessage message, int dimension, BlockPos blockPos",0,0,False,Replace with native,not_started
+ATH-M-0339,PacketService,network,sendToAllAround,False,False,void,"IMessage message, TileEntity tileEntity, int range",0,0,False,Replace with native,not_started
+ATH-M-0340,PacketService,network,sendToAllAround,False,False,void,"IMessage message, TileEntity tileEntity",0,0,False,Replace with native,not_started
+ATH-M-0341,PacketService,network,sendToDimension,False,False,void,"IMessage message, TileEntity tileEntity",0,0,True,Replace with native,not_started
+ATH-M-0342,PacketService,network,sendToDimension,False,False,void,"IMessage message, int dimension",0,0,True,Replace with native,not_started
+ATH-M-0343,PacketService,network,sendToAll,False,False,void,IMessage message,0,0,True,Replace with native,not_started
+ATH-M-0344,PacketService,network,sendTo,False,False,void,"IMessage message, EntityPlayerMP player",0,0,False,Replace with native,not_started
+ATH-M-0345,PacketService,network,sendToServer,False,False,void,IMessage message,0,0,True,Replace with native,not_started
+ATH-M-0346,PacketService,network,<init>,False,False,,ThreadedNetworkWrapper threadedNetworkWrapper,0,0,False,Replace with native,not_started
+ATH-M-0347,ThreadedNetworkWrapper,network,onMessage,False,False,A,"final Q message, final MessageContext ctx",0,0,False,Replace with native,not_started
+ATH-M-0348,ThreadedNetworkWrapper,network,toString,False,False,String,,0,0,False,Replace with native,not_started
+ATH-M-0349,ThreadedNetworkWrapper,network,hashCode,False,False,int,,0,0,False,Replace with native,not_started
+ATH-M-0350,ThreadedNetworkWrapper,network,equals,False,False,boolean,Object obj,0,0,False,Replace with native,not_started
+ATH-M-0351,ThreadedNetworkWrapper,network,run,False,False,void,,0,0,False,Replace with native,not_started
+ATH-M-0352,ThreadedNetworkWrapper,network,registerMessage,False,False,void,"Class<? extends IMessageHandler<Q, A>> messageHandler, Class<Q> requestMessageType, int discriminator, Side side",0,0,False,Replace with native,not_started
+ATH-M-0353,ThreadedNetworkWrapper,network,registerMessage,False,False,void,"IMessageHandler<? super Q, ? extends A> messageHandler, Class<Q> requestMessageType, int discriminator, Side side",0,0,False,Replace with native,not_started
+ATH-M-0354,ThreadedNetworkWrapper,network,getPacketFrom,False,False,Packet<?>,IMessage message,0,0,False,Replace with native,not_started
+ATH-M-0355,ThreadedNetworkWrapper,network,sendToAll,False,False,void,IMessage message,0,0,False,Replace with native,not_started
+ATH-M-0356,ThreadedNetworkWrapper,network,sendTo,False,False,void,"IMessage message, EntityPlayerMP player",0,0,False,Replace with native,not_started
+ATH-M-0357,ThreadedNetworkWrapper,network,sendToAllAround,False,False,void,"IMessage message, NetworkRegistry.TargetPoint point",0,0,False,Replace with native,not_started
+ATH-M-0358,ThreadedNetworkWrapper,network,sendToDimension,False,False,void,"IMessage message, int dimensionId",0,0,False,Replace with native,not_started
+ATH-M-0359,ThreadedNetworkWrapper,network,sendToServer,False,False,void,IMessage message,0,0,False,Replace with native,not_started
+ATH-M-0360,ThreadedNetworkWrapper,network,<init>,False,False,,String channelName,0,0,False,Replace with native,not_started
+ATH-M-0361,SCPacketTileData,network.tile,fromBytes,False,False,void,ByteBuf buf,0,0,False,Modernize,not_started
+ATH-M-0362,SCPacketTileData,network.tile,toBytes,False,False,void,ByteBuf buf,0,0,False,Modernize,not_started
+ATH-M-0363,SCPacketTileData,network.tile,<init>,False,False,,,0,0,False,Modernize,not_started
+ATH-M-0364,SCPacketTileData,network.tile,<init>,False,False,,"int serviceId, BlockPos origin, PacketBuffer buffer",0,0,False,Modernize,not_started
+ATH-M-0365,TileDataService,network.tile,getServiceId,False,False,int,,0,0,True,Modernize,not_started
+ATH-M-0366,TileDataService,network.tile,getTracker,False,False,TileDataTracker,TileEntityDataContainerBase tile,0,0,True,Modernize,not_started
+ATH-M-0367,TileDataService,network.tile,register,False,False,void,"TileEntityDataContainerBase tile, ITileData[] data",0,0,True,Modernize,not_started
+ATH-M-0368,TileDataService,network.tile,update,False,False,void,,0,0,True,Modernize,not_started
+ATH-M-0369,TileDataService,network.tile,<init>,False,False,,"int serviceId, IPacketService packetService",0,0,False,Modernize,not_started
+ATH-M-0370,TileDataServiceContainer,network.tile,register,True,False,ITileDataService,"ResourceLocation location, IPacketService packetService",0,0,True,Modernize,not_started
+ATH-M-0371,TileDataServiceContainer,network.tile,find,True,False,ITileDataService,ResourceLocation location,0,0,True,Modernize,not_started
+ATH-M-0372,TileDataServiceContainer,network.tile,find,True,False,ITileDataService,int serviceId,0,0,True,Modernize,not_started
+ATH-M-0373,TileDataServiceContainer,network.tile,on,True,False,void,TickEvent.ServerTickEvent event,0,0,True,Modernize,not_started
+ATH-M-0374,TileDataTracker,network.tile,getTile,False,False,TileEntityDataContainerBase,,0,0,True,Modernize,not_started
+ATH-M-0375,TileDataServiceClientMonitor,network.tile.client,load,False,False,TileDataServiceClientMonitor,BlockPos pos,0,0,True,Modernize,not_started
+ATH-M-0376,TileDataServiceClientMonitor,network.tile.client,onEvent,True,False,void,TickEvent.ClientTickEvent event,0,0,True,Modernize,not_started
+ATH-M-0377,TileDataServiceClientMonitor,network.tile.client,onClientPacketReceived,True,False,void,"TileDataTracker tracker, BlockPos pos, int size",0,0,True,Modernize,not_started
+ATH-M-0378,TileDataServiceClientMonitor,network.tile.client,onClientTrackerUpdateReceived,True,False,void,"BlockPos pos, Class<? extends ITileData> tileDataClass",0,0,True,Modernize,not_started
+ATH-M-0379,TileDataServiceClientMonitor,network.tile.client,findMonitorForPosition,True,False,TileDataServiceClientMonitor,BlockPos pos,0,0,True,Modernize,not_started
+ATH-M-0380,TileDataServiceClientMonitor,network.tile.client,getTrackerUpdateMonitor,True,False,TileDataTrackerUpdateMonitor,,0,0,True,Modernize,not_started
+ATH-M-0381,TileDataServiceClientMonitor,network.tile.client,update,False,False,void,,0,0,True,Modernize,not_started
+ATH-M-0382,TileDataServiceClientMonitor,network.tile.client,size,False,False,int,,0,0,True,Modernize,not_started
+ATH-M-0383,TileDataServiceClientMonitor,network.tile.client,get,False,False,int,int index,0,0,True,Modernize,not_started
+ATH-M-0384,TileDataServiceClientMonitor,network.tile.client,getTotalIntervalCount,False,False,int,,0,0,True,Modernize,not_started
+ATH-M-0385,TileDataServiceClientMonitor,network.tile.client,<init>,False,False,,"UpdateIntervalProvider updateIntervalTicks, short totalIntervalCount",0,0,False,Modernize,not_started
+ATH-M-0386,TileDataServiceOverlayRenderer,network.tile.client,onRenderGameOverlayPostEvent,True,False,void,RenderGameOverlayEvent.Post event,0,0,True,Remove,not_started
+ATH-M-0387,TileDataServiceOverlayRenderer,network.tile.client,renderMonitor,False,False,void,"TileDataServiceClientMonitor monitor, int x, int y, String title",0,0,True,Remove,not_started
+ATH-M-0388,TileDataBoolean,network.tile.data,set,False,False,void,boolean value,44,0,True,Modernize,not_started
+ATH-M-0389,TileDataBoolean,network.tile.data,get,False,False,boolean,,63,0,True,Modernize,not_started
+ATH-M-0390,TileDataBoolean,network.tile.data,read,False,False,void,PacketBuffer buffer,0,0,True,Modernize,not_started
+ATH-M-0391,TileDataBoolean,network.tile.data,write,False,False,void,PacketBuffer buffer,0,0,True,Modernize,not_started
+ATH-M-0392,TileDataBoolean,network.tile.data,<init>,False,False,,boolean initialValue,8,0,False,Modernize,not_started
+ATH-M-0393,TileDataBoolean,network.tile.data,<init>,False,False,,"boolean initialValue, int updateInterval",8,0,False,Modernize,not_started
+ATH-M-0394,TileDataEnergyStorage,network.tile.data,getEnergyStorage,False,False,IEnergyStorage,,0,0,True,Remove,not_started
+ATH-M-0395,TileDataEnergyStorage,network.tile.data,setDirty,False,False,void,boolean dirty,0,0,True,Remove,not_started
+ATH-M-0396,TileDataEnergyStorage,network.tile.data,read,False,False,void,PacketBuffer buffer,0,0,True,Remove,not_started
+ATH-M-0397,TileDataEnergyStorage,network.tile.data,write,False,False,void,PacketBuffer buffer,0,0,True,Remove,not_started
+ATH-M-0398,TileDataEnergyStorage,network.tile.data,<init>,False,False,,T energyStorage,0,0,False,Remove,not_started
+ATH-M-0399,TileDataEnergyStorage,network.tile.data,<init>,False,False,,"T energyStorage, int updateInterval",0,0,False,Remove,not_started
+ATH-M-0400,TileDataEnum,network.tile.data,set,False,False,void,E value,0,13,True,Modernize,not_started
+ATH-M-0401,TileDataEnum,network.tile.data,get,False,False,E,,0,18,True,Modernize,not_started
+ATH-M-0402,TileDataEnum,network.tile.data,read,False,False,void,PacketBuffer buffer,0,0,True,Modernize,not_started
+ATH-M-0403,TileDataEnum,network.tile.data,write,False,False,void,PacketBuffer buffer,0,0,True,Modernize,not_started
+ATH-M-0404,TileDataEnum,network.tile.data,<init>,False,False,,"EnumReader<E> reader, EnumWriter<E> writer, E initialValue",0,1,False,Modernize,not_started
+ATH-M-0405,TileDataEnum,network.tile.data,<init>,False,False,,"EnumReader<E> reader, EnumWriter<E> writer, E initialValue, int updateInterval",0,1,False,Modernize,not_started
+ATH-M-0406,TileDataFloat,network.tile.data,set,False,False,void,float value,66,13,True,Modernize,not_started
+ATH-M-0407,TileDataFloat,network.tile.data,get,False,False,float,,89,16,True,Modernize,not_started
+ATH-M-0408,TileDataFloat,network.tile.data,add,False,False,float,float value,37,8,True,Modernize,not_started
+ATH-M-0409,TileDataFloat,network.tile.data,read,False,False,void,PacketBuffer buffer,0,0,True,Modernize,not_started
+ATH-M-0410,TileDataFloat,network.tile.data,write,False,False,void,PacketBuffer buffer,0,0,True,Modernize,not_started
+ATH-M-0411,TileDataFloat,network.tile.data,<init>,False,False,,float initialValue,19,1,False,Modernize,not_started
+ATH-M-0412,TileDataFloat,network.tile.data,<init>,False,False,,"float initialValue, int updateInterval",19,1,False,Modernize,not_started
+ATH-M-0413,TileDataFluidTank,network.tile.data,getFluidTank,False,False,FluidTank,,9,2,True,Modernize,not_started
+ATH-M-0414,TileDataFluidTank,network.tile.data,setDirty,False,False,void,boolean dirty,0,0,True,Modernize,not_started
+ATH-M-0415,TileDataFluidTank,network.tile.data,read,False,False,void,PacketBuffer buffer,0,2,True,Modernize,not_started
+ATH-M-0416,TileDataFluidTank,network.tile.data,write,False,False,void,PacketBuffer buffer,0,2,True,Modernize,not_started
+ATH-M-0417,TileDataFluidTank,network.tile.data,<init>,False,False,,T fluidTank,7,2,False,Modernize,not_started
+ATH-M-0418,TileDataFluidTank,network.tile.data,<init>,False,False,,"T fluidTank, int updateInterval",7,2,False,Modernize,not_started
+ATH-M-0419,TileDataInteger,network.tile.data,set,False,False,void,int value,33,13,True,Modernize,not_started
+ATH-M-0420,TileDataInteger,network.tile.data,get,False,False,int,,58,16,True,Modernize,not_started
+ATH-M-0421,TileDataInteger,network.tile.data,add,False,False,int,int value,26,8,True,Modernize,not_started
+ATH-M-0422,TileDataInteger,network.tile.data,read,False,False,void,PacketBuffer buffer,0,0,True,Modernize,not_started
+ATH-M-0423,TileDataInteger,network.tile.data,write,False,False,void,PacketBuffer buffer,0,0,True,Modernize,not_started
+ATH-M-0424,TileDataInteger,network.tile.data,<init>,False,False,,int initialValue,8,1,False,Modernize,not_started
+ATH-M-0425,TileDataInteger,network.tile.data,<init>,False,False,,"int initialValue, int updateInterval",8,1,False,Modernize,not_started
+ATH-M-0426,TileDataItemStack,network.tile.data,set,False,False,void,ItemStack itemStack,0,0,False,Remove,not_started
+ATH-M-0427,TileDataItemStack,network.tile.data,get,False,False,ItemStack,,0,0,False,Remove,not_started
+ATH-M-0428,TileDataItemStack,network.tile.data,read,False,False,void,PacketBuffer buffer,0,0,False,Remove,not_started
+ATH-M-0429,TileDataItemStack,network.tile.data,write,False,False,void,PacketBuffer buffer,0,0,False,Remove,not_started
+ATH-M-0430,TileDataItemStack,network.tile.data,<init>,False,False,,ItemStack itemStack,0,0,False,Remove,not_started
+ATH-M-0431,TileDataItemStack,network.tile.data,<init>,False,False,,"ItemStack itemStack, int updateInterval",0,0,False,Remove,not_started
+ATH-M-0432,TileDataItemStackHandler,network.tile.data,getStackHandler,False,False,ItemStackHandler,,10,0,True,Modernize,not_started
+ATH-M-0433,TileDataItemStackHandler,network.tile.data,setDirty,False,False,void,boolean dirty,0,0,True,Modernize,not_started
+ATH-M-0434,TileDataItemStackHandler,network.tile.data,read,False,False,void,PacketBuffer buffer,0,4,True,Modernize,not_started
+ATH-M-0435,TileDataItemStackHandler,network.tile.data,write,False,False,void,PacketBuffer buffer,0,4,True,Modernize,not_started
+ATH-M-0436,TileDataItemStackHandler,network.tile.data,<init>,False,False,,H stackHandler,27,7,False,Modernize,not_started
+ATH-M-0437,TileDataItemStackHandler,network.tile.data,<init>,False,False,,"H stackHandler, int updateInterval",27,7,False,Modernize,not_started
+ATH-M-0438,TileDataLargeItemStackHandler,network.tile.data,<init>,False,False,,H stackHandler,10,0,False,Modernize,not_started
+ATH-M-0439,TileDataLargeItemStackHandler,network.tile.data,<init>,False,False,,"H stackHandler, int updateInterval",10,0,False,Modernize,not_started
+ATH-M-0440,TileDataString,network.tile.data,set,False,False,void,String value,6,0,False,Modernize,not_started
+ATH-M-0441,TileDataString,network.tile.data,get,False,False,String,,3,0,False,Modernize,not_started
+ATH-M-0442,TileDataString,network.tile.data,read,False,False,void,PacketBuffer buffer,0,0,False,Modernize,not_started
+ATH-M-0443,TileDataString,network.tile.data,write,False,False,void,PacketBuffer buffer,0,0,False,Modernize,not_started
+ATH-M-0444,TileDataString,network.tile.data,<init>,False,False,,@Nonnull String initialValue,1,0,False,Modernize,not_started
+ATH-M-0445,TileDataString,network.tile.data,<init>,False,False,,"@Nonnull String initialValue, int updateInterval",1,0,False,Modernize,not_started
+ATH-M-0446,TileDataBase,network.tile.spi,onDirtyStateChanged,False,False,void,D data,0,0,True,Modernize,not_started
+ATH-M-0447,TileDataBase,network.tile.spi,addChangeObserver,False,False,void,IChangeObserver observer,5,0,True,Modernize,not_started
+ATH-M-0448,TileDataBase,network.tile.spi,setDirty,False,False,void,boolean dirty,0,0,True,Modernize,not_started
+ATH-M-0449,TileDataBase,network.tile.spi,isDirty,False,False,boolean,,4,0,True,Modernize,not_started
+ATH-M-0450,TileDataBase,network.tile.spi,forceUpdate,False,False,void,,1,0,True,Modernize,not_started
+ATH-M-0451,TileDataBase,network.tile.spi,update,False,False,void,,5,0,True,Modernize,not_started
+ATH-M-0452,TileDataBase,network.tile.spi,<init>,False,False,,int updateInterval,0,0,False,Modernize,not_started
+ATH-M-0453,TileEntityDataBase,network.tile.spi,onTileDataUpdate,False,False,void,,10,3,True,Modernize,not_started
+ATH-M-0454,TileEntityDataBase,network.tile.spi,getUpdateTag,False,False,NBTTagCompound,,2,0,True,Modernize,not_started
+ATH-M-0455,TileEntityDataBase,network.tile.spi,getUpdatePacket,False,False,SPacketUpdateTileEntity,,1,0,True,Modernize,not_started
+ATH-M-0456,TileEntityDataBase,network.tile.spi,onDataPacket,False,False,void,"NetworkManager networkManager, SPacketUpdateTileEntity packet",1,0,False,Modernize,not_started
+ATH-M-0457,TileEntityDataBase,network.tile.spi,<init>,False,False,,ITileDataService tileDataService,0,0,False,Modernize,not_started
+ATH-M-0458,GsonPackDataSupplier,packer,get,False,False,PackData,,0,0,False,Remove,not_started
+ATH-M-0459,GsonPackDataSupplier,packer,<init>,False,False,,"Gson gson, Reader reader",0,1,False,Remove,not_started
+ATH-M-0460,ImageCollector,packer,collect,False,False,"Map<String, Map<String, ImageData>>",PackData.PathData[] input,0,0,False,Remove,not_started
+ATH-M-0461,ImageCollector,packer,<init>,False,False,,Gson gson,0,1,False,Remove,not_started
+ATH-M-0462,ImageVisitor,packer,visitFile,False,False,FileVisitResult,"Path file, BasicFileAttributes attr",0,0,False,Remove,not_started
+ATH-M-0463,ImageVisitor,packer,preVisitDirectory,False,False,FileVisitResult,"Path dir, BasicFileAttributes attrs",0,0,False,Remove,not_started
+ATH-M-0464,ImageVisitor,packer,<init>,False,False,,"Gson gson, Path path, Map<String, ImageCollector.ImageData> imageMap",0,0,False,Remove,not_started
+ATH-M-0465,PackAPI,packer,getImageData,True,False,PackedData.ImageData,ResourceLocation resourceLocation,0,1,False,Remove,not_started
+ATH-M-0466,PackAPI,packer,getAtlasData,True,False,PackedData.AtlasData,ResourceLocation resourceLocation,0,1,False,Remove,not_started
+ATH-M-0467,PackAPI,packer,register,True,False,void,"ResourceLocation resourceLocation, Supplier<Optional<InputStream>> streamSupplier",0,11,False,Remove,not_started
+ATH-M-0468,PackDataPathResolver,packer,resolve,False,False,void,PackData.PathData[] input,0,0,False,Remove,not_started
+ATH-M-0469,PackedData,packer,<init>,False,False,,,0,0,False,Remove,not_started
+ATH-M-0470,Packer,packer,run,False,False,void,,0,1,False,Remove,not_started
+ATH-M-0471,Packer,packer,<init>,False,False,,"Gson gson, Supplier<PackData> packDataSupplier, PackDataPathResolver packDataPathResolver, ImageCollector imageCollector",0,1,False,Remove,not_started
+ATH-M-0472,Atlas,packer.atlas,leaseIdCreate,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0473,Atlas,packer.atlas,leaseListGet,False,False,List<Lease>,List<Lease> list,0,0,False,Remove,not_started
+ATH-M-0474,Atlas,packer.atlas,leaseDispose,False,False,boolean,int id,0,0,False,Remove,not_started
+ATH-M-0475,Atlas,packer.atlas,leaseGet,False,False,Lease,int id,0,0,False,Remove,not_started
+ATH-M-0476,Atlas,packer.atlas,repack,False,False,void,Comparator<Lease> comparator,0,0,False,Remove,not_started
+ATH-M-0477,Atlas,packer.atlas,insert,False,False,Lease,"int id, int width, int height",0,0,False,Remove,not_started
+ATH-M-0478,Atlas,packer.atlas,<init>,False,False,,"int width, int height, int depth",0,0,False,Remove,not_started
+ATH-M-0479,Lease,packer.atlas,getId,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0480,Lease,packer.atlas,getPosX,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0481,Lease,packer.atlas,getPosY,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0482,Lease,packer.atlas,getWidth,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0483,Lease,packer.atlas,getHeight,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0484,Lease,packer.atlas,getPage,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0485,Lease,packer.atlas,getU0,False,False,float,,0,0,False,Remove,not_started
+ATH-M-0486,Lease,packer.atlas,getV0,False,False,float,,0,0,False,Remove,not_started
+ATH-M-0487,Lease,packer.atlas,getU1,False,False,float,,0,0,False,Remove,not_started
+ATH-M-0488,Lease,packer.atlas,getV1,False,False,float,,0,0,False,Remove,not_started
+ATH-M-0489,LeaseComparator,packer.atlas,compare,False,False,int,"Lease o1, Lease o2",0,0,False,Remove,not_started
+ATH-M-0490,LeaseComparator,packer.atlas,compare,False,False,int,"Lease o1, Lease o2",0,0,False,Remove,not_started
+ATH-M-0491,MalformedRecipeItemException,parser.recipe.item,<init>,False,False,,,0,3,False,Replace with native,not_started
+ATH-M-0492,MalformedRecipeItemException,parser.recipe.item,<init>,False,False,,String message,0,3,False,Replace with native,not_started
+ATH-M-0493,MalformedRecipeItemException,parser.recipe.item,<init>,False,False,,"String message, Throwable cause",0,3,False,Replace with native,not_started
+ATH-M-0494,MalformedRecipeItemException,parser.recipe.item,<init>,False,False,,Throwable cause,0,3,False,Replace with native,not_started
+ATH-M-0495,MalformedRecipeItemException,parser.recipe.item,<init>,False,False,,"String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace",0,3,False,Replace with native,not_started
+ATH-M-0496,ParseResult,parser.recipe.item,setDomain,False,False,void,String domain,0,0,False,Replace with native,not_started
+ATH-M-0497,ParseResult,parser.recipe.item,setPath,False,False,void,String path,0,0,False,Replace with native,not_started
+ATH-M-0498,ParseResult,parser.recipe.item,setMeta,False,False,void,int meta,0,0,False,Replace with native,not_started
+ATH-M-0499,ParseResult,parser.recipe.item,setQuantity,False,False,void,int quantity,0,0,False,Replace with native,not_started
+ATH-M-0500,ParseResult,parser.recipe.item,getDomain,False,False,String,,10,10,False,Replace with native,not_started
+ATH-M-0501,ParseResult,parser.recipe.item,getPath,False,False,String,,10,10,False,Replace with native,not_started
+ATH-M-0502,ParseResult,parser.recipe.item,getMeta,False,False,int,,17,5,False,Replace with native,not_started
+ATH-M-0503,ParseResult,parser.recipe.item,getQuantity,False,False,int,,0,0,False,Replace with native,not_started
+ATH-M-0504,ParseResult,parser.recipe.item,toString,False,False,String,,3,6,False,Replace with native,not_started
+ATH-M-0505,ParseResult,parser.recipe.item,matches,False,False,boolean,"ItemStack itemStack, boolean ignoreQuantity",8,3,False,Replace with native,not_started
+ATH-M-0506,ParseResult,parser.recipe.item,<init>,False,False,,,6,0,False,Replace with native,not_started
+ATH-M-0507,ParseResult,parser.recipe.item,<init>,False,False,,"String domain, String path, int meta",6,0,False,Replace with native,not_started
+ATH-M-0508,ParseResult,parser.recipe.item,<init>,False,False,,"String domain, String path, int meta, int quantity",6,0,False,Replace with native,not_started
+ATH-M-0509,RecipeItemParser,parser.recipe.item,parse,False,False,ParseResult,String data,16,5,False,Replace with native,not_started
+ATH-M-0510,PropertyObject,property,create,True,False,PropertyObject<T>,"String name, Class<T> type",0,0,False,Remove,not_started
+ATH-M-0511,PropertyObject,property,getName,False,False,String,,0,0,False,Remove,not_started
+ATH-M-0512,PropertyObject,property,isValid,False,False,boolean,V value,0,0,False,Remove,not_started
+ATH-M-0513,PropertyObject,property,getType,False,False,Class<V>,,0,0,False,Remove,not_started
+ATH-M-0514,PropertyObject,property,valueToString,False,False,String,V value,0,0,False,Remove,not_started
+ATH-M-0515,PropertyObject,property,<init>,False,False,,"String name, Class<V> type",0,0,False,Remove,not_started
+ATH-M-0516,CompoundIngredientPublic,recipe,<init>,False,False,,Collection<Ingredient> children,1,0,False,Modernize,not_started
+ATH-M-0517,IngredientFluidStack,recipe,getFluid,False,False,FluidStack,,0,0,False,Remove,not_started
+ATH-M-0518,IngredientFluidStack,recipe,getMatchingStacks,False,False,ItemStack[],,0,0,False,Remove,not_started
+ATH-M-0519,IngredientFluidStack,recipe,apply,False,False,boolean,ItemStack stack,0,0,False,Remove,not_started
+ATH-M-0520,IngredientFluidStack,recipe,parse,False,False,Ingredient,"JsonContext context, JsonObject json",0,0,False,Remove,not_started
+ATH-M-0521,IngredientFluidStack,recipe,<init>,False,False,,FluidStack fluid,0,0,False,Remove,not_started
+ATH-M-0522,IngredientFluidStack,recipe,<init>,False,False,,"Fluid fluid, int amount",0,0,False,Remove,not_started
+ATH-M-0523,EnumMaterial,reference,getName,False,False,String,,0,3,False,Modernize,not_started
+ATH-M-0524,EnumMaterial,reference,getToolMaterial,False,False,Item.ToolMaterial,,12,5,False,Modernize,not_started
+ATH-M-0525,EnumMaterial,reference,getColor,False,False,int,,0,1,False,Modernize,not_started
+ATH-M-0526,EnumMaterial,reference,isHighlighted,False,False,boolean,,0,1,False,Modernize,not_started
+ATH-M-0527,EnumMaterial,reference,getRecipeIngredient,False,False,Object,,0,1,False,Modernize,not_started
+ATH-M-0528,Registry,registry,getModId,False,False,String,,1,3,False,Replace with native,not_started
+ATH-M-0529,Registry,registry,getBlockRegistrationStrategyList,False,False,List<IForgeRegistryEventRegistrationStrategy<Block>>,,0,0,False,Replace with native,not_started
+ATH-M-0530,Registry,registry,registerBlockRegistrationStrategy,False,False,void,IForgeRegistryEventRegistrationStrategy<Block> strategy,1,0,False,Replace with native,not_started
+ATH-M-0531,Registry,registry,registerBlock,False,False,B,"B block, String name",31,3,False,Replace with native,not_started
+ATH-M-0532,Registry,registry,registerBlockWithItem,False,False,B,"B block, String name",76,22,False,Replace with native,not_started
+ATH-M-0533,Registry,registry,registerBlock,False,False,B,"B block, I itemBlock, String name",31,3,False,Replace with native,not_started
+ATH-M-0534,Registry,registry,getItemRegistrationStrategyList,False,False,List<IForgeRegistryEventRegistrationStrategy<Item>>,,0,0,False,Replace with native,not_started
+ATH-M-0535,Registry,registry,registerItemRegistrationStrategy,False,False,void,IForgeRegistryEventRegistrationStrategy<Item> strategy,3,1,False,Replace with native,not_started
+ATH-M-0536,Registry,registry,registerItem,False,False,Item,"Item item, String name",195,15,False,Replace with native,not_started
+ATH-M-0537,Registry,registry,registerItem,False,False,Item,"Item item, String name, boolean noCreativeTab",195,15,False,Replace with native,not_started
+ATH-M-0538,Registry,registry,registerItem,False,False,Item,"Item item, ResourceLocation registryName",195,15,False,Replace with native,not_started
+ATH-M-0539,Registry,registry,registerItem,False,False,Item,"Item item, ResourceLocation registryName, boolean noCreativeTab",195,15,False,Replace with native,not_started
+ATH-M-0540,Registry,registry,getTileEntityRegistrationStrategyList,False,False,List<ITileEntityRegistrationStrategy>,,0,0,False,Replace with native,not_started
+ATH-M-0541,Registry,registry,registerTileEntityRegistrationStrategy,False,False,void,ITileEntityRegistrationStrategy strategy,1,3,False,Replace with native,not_started
+ATH-M-0542,Registry,registry,registerTileEntities,False,False,void,Class<? extends TileEntity>... tileEntityClasses,9,7,False,Replace with native,not_started
+ATH-M-0543,Registry,registry,registerTileEntity,False,False,void,Class<? extends TileEntity> tileEntityClass,3,10,False,Replace with native,not_started
+ATH-M-0544,Registry,registry,getClientModelRegistrationStrategyList,False,False,List<IClientModelRegistrationStrategy>,,0,0,False,Replace with native,not_started
+ATH-M-0545,Registry,registry,registerClientModelRegistrationStrategy,False,False,void,IClientModelRegistrationStrategy strategy,18,12,False,Replace with native,not_started
+ATH-M-0546,Registry,registry,getBiomeRegistrationStrategyList,False,False,List<IForgeRegistryEventRegistrationStrategy<Biome>>,,0,0,False,Replace with native,not_started
+ATH-M-0547,Registry,registry,registerBiomeRegistrationStrategy,False,False,void,IForgeRegistryEventRegistrationStrategy<Biome> strategy,0,0,False,Replace with native,not_started
+ATH-M-0548,Registry,registry,registerBiome,False,False,void,"Biome biome, String name",0,0,False,Replace with native,not_started
+ATH-M-0549,Registry,registry,registerBiome,False,False,void,"Biome biome, String name, BiomeDictionary.Type[] types",0,0,False,Replace with native,not_started
+ATH-M-0550,Registry,registry,getPotionTypeRegistrationStrategyList,False,False,List<IForgeRegistryEventRegistrationStrategy<PotionType>>,,0,0,False,Replace with native,not_started
+ATH-M-0551,Registry,registry,registerPotionTypeRegistrationStrategy,False,False,void,IForgeRegistryEventRegistrationStrategy<PotionType> strategy,0,0,False,Replace with native,not_started
+ATH-M-0552,Registry,registry,registerPotionType,False,False,void,"PotionType potionType, String name",0,0,False,Replace with native,not_started
+ATH-M-0553,Registry,registry,registerPotionType,False,False,void,"PotionType potionType, ResourceLocation registryName",0,0,False,Replace with native,not_started
+ATH-M-0554,Registry,registry,getPotionRegistrationStrategyList,False,False,List<IForgeRegistryEventRegistrationStrategy<Potion>>,,0,0,False,Replace with native,not_started
+ATH-M-0555,Registry,registry,registerPotionRegistrationStrategy,False,False,void,IForgeRegistryEventRegistrationStrategy<Potion> strategy,0,0,False,Replace with native,not_started
+ATH-M-0556,Registry,registry,registerPotion,False,False,void,"Potion potion, String name",5,0,False,Replace with native,not_started
+ATH-M-0557,Registry,registry,registerPotion,False,False,void,"Potion potion, ResourceLocation registryName",5,0,False,Replace with native,not_started
+ATH-M-0558,Registry,registry,getEntityEntryRegistrationStrategyList,False,False,List<IForgeRegistryEventRegistrationStrategy<EntityEntry>>,,0,0,False,Replace with native,not_started
+ATH-M-0559,Registry,registry,registerEntityEntryRegistrationStrategy,False,False,void,IForgeRegistryEventRegistrationStrategy<EntityEntry> strategy,0,0,False,Replace with native,not_started
+ATH-M-0560,Registry,registry,registerEntityEntry,False,False,void,EntityEntry entry,0,0,False,Replace with native,not_started
+ATH-M-0561,Registry,registry,createEntityEntry,False,False,void,"String name, EntityEntryBuilder<E> builder",11,0,False,Replace with native,not_started
+ATH-M-0562,Registry,registry,setNetworkEntityIdSupplier,False,False,void,NetworkEntityIdSupplier supplier,0,0,False,Replace with native,not_started
+ATH-M-0563,Registry,registry,<init>,False,False,,String modId,12,8,False,Replace with native,not_started
+ATH-M-0564,Registry,registry,<init>,False,False,,"String modId, @Nullable CreativeTabs creativeTabs",12,8,False,Replace with native,not_started
+ATH-M-0565,RegistryEventHandler,registry,onRegisterBlockEvent,False,False,void,RegistryEvent.Register<Block> event,0,0,False,Replace with native,not_started
+ATH-M-0566,RegistryEventHandler,registry,onRegisterItemEvent,False,False,void,RegistryEvent.Register<Item> event,0,0,False,Replace with native,not_started
+ATH-M-0567,RegistryEventHandler,registry,onRegisterPotionEvent,False,False,void,RegistryEvent.Register<Potion> event,0,0,False,Replace with native,not_started
+ATH-M-0568,RegistryEventHandler,registry,onRegisterBiomeEvent,False,False,void,RegistryEvent.Register<Biome> event,0,0,False,Replace with native,not_started
+ATH-M-0569,RegistryEventHandler,registry,onRegisterSoundEvent,False,False,void,RegistryEvent.Register<SoundEvent> event,0,0,False,Replace with native,not_started
+ATH-M-0570,RegistryEventHandler,registry,onRegisterPotionTypeEvent,False,False,void,RegistryEvent.Register<PotionType> event,0,0,False,Replace with native,not_started
+ATH-M-0571,RegistryEventHandler,registry,onRegisterEnchantmentEvent,False,False,void,RegistryEvent.Register<Enchantment> event,0,0,False,Replace with native,not_started
+ATH-M-0572,RegistryEventHandler,registry,onRegisterVillagerProfessionEvent,False,False,void,RegistryEvent.Register<VillagerRegistry.VillagerProfession> event,0,0,False,Replace with native,not_started
+ATH-M-0573,RegistryEventHandler,registry,onRegisterEntityEvent,False,False,void,RegistryEvent.Register<EntityEntry> event,0,0,False,Replace with native,not_started
+ATH-M-0574,RegistryEventHandler,registry,onRegisterRecipesEvent,False,False,void,RegistryEvent.Register<IRecipe> event,0,0,False,Replace with native,not_started
+ATH-M-0575,RegistryEventHandler,registry,onRegisterTileEntitiesEvent,False,False,void,,0,0,False,Replace with native,not_started
+ATH-M-0576,RegistryEventHandler,registry,onClientRegisterModelsEvent,False,False,void,ModelRegistryEvent event,0,0,False,Replace with native,not_started
+ATH-M-0577,RegistryEventHandler,registry,<init>,False,False,,Registry registry,0,0,False,Replace with native,not_started
+ATH-M-0578,RegistryEventHandlerNoOp,registry,onRegisterBlockEvent,False,False,void,RegistryEvent.Register<Block> event,0,0,False,Replace with native,not_started
+ATH-M-0579,RegistryEventHandlerNoOp,registry,onRegisterItemEvent,False,False,void,RegistryEvent.Register<Item> event,0,0,False,Replace with native,not_started
+ATH-M-0580,RegistryEventHandlerNoOp,registry,onRegisterPotionEvent,False,False,void,RegistryEvent.Register<Potion> event,0,0,False,Replace with native,not_started
+ATH-M-0581,RegistryEventHandlerNoOp,registry,onRegisterBiomeEvent,False,False,void,RegistryEvent.Register<Biome> event,0,0,False,Replace with native,not_started
+ATH-M-0582,RegistryEventHandlerNoOp,registry,onRegisterSoundEvent,False,False,void,RegistryEvent.Register<SoundEvent> event,0,0,False,Replace with native,not_started
+ATH-M-0583,RegistryEventHandlerNoOp,registry,onRegisterPotionTypeEvent,False,False,void,RegistryEvent.Register<PotionType> event,0,0,False,Replace with native,not_started
+ATH-M-0584,RegistryEventHandlerNoOp,registry,onRegisterEnchantmentEvent,False,False,void,RegistryEvent.Register<Enchantment> event,0,0,False,Replace with native,not_started
+ATH-M-0585,RegistryEventHandlerNoOp,registry,onRegisterVillagerProfessionEvent,False,False,void,RegistryEvent.Register<VillagerRegistry.VillagerProfession> event,0,0,False,Replace with native,not_started
+ATH-M-0586,RegistryEventHandlerNoOp,registry,onRegisterEntityEvent,False,False,void,RegistryEvent.Register<EntityEntry> event,0,0,False,Replace with native,not_started
+ATH-M-0587,RegistryEventHandlerNoOp,registry,onRegisterRecipesEvent,False,False,void,RegistryEvent.Register<IRecipe> event,0,0,False,Replace with native,not_started
+ATH-M-0588,RegistryEventHandlerNoOp,registry,onRegisterTileEntitiesEvent,False,False,void,,0,0,False,Replace with native,not_started
+ATH-M-0589,RegistryEventHandlerNoOp,registry,onClientRegisterModelsEvent,False,False,void,ModelRegistryEvent event,0,0,False,Replace with native,not_started
+ATH-M-0590,VariantBlockItemModelRegistrationStrategy,registry.strategy,register,False,False,void,,0,0,False,Remove,not_started
+ATH-M-0591,VariantBlockItemModelRegistrationStrategy,registry.strategy,<init>,False,False,,"IBlockState blockState, IProperty<T> property",0,0,False,Remove,not_started
+ATH-M-0592,BiomeBase,spi,getBiomeWeight,False,True,int,,0,0,False,Remove,not_started
+ATH-M-0593,BiomeBase,spi,getTypes,False,True,BiomeDictionary.Type[],,0,0,False,Remove,not_started
+ATH-M-0594,BiomeBase,spi,mutate,False,False,BiomeBase,Random rand,0,0,False,Remove,not_started
+ATH-M-0595,BiomeBase,spi,<init>,False,False,,BiomeProperties properties,0,0,False,Remove,not_started
+ATH-M-0596,BlockPartialBase,spi,isSideSolid,False,False,boolean,"IBlockState base_state, IBlockAccess world, BlockPos pos, EnumFacing side",19,2,False,Modernize,not_started
+ATH-M-0597,BlockPartialBase,spi,isFullBlock,False,False,boolean,IBlockState state,4,0,False,Modernize,not_started
+ATH-M-0598,BlockPartialBase,spi,isFullCube,False,False,boolean,IBlockState state,1,0,False,Modernize,not_started
+ATH-M-0599,BlockPartialBase,spi,isOpaqueCube,False,False,boolean,IBlockState state,7,0,False,Modernize,not_started
+ATH-M-0600,BlockPartialBase,spi,isNormalCube,False,False,boolean,"IBlockState state, IBlockAccess world, BlockPos pos",0,0,False,Modernize,not_started
+ATH-M-0601,BlockPartialBase,spi,getBlockFaceShape,False,False,BlockFaceShape,"IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face",3,0,False,Modernize,not_started
+ATH-M-0602,BlockPartialBase,spi,shouldSideBeRendered,False,False,boolean,"IBlockState blockState, IBlockAccess blockAccess, BlockPos pos, EnumFacing side",2,0,False,Modernize,not_started
+ATH-M-0603,BlockPartialBase,spi,doesSideBlockRendering,False,False,boolean,"IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing face",2,0,False,Modernize,not_started
+ATH-M-0604,BlockPartialBase,spi,<init>,False,False,,Material material,0,0,False,Modernize,not_started
+ATH-M-0605,ItemBase,spi,<init>,False,False,,"String modId, CreativeTabs creativeTab, String name",0,0,False,Remove,not_started
+ATH-M-0606,ItemToolBase,spi,<init>,False,False,,"String modId, CreativeTabs creativeTab, String name, float attackDamageIn, float attackSpeedIn, Item.ToolMaterial materialIn, Set<Block> effectiveBlocksIn",0,0,False,Remove,not_started
+ATH-M-0607,ItemToolBase,spi,<init>,False,False,,"String modId, CreativeTabs creativeTab, String name, Item.ToolMaterial materialIn, Set<Block> effectiveBlocksIn",0,0,False,Remove,not_started
+ATH-M-0608,TileEntityBase,spi,notifyBlockUpdate,False,False,void,,0,0,False,Modernize,not_started
+ATH-M-0609,TileEntityBase,spi,shouldRefresh,False,False,boolean,"World world, BlockPos pos, IBlockState oldState, IBlockState newState",0,0,False,Modernize,not_started
+ATH-M-0610,CPacketTileEntityBase,spi.packet,onMessage,False,False,IMessage,"REQ message, MessageContext ctx",0,2,True,Replace with native,not_started
+ATH-M-0611,CPacketTileEntityBase,spi.packet,<init>,False,False,,,0,0,False,Replace with native,not_started
+ATH-M-0612,CPacketTileEntityBase,spi.packet,<init>,False,False,,BlockPos blockPos,0,0,False,Replace with native,not_started
+ATH-M-0613,PacketBlockPosBase,spi.packet,fromBytes,False,False,void,ByteBuf buf,6,2,False,Replace with native,not_started
+ATH-M-0614,PacketBlockPosBase,spi.packet,toBytes,False,False,void,ByteBuf buf,6,2,False,Replace with native,not_started
+ATH-M-0615,PacketBlockPosBase,spi.packet,<init>,False,False,,,0,0,False,Replace with native,not_started
+ATH-M-0616,PacketBlockPosBase,spi.packet,<init>,False,False,,BlockPos blockPos,0,0,False,Replace with native,not_started
+ATH-M-0617,SPacketTileEntityBase,spi.packet,onMessage,False,False,IMessage,"REQ message, MessageContext ctx",0,16,True,Replace with native,not_started
+ATH-M-0618,SPacketTileEntityBase,spi.packet,<init>,False,False,,,0,0,False,Replace with native,not_started
+ATH-M-0619,SPacketTileEntityBase,spi.packet,<init>,False,False,,BlockPos blockPos,0,0,False,Replace with native,not_started
+ATH-M-0620,ZenDocExporter,tools,export,False,False,void,"Path path, Class[] classes",1,0,False,Replace with native,not_started
+ATH-M-0621,AABBHelper,util,rotateHorizontalCCW90Centered,True,False,AxisAlignedBB,AxisAlignedBB axisAlignedBB,7,0,False,Modernize,not_started
+ATH-M-0622,AABBHelper,util,create,True,False,AxisAlignedBB,"double x0, double y0, double z0, double x1, double y1, double z1",72,11,False,Modernize,not_started
+ATH-M-0623,AABBHelper,util,contains,True,False,boolean,"AxisAlignedBB bounds, double x, double y, double z",0,0,False,Modernize,not_started
+ATH-M-0624,ArrayHelper,util,combine,True,False,E,E[] a,1,0,False,Preserve,not_started
+ATH-M-0625,ArrayHelper,util,combine,True,False,E,"E a, E b",1,0,False,Preserve,not_started
+ATH-M-0626,ArrayHelper,util,copy,True,False,String[],String[] toCopy,10,0,False,Preserve,not_started
+ATH-M-0627,ArrayHelper,util,copy,True,False,int[],int[] toCopy,10,0,False,Preserve,not_started
+ATH-M-0628,ArrayHelper,util,contains,True,False,boolean,"T[] array, T element",26,3,False,Preserve,not_started
+ATH-M-0629,ArrayHelper,util,containsInt,True,False,boolean,"int[] array, int element",2,0,False,Preserve,not_started
+ATH-M-0630,ArrayHelper,util,getOrLast,True,False,int,"int[] array, int index",12,0,False,Preserve,not_started
+ATH-M-0631,ArrayHelper,util,getOrLast,True,False,double,"double[] array, int index",12,0,False,Preserve,not_started
+ATH-M-0632,ArrayHelper,util,getOrLast,True,False,T,"T[] array, int index",12,0,False,Preserve,not_started
+ATH-M-0633,ArrayHelper,util,randomElement,True,False,T,"T[] array, Random random",0,0,False,Preserve,not_started
+ATH-M-0634,BlockHelper,util,notifyBlockUpdate,True,False,void,"World world, BlockPos pos",11,11,False,Modernize,not_started
+ATH-M-0635,BlockHelper,util,isBlockSurroundedByAirHorizontal,True,False,boolean,"World world, BlockPos pos",0,0,False,Modernize,not_started
+ATH-M-0636,BlockHelper,util,forBlocksInRange,True,False,void,"World world, BlockPos pos, int range, IBlockAction action",3,0,False,Modernize,not_started
+ATH-M-0637,BlockHelper,util,forBlocksInRangeShuffled,True,False,void,"World world, BlockPos pos, int range, IBlockAction action",1,0,False,Modernize,not_started
+ATH-M-0638,BlockHelper,util,forBlocksInCube,True,False,void,"World world, BlockPos pos, int rangeX, int rangeY, int rangeZ, IBlockAction action",9,0,False,Modernize,not_started
+ATH-M-0639,BlockHelper,util,forBlocksInCubeShuffled,True,False,void,"World world, BlockPos pos, int rangeX, int rangeY, int rangeZ, IBlockAction action",5,0,False,Modernize,not_started
+ATH-M-0640,BlockHelper,util,findBlocksInCube,True,False,List<BlockPos>,"World world, BlockPos pos, int rangeX, int rangeY, int rangeZ, IBlockFilter filter, List<BlockPos> result",0,0,False,Modernize,not_started
+ATH-M-0641,BlockHelper,util,findBlocksInRange,True,False,List<BlockPos>,"World world, BlockPos pos, int range, IBlockFilter filter, List<BlockPos> result",0,0,False,Modernize,not_started
+ATH-M-0642,BlockRegistrationHelper,util,createItemBlocks,True,False,ItemBlock[],Block... blocks,0,0,False,Remove,not_started
+ATH-M-0643,BlockRegistrationHelper,util,createItemBlock,True,False,ItemBlock,Block block,0,0,False,Remove,not_started
+ATH-M-0644,BlockRegistrationHelper,util,setItemBlockRegistryName,True,False,void,"Block block, ItemBlock itemBlock",0,0,False,Remove,not_started
+ATH-M-0645,CloneStateMapper,util,forBlock,True,False,CloneStateMapper,Block block,1,0,False,Replace with native,not_started
+ATH-M-0646,DistanceHelper,util,getDistanceSq,True,False,double,"double x0, double y0, double z0, double x1, double y1, double z1",0,0,False,Remove,not_started
+ATH-M-0647,DistanceHelper,util,getDistance,True,False,double,"double x0, double y0, double z0, double x1, double y1, double z1",0,0,False,Remove,not_started
+ATH-M-0648,EnchantmentHelper,util,getPlayerExperienceTotal,True,False,int,EntityPlayer player,0,1,False,Replace with native,not_started
+ATH-M-0649,EnchantmentHelper,util,adjustPlayerExperience,True,False,void,"EntityPlayer player, int amount",0,0,False,Replace with native,not_started
+ATH-M-0650,EnchantmentHelper,util,getExperienceBarCapacity,True,False,int,int level,0,0,False,Replace with native,not_started
+ATH-M-0651,EnchantmentHelper,util,getExperienceFromLevel,True,False,int,int level,0,0,False,Replace with native,not_started
+ATH-M-0652,EnchantmentHelper,util,xpBarCap,True,False,int,int level,0,0,False,Replace with native,not_started
+ATH-M-0653,EnchantmentHelper,util,getExperienceToNextLevel,True,False,int,int currentLevel,1,0,False,Replace with native,not_started
+ATH-M-0654,EnchantmentHelper,util,getExperienceToLevel,True,False,int,"int startingLevel, int targetLevel",0,0,False,Replace with native,not_started
+ATH-M-0655,EnchantmentHelper,util,getLevelFromExperience,True,False,int,int experience,0,0,False,Replace with native,not_started
+ATH-M-0656,EnchantmentHelper,util,getExperienceString,True,False,String,int experience,0,0,False,Replace with native,not_started
+ATH-M-0657,EnchantmentHelper,util,isEnchantable,True,False,boolean,ItemStack itemStack,0,0,False,Replace with native,not_started
+ATH-M-0658,EnchantmentHelper,util,isCompatible,True,False,boolean,"Enchantment firstEnchantment, Enchantment secondEnchantment",0,0,False,Replace with native,not_started
+ATH-M-0659,EnchantmentHelper,util,getEnchantPower,True,False,float,"World world, BlockPos position",0,0,False,Replace with native,not_started
+ATH-M-0660,EnchantmentHelper,util,getAllBooksForEnchantment,True,False,List<ItemStack>,"Enchantment enchantment, List<ItemStack> result",0,0,False,Replace with native,not_started
+ATH-M-0661,FacingHelper,util,rotateFacingCW,True,False,EnumFacing,"EnumFacing facing, int rotations",7,0,False,Modernize,not_started
+ATH-M-0662,FacingHelper,util,rotateFacingCW,True,False,EnumFacing,EnumFacing facing,7,0,False,Modernize,not_started
+ATH-M-0663,FacingHelper,util,translateFacing,True,False,EnumFacing,"EnumFacing internalFacing, EnumFacing externalFacing",1,0,False,Modernize,not_started
+ATH-M-0664,FileHelper,util,closeSilently,True,False,void,Closeable closeable,4,2,True,Preserve,not_started
+ATH-M-0665,FluidHelper,util,drainWaterIntoBottle,True,False,boolean,"EntityPlayer player, IFluidHandler tank",0,3,True,Modernize,not_started
+ATH-M-0666,FluidHelper,util,drainWaterFromBottle,True,False,boolean,"EntityPlayer player, IFluidHandler fluidHandler",0,3,True,Modernize,not_started
+ATH-M-0667,FluidHelper,util,playFluidFillSoundServer,True,False,void,"Fluid fluid, World world, BlockPos pos",2,0,True,Modernize,not_started
+ATH-M-0668,FluidHelper,util,playFluidEmptySoundServer,True,False,void,"Fluid fluid, World world, BlockPos pos",1,0,True,Modernize,not_started
+ATH-M-0669,FluidUtilFix,util,interactWithFluidHandler,True,False,boolean,"EntityPlayer player, EnumHand hand, IFluidHandler handler",2,2,False,Replace with native,not_started
+ATH-M-0670,FluidUtilFix,util,tryEmptyContainerAndStow,True,False,FluidActionResult,"ItemStack container, IFluidHandler fluidDestination, IItemHandler inventory, int maxAmount, EntityPlayer player, boolean doDrain",0,0,False,Replace with native,not_started
+ATH-M-0671,FluidUtilFix,util,tryEmptyContainer,True,False,FluidActionResult,"ItemStack container, IFluidHandler fluidDestination, int maxAmount, EntityPlayer player, boolean doDrain",0,0,False,Replace with native,not_started
+ATH-M-0672,FluidUtilFix,util,tryPlaceFluid,True,False,FluidActionResult,"EntityPlayer player, World world, BlockPos pos, ItemStack container, FluidStack resource",5,0,False,Replace with native,not_started
+ATH-M-0673,FluidUtilFix,util,tryPlaceFluid,True,False,boolean,"EntityPlayer player, World world, BlockPos pos, IFluidHandler fluidSource, FluidStack resource",5,0,False,Replace with native,not_started
+ATH-M-0674,IngredientHelper,util,fromStackWithNBT,True,False,IngredientNBT,ItemStack itemStack,1,0,False,Modernize,not_started
+ATH-M-0675,Injector,util,inject,False,False,void,"Class<?> apiClass, String fieldName, Object value",36,6,False,Replace with native,not_started
+ATH-M-0676,LRUCache,util,create,True,False,"LRUCache<K, V>",int capacity,0,0,False,Remove,not_started
+ATH-M-0677,LRUCache,util,<init>,False,False,,int capacity,0,0,False,Remove,not_started
+ATH-M-0678,ModelHelper,util,transform,True,False,BakedQuad,"BakedQuad quad, final TRSRTransformation transform",0,0,False,Remove,not_started
+ATH-M-0679,ModelHelper,util,put,False,False,void,"int element, float... data",0,0,False,Remove,not_started
+ATH-M-0680,ModelHelper,util,getBakedModel,True,False,IBakedModel,ItemStack stack,0,0,False,Remove,not_started
+ATH-M-0681,ModelHelper,util,getBakedModel,True,False,IBakedModel,IBlockState blockState,0,0,False,Remove,not_started
+ATH-M-0682,ModelHelper,util,getQuads,True,False,List<BakedQuad>,"ItemStack stack, long rand",0,0,False,Remove,not_started
+ATH-M-0683,ModelRegistrationHelper,util,registerBlockItemModels,True,False,void,Block... blocks,8,4,False,Replace with native,not_started
+ATH-M-0684,ModelRegistrationHelper,util,registerBlockItemModel,True,False,void,IBlockState blockState,2,2,False,Replace with native,not_started
+ATH-M-0685,ModelRegistrationHelper,util,registerVariantBlockItemModels,True,False,<T extends Comparable<T>> void,"IBlockState baseState, IProperty<T> property, ToIntFunction<T> getMeta",9,0,False,Replace with native,not_started
+ATH-M-0686,ModelRegistrationHelper,util,registerBlockItemModelForMeta,True,False,void,"final IBlockState state, final int metadata",2,0,False,Replace with native,not_started
+ATH-M-0687,ModelRegistrationHelper,util,registerItemModels,True,False,void,Item... items,9,2,False,Replace with native,not_started
+ATH-M-0688,ModelRegistrationHelper,util,registerItemModels,True,False,void,"String subfolder, Item... items",9,2,False,Replace with native,not_started
+ATH-M-0689,ModelRegistrationHelper,util,registerItemModel,True,False,void,"Item item, String modelLocation",13,0,False,Replace with native,not_started
+ATH-M-0690,ModelRegistrationHelper,util,registerItemModel,True,False,void,"Item item, ModelResourceLocation resourceLocation",13,0,False,Replace with native,not_started
+ATH-M-0691,ModelRegistrationHelper,util,registerItemModel,True,False,void,"final Item item, final int metadata, final String variant",13,0,False,Replace with native,not_started
+ATH-M-0692,ModelRegistrationHelper,util,registerVariantItemModels,True,False,void,"Item item, String variantName, T[] values",1,0,False,Replace with native,not_started
+ATH-M-0693,ModelRegistrationHelper,util,registerItemModel,True,False,void,"Item item, int meta, ModelResourceLocation resourceLocation",13,0,False,Replace with native,not_started
+ATH-M-0694,OreDictHelper,util,register,True,False,void,"String oreDict, ItemStack... itemStacks",2,0,False,Replace with native,not_started
+ATH-M-0695,OreDictHelper,util,contains,True,False,boolean,"String oreDict, ItemStack itemStack",18,4,False,Replace with native,not_started
+ATH-M-0696,PacketHelper,util,writeString,True,False,void,"String string, ByteBuf buffer",2,0,False,Replace with native,not_started
+ATH-M-0697,PacketHelper,util,readString,True,False,String,ByteBuf buffer,2,0,False,Replace with native,not_started
+ATH-M-0698,ParticleHelper,util,spawnProgressParticlesClient,True,False,void,"int amount, double x, double y, double z, double rangeX, double rangeY, double rangeZ",11,1,False,Modernize,not_started
+ATH-M-0699,PortalFramePlacer,util,getHeight,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0700,PortalFramePlacer,util,getWidth,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0701,PortalFramePlacer,util,isValid,False,False,boolean,,0,0,False,Remove,not_started
+ATH-M-0702,PortalFramePlacer,util,placePortalBlocks,False,False,void,,0,0,False,Remove,not_started
+ATH-M-0703,PortalFramePlacer,util,getPortalBlockCount,False,False,int,,0,0,False,Remove,not_started
+ATH-M-0704,PortalFramePlacer,util,getRightDir,False,False,EnumFacing,,0,0,False,Remove,not_started
+ATH-M-0705,PortalFramePlacer,util,getLeftDir,False,False,EnumFacing,,0,0,False,Remove,not_started
+ATH-M-0706,PortalFramePlacer,util,getBottomLeft,False,False,BlockPos,,0,0,False,Remove,not_started
+ATH-M-0707,PortalFramePlacer,util,<init>,False,False,,"World worldIn, BlockPos pos, EnumFacing.Axis axis, IBlockState portalFrameBlockState, Block portalBlock",0,0,False,Remove,not_started
+ATH-M-0708,QuaternionHelper,util,setFromAxisAngle,True,False,Quaternion,"Quaternion q, float x, float y, float z, float angle",0,0,False,Remove,not_started
+ATH-M-0709,QuaternionHelper,util,mult,True,False,Quaternion,"Quaternion q0, Quaternion q1, Quaternion res",0,0,False,Remove,not_started
+ATH-M-0710,RandomHelper,util,random,True,False,Random,,71,10,False,Preserve,not_started
+ATH-M-0711,RecipeHelper,util,removeAllRecipes,True,False,<R extends IForgeRegistryEntry<R>> void,IForgeRegistryModifiable<R> registry,11,0,False,Modernize,not_started
+ATH-M-0712,RecipeHelper,util,hasFurnaceFoodRecipe,True,False,boolean,ItemStack furnaceInput,7,0,False,Modernize,not_started
+ATH-M-0713,RecipeHelper,util,inherit,True,False,"<E extends IForgeRegistryEntry<E>, F extends IForgeRegistryEntry<F>> void","String parentPath, IForgeRegistryModifiable<E> inheritFrom, IForgeRegistryModifiable<F> inheritTo, Function<E, F> transformer",28,0,False,Modernize,not_started
+ATH-M-0714,RecipeHelper,util,inherit,True,False,"<E extends IForgeRegistryEntry<E>, F extends IForgeRegistryEntry<F>> void","String parentPath, IForgeRegistryModifiable<E> inheritFrom, IForgeRegistryModifiable<F> inheritTo, Function<E, F> transformer, Predicate<E> filter",28,0,False,Modernize,not_started
+ATH-M-0715,RecipeHelper,util,inherit,True,False,"<E extends IForgeRegistryEntry<E>, F extends IForgeRegistryEntry<F>> F","String parentPath, IForgeRegistryModifiable<F> inheritTo, Function<E, F> transformer, E recipe",28,0,False,Modernize,not_started
+ATH-M-0716,RenderHelper,util,renderItemModelIntoGUI,True,False,void,"ItemStack stack, int x, int y, IBakedModel bakedmodel, boolean renderEffect, float zLevel, float alpha",0,0,False,Modernize,not_started
+ATH-M-0717,RenderHelper,util,setupGuiTransform,True,False,void,"int xPosition, int yPosition, boolean isGui3d, float zLevel",0,0,False,Modernize,not_started
+ATH-M-0718,RenderHelper,util,renderItemModel,True,False,void,"ItemStack itemStack, IBakedModel model, ItemCameraTransforms.TransformType transform, boolean leftHanded, boolean renderEffect",7,1,False,Modernize,not_started
+ATH-M-0719,RenderHelper,util,renderItemModelCustom,True,False,void,"ItemStack itemStack, IBakedModel model, ItemCameraTransforms.TransformType transform, boolean leftHanded, boolean renderEffect",6,0,False,Modernize,not_started
+ATH-M-0720,RenderHelper,util,renderItemModelCustom,True,False,void,"ItemStack itemStack, IBakedModel model, ItemCameraTransforms.TransformType transform, boolean leftHanded, boolean renderEffect, float alpha",6,0,False,Modernize,not_started
+ATH-M-0721,RenderHelper,util,renderItem,True,False,void,"ItemStack stack, IBakedModel model, boolean renderEffect",0,0,False,Modernize,not_started
+ATH-M-0722,RenderHelper,util,renderItem,True,False,void,"ItemStack stack, IBakedModel model, boolean renderEffect, float alpha",0,0,False,Modernize,not_started
+ATH-M-0723,RenderHelper,util,renderModel,True,False,void,"IBakedModel model, ItemStack stack",0,0,False,Modernize,not_started
+ATH-M-0724,RenderHelper,util,renderModel,True,False,void,"IBakedModel model, int color",0,0,False,Modernize,not_started
+ATH-M-0725,RenderHelper,util,renderModel,True,False,void,"IBakedModel model, int color, float alpha",0,0,False,Modernize,not_started
+ATH-M-0726,RenderHelper,util,renderModel,True,False,void,"IBakedModel model, int color, float alpha, ItemStack stack",0,0,False,Modernize,not_started
+ATH-M-0727,RenderHelper,util,renderQuads,True,False,void,"BufferBuilder renderer, List<BakedQuad> quads, int color, float alpha, ItemStack stack",0,0,False,Modernize,not_started
+ATH-M-0728,RenderHelper,util,getItemColors,True,False,ItemColors,,0,0,False,Modernize,not_started
+ATH-M-0729,RenderHelper,util,renderEffect,True,False,void,IBakedModel model,0,0,False,Modernize,not_started
+ATH-M-0730,SoundHelper,util,getPitchEntityItemPickup,True,False,float,,1,0,False,Modernize,not_started
+ATH-M-0731,SoundHelper,util,getPitchDefault,True,False,float,,0,0,False,Modernize,not_started
+ATH-M-0732,SoundHelper,util,playSoundServer,True,False,void,"World world, BlockPos pos, SoundEvent soundEvent, SoundCategory soundCategory",21,1,False,Modernize,not_started
+ATH-M-0733,SoundHelper,util,playSoundServer,True,False,void,"World world, BlockPos pos, SoundEvent soundEvent, SoundCategory soundCategory, float volumeModifier",21,1,False,Modernize,not_started
+ATH-M-0734,SoundHelper,util,playSoundServer,True,False,void,"World world, BlockPos pos, SoundEvent soundEvent, SoundCategory soundCategory, float volumeModifier, float pitch",21,1,False,Modernize,not_started
+ATH-M-0735,StackHelper,util,isFuel,True,False,boolean,ItemStack itemStack,0,0,True,Modernize,not_started
+ATH-M-0736,StackHelper,util,getItemBurnTime,True,False,int,ItemStack itemStack,5,0,True,Modernize,not_started
+ATH-M-0737,StackHelper,util,decreaseStackInSlot,True,False,ItemStack,"ItemStackHandler stackHandler, int slot, int amount, boolean checkContainer",3,0,True,Modernize,not_started
+ATH-M-0738,StackHelper,util,getTagSafe,True,False,NBTTagCompound,ItemStack itemStack,17,2,True,Modernize,not_started
+ATH-M-0739,StackHelper,util,copyInto,True,False,List<ItemStack>,"List<ItemStack> sourceList, List<ItemStack> targetList",0,0,True,Modernize,not_started
+ATH-M-0740,StackHelper,util,decrease,True,False,ItemStack,"ItemStack itemStack, int amount, boolean checkContainer",1,4,True,Modernize,not_started
+ATH-M-0741,StackHelper,util,addToInventoryOrSpawn,True,False,void,"World world, EntityPlayer player, ItemStack itemStack, BlockPos pos, double offsetY, boolean preferActiveSlot, boolean playPickupSound",3,2,True,Modernize,not_started
+ATH-M-0742,StackHelper,util,spawnStackHandlerContentsOnTop,True,False,void,"World world, ItemStackHandler stackHandler, BlockPos pos",24,5,True,Modernize,not_started
+ATH-M-0743,StackHelper,util,spawnStackHandlerContentsOnTop,True,False,void,"World world, ItemStackHandler stackHandler, BlockPos pos, double offsetY",24,5,True,Modernize,not_started
+ATH-M-0744,StackHelper,util,spawnStackHandlerSlotContentsOnTop,True,False,void,"World world, ItemStackHandler stackHandler, int slot, BlockPos pos",8,0,True,Modernize,not_started
+ATH-M-0745,StackHelper,util,spawnStackHandlerSlotContentsOnTop,True,False,void,"World world, ItemStackHandler stackHandler, int slot, BlockPos pos, double offsetY",8,0,True,Modernize,not_started
+ATH-M-0746,StackHelper,util,spawnStackOnTop,True,False,void,"World world, ItemStack itemStack, BlockPos pos",30,6,True,Modernize,not_started
+ATH-M-0747,StackHelper,util,spawnStackOnTop,True,False,void,"World world, ItemStack itemStack, BlockPos pos, double offsetY",30,6,True,Modernize,not_started
+ATH-M-0748,StackHelper,util,spawnStack,True,False,void,"World world, ItemStack itemStack, double x, double y, double z",1,0,False,Modernize,not_started
+ATH-M-0749,StackHelper,util,createItemStackFromTileEntity,True,False,ItemStack,"Block block, int amount, int meta, TileEntity tileEntity",6,2,True,Modernize,not_started
+ATH-M-0750,StackHelper,util,createItemStackFromTileEntity,True,False,ItemStack,"Item item, int amount, int meta, TileEntity tileEntity",6,2,True,Modernize,not_started
+ATH-M-0751,StackHelper,util,writeTileEntityToItemStack,True,False,ItemStack,"TileEntity tileEntity, ItemStack itemStack",0,0,True,Modernize,not_started
+ATH-M-0752,StackHelper,util,readTileEntityFromItemStack,True,False,T,"T tile, ItemStack itemStack",0,0,True,Modernize,not_started
+ATH-M-0753,StackHelper,util,readLargeItemStack,True,False,ItemStack,NBTTagCompound compound,0,0,True,Modernize,not_started
+ATH-M-0754,StackHelper,util,writeLargeItemStack,True,False,NBTTagCompound,"ItemStack itemStack, NBTTagCompound compound",0,0,True,Modernize,not_started
+ATH-M-0755,StringHelper,util,capitalizeFirstLetter,True,False,String,String input,0,1,False,Preserve,not_started
+ATH-M-0756,StringHelper,util,lowercaseFirstLetter,True,False,String,String input,0,0,False,Preserve,not_started
+ATH-M-0757,StringHelper,util,ticksToHMS,True,False,String,int ticks,13,0,False,Preserve,not_started
+ATH-M-0758,TickCounter,util,getMax,False,False,int,,0,0,False,Preserve,not_started
+ATH-M-0759,TickCounter,util,reset,False,False,void,,0,0,False,Preserve,not_started
+ATH-M-0760,TickCounter,util,increment,False,False,boolean,,3,0,False,Preserve,not_started
+ATH-M-0761,TickCounter,util,increment,False,False,boolean,int ticks,3,0,False,Preserve,not_started
+ATH-M-0762,TickCounter,util,<init>,False,False,,int max,3,0,False,Preserve,not_started
+ATH-M-0763,TickCounter,util,<init>,False,False,,"int max, int count",3,0,False,Preserve,not_started
+ATH-M-0764,TileEntityRegistrationHelper,util,registerTileEntities,True,False,void,"String modId, Class<? extends TileEntity>... tileEntityClasses",0,0,False,Remove,not_started
+ATH-M-0765,TooltipHelper,util,tooltipHoldShiftStringGet,True,False,String,,0,2,False,Modernize,not_started
+ATH-M-0766,TooltipHelper,util,addTooltip,True,False,void,"List<String> tooltip, String text, int preferredIndex",8,0,True,Modernize,not_started
+ATH-M-0767,WeightedPicker,util,add,False,False,void,"int weight, T result",1,0,False,Preserve,not_started
+ATH-M-0768,WeightedPicker,util,get,False,False,T,,1,0,False,Preserve,not_started
+ATH-M-0769,WeightedPicker,util,getAndRemove,False,False,T,,0,0,False,Preserve,not_started
+ATH-M-0770,WeightedPicker,util,getTotal,False,False,int,,0,0,False,Preserve,not_started
+ATH-M-0771,WeightedPicker,util,getSize,False,False,int,,0,0,False,Preserve,not_started
+ATH-M-0772,WeightedPicker,util,toString,False,False,String,,2,0,False,Preserve,not_started
+ATH-M-0773,WeightedPicker,util,<init>,False,False,,,1,0,False,Preserve,not_started
+ATH-M-0774,WeightedPicker,util,<init>,False,False,,Random random,1,0,False,Preserve,not_started

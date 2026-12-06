@@ -1,0 +1,1 @@
+{ "any_of": [{ "all_of": ["Athenaeum_Test", "athenaeum_extra"] }, { "not": "athenaeum_banned" }] }

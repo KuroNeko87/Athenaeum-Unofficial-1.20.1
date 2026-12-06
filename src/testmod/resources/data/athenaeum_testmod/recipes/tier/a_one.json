@@ -1,0 +1,1 @@
+{ "type": "athenaeum_testmod:tier_a", "input": { "item": "minecraft:stick" }, "result": { "item": "minecraft:paper" }, "time": 100 }

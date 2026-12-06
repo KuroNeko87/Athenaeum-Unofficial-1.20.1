@@ -1,0 +1,80 @@
+﻿# Athenaeum A6.4 performance report (D-A51); medians of repeated windows, range in .range
+reload.coldMs=40069.378 [informational: first load of freshly written files]
+inheritance.coldMs=182.832 [informational]
+env.os=Windows 11 10.0 amd64
+env.java=Java HotSpot(TM) 64-Bit Server VM 17.0.5+9-LTS-191
+env.cpus=16
+env.maxHeapMb=24544
+env.viewDistance=6
+env.players=1
+workload.blockEntities=500
+workload.changePeriodTicks=20
+workload.recipeSources=10000
+workload.inheritedSources=5000
+workload.windows=3 x 200 ticks after 100 warm-up ticks
+sync.initial.blockEntitiesTracked=500
+sync.initial.updateTagBytes=94000
+sync.initial.updateTagBytesPerBlockEntity=188.000
+inheritance.added=20021
+recipes.tierA=10006
+recipes.tierB=5004
+recipes.tierC=5004
+recipes.total=31206
+lookup.matchedFraction=1.000
+lookup.fallbackRecipes=1000
+lookup.stacks=10000
+lookup.rounds=5 per reload after 1 warm-up round
+tick.baseline.avgMs=1.590
+tick.baseline.avgMs.range=1.571..1.621 (n=3)
+tick.baseline.p95Ms=2.345
+tick.baseline.p95Ms.range=2.332..2.350 (n=3)
+tick.baseline.maxMs=2.806
+tick.baseline.maxMs.range=2.769..2.814 (n=3)
+tick.baseline.over50ms=0.000
+tick.baseline.over50ms.range=0.000..0.000 (n=3)
+tick.baseline.tps=20.000
+tick.baseline.tps.range=20.000..20.000 (n=3)
+tick.idle.avgMs=1.773
+tick.idle.avgMs.range=1.704..1.804 (n=3)
+tick.idle.p95Ms=2.571
+tick.idle.p95Ms.range=2.545..2.781 (n=3)
+tick.idle.maxMs=6.438
+tick.idle.maxMs.range=4.755..6.888 (n=3)
+tick.idle.over50ms=0.000
+tick.idle.over50ms.range=0.000..0.000 (n=3)
+tick.idle.tps=20.000
+tick.idle.tps.range=20.000..20.000 (n=3)
+sync.idle.packetsPerSec=0.000
+sync.idle.packetsPerSec.range=0.000..0.000 (n=3)
+sync.idle.bytesPerSec=0.000
+sync.idle.bytesPerSec.range=0.000..0.000 (n=3)
+tick.changing.avgMs=1.607
+tick.changing.avgMs.range=1.457..1.698 (n=3)
+tick.changing.p95Ms=2.241
+tick.changing.p95Ms.range=2.216..2.377 (n=3)
+tick.changing.maxMs=5.684
+tick.changing.maxMs.range=4.210..7.108 (n=3)
+tick.changing.over50ms=0.000
+tick.changing.over50ms.range=0.000..0.000 (n=3)
+tick.changing.tps=20.000
+tick.changing.tps.range=20.000..20.000 (n=3)
+sync.changing.packetsPerSec=500.000
+sync.changing.packetsPerSec.range=500.000..500.000 (n=3)
+sync.changing.bytesPerSec=6000.000
+sync.changing.bytesPerSec.range=6000.000..6000.000 (n=3)
+sync.changing.client.packetsPerSec=500.000
+sync.changing.client.packetsPerSec.range=500.000..500.000 (n=3)
+sync.changing.client.bytesPerSec=6000.000
+sync.changing.client.bytesPerSec.range=6000.000..6000.000 (n=3)
+reload.ms=1575.490
+reload.ms.range=1505.121..1744.005 (n=3)
+inheritance.ms=128.709
+inheritance.ms.range=86.096..138.852 (n=3)
+lookup.indexBuildMs=17.033
+lookup.indexBuildMs.range=11.931..30.853 (n=3)
+lookup.steadyNsPerLookup=42510.470
+lookup.steadyNsPerLookup.range=39211.070..50674.720 (n=15)
+result=complete
+env.cpu=11th Gen Intel(R) Core(TM) i9-11900K @ 3.50GHz
+env.ramGb=95.8
+client.frame=frame time while 500 synced block entities change in view: avg 1.62 ms, p95 3.40 ms over 600 frames (vsync off, no frame cap) [informational]

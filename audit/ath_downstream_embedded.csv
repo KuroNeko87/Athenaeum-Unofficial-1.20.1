@@ -1,0 +1,17 @@
+downstream,embedded_class,embedded_package,lines_note,athenaeum_id,athenaeum_equivalent,milestone,note
+advancedmortars,IModule,lib.module,,ATH-C-075,IModule + ModuleSpec,A1,Module toggles; 1.12 lifecycle hooks dropped (D-A05)
+advancedmortars,IModuleLoggerFactory,lib.module,,ATH-C-075,ModuleManager (slf4j per mod),A1,No separate logger factory needed
+advancedmortars,ModuleBase,lib.module,,ATH-C-075,IModule + ModuleSpec,A1,
+advancedmortars,ModuleEventRouter,lib.module,,ATH-C-077,Forge mod/event buses,A1,Replaced natively (D-A05)
+advancedmortars,ModuleRegistry,lib.module,,ATH-C-079,ModuleManager,A1,
+advancedmortars,BlockRegistrationHelper,lib.module.helper,,ATH-C-172,RegistryBundle.block/blockWithItem,A1,
+advancedmortars,ModelRegistrationHelper,lib.module.helper,,ATH-C-185,JSON models / datagen,A1,Replaced natively
+advancedmortars,TileEntityRegistrationHelper,lib.module.helper,,ATH-C-199,RegistryBundle.blockEntity,A1,
+advancedmortars,BlockBase,lib.spi,,,net.minecraft Block,A1,No Athenaeum class needed
+advancedmortars,IBlockColored,lib.spi,,ATH-C-151,RegisterColorHandlersEvent,A1,Replaced natively (D-A13)
+advancedmortars,IBlockVariant,lib.spi,,ATH-C-152,StringRepresentable / flattened ids,A1,Replaced natively (D-A13); 7 mortar tiers become 7 blocks
+advancedmortars,IVariant,lib.spi,,ATH-C-153,StringRepresentable,A1,Replaced natively (D-A13)
+advancedmortars,GuiHelper,lib.gui,,ATH-C-007,GuiGraphics (native),A4,HUD overlay drawing helpers
+advancedmortars,StackUtil,lib.util,,,ItemStack / ItemHandlerHelper (native) + A2 inventory utilities,A2,
+advancedmortars,CraftTweakerUtil,lib.util,,,consumer-owned CraftTweaker plugin + A5 recipe codecs,A5,Athenaeum ships no CraftTweaker code (D-A07)
+advancedmortars,IRecipeOutputProvider,lib,,,A5 recipe output model (primary + chance outputs),A5,Design input: secondary output with chance

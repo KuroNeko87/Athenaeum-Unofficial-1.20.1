@@ -1,0 +1,611 @@
+// Athenaeum Unofficial (Minecraft 1.20.1 Forge) - KuroNeko87
+//
+// This script must work in two modes (docs/GRADLE_STRATEGY.md):
+//   1. standalone:  C:\Modding\Minecraft\Athenaeum> gradlew build
+//   2. as subproject ':athenaeum' of ../Pyrotech (flat multi-project). The plugin version therefore lives
+//      in settings.gradle -> pluginManagement, and all properties are read from THIS folder's
+//      gradle.properties explicitly (never from the including root project).
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle'
+}
+
+def athProps = new Properties()
+file('gradle.properties').withInputStream { athProps.load(it) }
+def p = { String key -> athProps.getProperty(key) }
+
+version = p('mod_version')
+group = p('mod_group_id')
+
+base {
+    archivesName = p('mod_id')
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java.withSourcesJar()
+java.withJavadocJar()
+
+// ---------------------------------------------------------------------------------------------
+// Recipe-lifecycle scenarios (docs/RECIPE_LIFECYCLE_TESTS.md): -Pathenaeum.lifecycle=none|crafttweaker|kubejs|both
+// selects the scripting mods on the runtime classpath, a separate run directory per scenario, and the
+// fixture scripts copied into it. Without the property, runs are ordinary dev runs in ./run.
+// ---------------------------------------------------------------------------------------------
+def lifecycle = (findProperty('athenaeum.lifecycle') ?: '').toString().trim().toLowerCase()
+if (!(lifecycle in ['', 'none', 'crafttweaker', 'kubejs', 'both'])) {
+    throw new GradleException("athenaeum.lifecycle must be one of none, crafttweaker, kubejs, both (got '${lifecycle}')")
+}
+def lifecycleCT = lifecycle in ['crafttweaker', 'both']
+def lifecycleKJS = lifecycle in ['kubejs', 'both']
+def lifecycleManual = Boolean.parseBoolean((findProperty('athenaeum.lifecycle.manual') ?: 'false').toString())
+// Scripted interaction check (A3.4, D-A30): -Pathenaeum.scripted=server|client runs a dedicated test server or a
+// scripted client in their own run folders (tools/verify/verify-a1.ps1 step 'scripted'). Without it: ordinary runs.
+// A6.3 (D-A54): -Pathenaeum.scripted=observer runs the second, observing client (own folder and username).
+def scripted = (findProperty('athenaeum.scripted') ?: '').toString().trim().toLowerCase()
+if (!(scripted in ['', 'server', 'client', 'observer'])) {
+    throw new GradleException("athenaeum.scripted must be server, client or observer (got '${scripted}')")
+}
+if (scripted && lifecycle) {
+    throw new GradleException('athenaeum.scripted and athenaeum.lifecycle cannot be combined')
+}
+// GameStages adapter check (A5.2): -Pathenaeum.gamestages=true with -Pathenaeum.scripted=server|client adds GameStages and
+// Bookshelf at runtime only (never in the jar), in their own run folders (tools/verify/verify-a1.ps1 step 'stages').
+def gamestages = Boolean.parseBoolean((findProperty('athenaeum.gamestages') ?: 'false').toString())
+// A6.3: with -Pathenaeum.lifecycle it also joins CraftTweaker and KubeJS on one dedicated server (every optional mod
+// at once, verify step 'server', V3A).
+if (gamestages && !scripted && !lifecycle) {
+    throw new GradleException('athenaeum.gamestages needs athenaeum.scripted=server|client|observer or athenaeum.lifecycle')
+}
+// Performance measurement (A6.4, D-A51): -Pathenaeum.perf=server|client runs the perf server or its client in their
+// own run folders (tools/verify/verify-a1.ps1 step 'perf').
+def perf = (findProperty('athenaeum.perf') ?: '').toString().trim().toLowerCase()
+if (!(perf in ['', 'server', 'client'])) {
+    throw new GradleException("athenaeum.perf must be server or client (got '${perf}')")
+}
+if (perf && (scripted || lifecycle || gamestages)) {
+    throw new GradleException('athenaeum.perf cannot be combined with athenaeum.scripted, athenaeum.lifecycle or athenaeum.gamestages')
+}
+// Claim scenario (A6.5, D-A52): -Pathenaeum.claims=ftbchunks|openpac with -Pathenaeum.scripted=server|client|observer
+// adds that claim mod at runtime only (never in the jar) and runs the scroll-protection scenario
+// (tools/verify/verify-a1.ps1 step 'claims').
+def claims = (findProperty('athenaeum.claims') ?: '').toString().trim().toLowerCase()
+if (!(claims in ['', 'ftbchunks', 'openpac'])) {
+    throw new GradleException("athenaeum.claims must be ftbchunks or openpac (got '${claims}')")
+}
+if (claims && (!scripted || gamestages)) {
+    throw new GradleException('athenaeum.claims needs athenaeum.scripted=server|client|observer and cannot be combined with athenaeum.gamestages')
+}
+def runDir = (perf ? "run/perf-${perf}" : (lifecycle ? "run/lifecycle-${lifecycle}" : (scripted ? "run/scripted-${scripted}" : 'run')) + (gamestages ? '-gamestages' : '')) +
+        (claims ? "-claims-${claims}" : '')
+if (lifecycle) {
+    logger.lifecycle("[athenaeum] recipe-lifecycle scenario '${lifecycle}' (CraftTweaker=${lifecycleCT}, KubeJS=${lifecycleKJS}), run dir ${runDir}")
+}
+
+// ---------------------------------------------------------------------------------------------
+// Source sets: main (the library) + testmod (dev-only test mod + GameTests; never published)
+// ---------------------------------------------------------------------------------------------
+sourceSets {
+    testmod {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+// API compatibility tool (A7.1, D-A56): build tooling only, never part of any artifact.
+sourceSets {
+    apicompat {
+        java { srcDirs = ['tools/apicompat'] }
+    }
+}
+
+minecraft {
+    mappings channel: p('mapping_channel'), version: p('mapping_version')
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file(runDir)
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            // Mojmap-built mods with mixins (KubeJS, CraftTweaker) need refmap remapping in FG dev runs.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            if (lifecycle) {
+                property 'athenaeum.lifecycle.scenario', lifecycle
+            }
+            if (claims) {
+                property 'athenaeum.scripted.claims', claims
+            }
+            mods {
+                athenaeum { source sourceSets.main }
+                athenaeum_testmod { source sourceSets.testmod }
+            }
+        }
+        client {
+            if (scripted == 'client') {
+                property 'athenaeum.scripted.client', 'true'
+                args '--username', 'ScriptedA3'
+            }
+            if (perf == 'client') {
+                property 'athenaeum.perf.client', 'true'
+                args '--username', 'PerfClient'
+            }
+            if (scripted == 'observer') {
+                property 'athenaeum.scripted.client', 'true'
+                property 'athenaeum.scripted.role', 'observer'
+                args '--username', 'ScriptedObs'
+            }
+            if (lifecycle && !lifecycleManual) {
+                // Fully automatic client check (creates a test world, JEI checks, reloads, exits).
+                property 'athenaeum.lifecycle.client', 'true'
+                property 'athenaeum.lifecycle.exitWhenDone', 'true'
+            }
+        }
+        server {
+            args '--nogui'
+            if (scripted == 'server') {
+                property 'athenaeum.scripted.server', 'true'
+            }
+            if (perf == 'server') {
+                property 'athenaeum.perf.server', 'true'
+            }
+        }
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', 'athenaeum_testmod'
+        }
+    }
+}
+
+repositories {
+    // ASM for the API compatibility tool only (tools/apicompat); not a mod dependency.
+    mavenCentral {
+        content { includeGroup 'org.ow2.asm' }
+    }
+    // JEI (optional integration, compile-only) and CraftTweaker (lifecycle tests only)
+    maven {
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei'; includeGroup 'com.blamejared.crafttweaker' }
+    }
+    // KubeJS (lifecycle tests only). maven.saps.dev did not serve the 2001 Forge builds (verification 2026-12-04).
+    maven {
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+    // Rhino, required by KubeJS (lifecycle tests only)
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    // Architectury API, required by KubeJS (lifecycle tests only)
+    maven {
+        url = 'https://maven.architectury.dev/'
+        content { includeGroup 'dev.architectury' }
+    }
+    // Claim scenarios only (A6.5): FTB Chunks, FTB Teams, FTB Library
+    maven {
+        url = 'https://maven.ftb.dev/releases'
+        content { includeGroup 'dev.ftb.mods' }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${p('minecraft_version')}-${p('forge_version')}"
+
+    // API compatibility tool (A7.1): tooling only, not on the mod's classpath.
+    apicompatImplementation 'org.ow2.asm:asm:9.7.1'
+    apicompatImplementation 'org.ow2.asm:asm-tree:9.7.1'
+
+    // Optional integrations: compiled against, never required at runtime.
+    compileOnly fg.deobf("mezz.jei:jei-${p('minecraft_version')}-common-api:${p('jei_version')}")
+    compileOnly fg.deobf("mezz.jei:jei-${p('minecraft_version')}-forge-api:${p('jei_version')}")
+    // CraftTweaker bindings (A5.4, integration.crafttweaker): compile-only, loaded only when CraftTweaker is installed.
+    compileOnly fg.deobf("curse.maven:crafttweaker-239197:${p('crafttweaker_curse_file')}")
+
+    // GameStages adapter runs only (A5.2): runtime-only, never part of the jar or of any published metadata.
+    if (gamestages) {
+        // Modrinth Maven: the player release jars with no dependency metadata. The blamejared artifacts drag in
+        // CraftTweaker and ZenCode, whose libraries do not resolve (run 20261205-152648); the same issue as CraftTweaker below.
+        runtimeOnly fg.deobf("maven.modrinth:game-stages:${p('gamestages_modrinth_version')}")
+        runtimeOnly fg.deobf("maven.modrinth:bookshelf-lib:${p('bookshelf_modrinth_version')}")
+    }
+
+    // Claim scenarios only (A6.5, D-A52): runtime-only, never part of the jar or of any published metadata. The adapters
+    // bind to these mods by reflection, so Athenaeum compiles without them.
+    if (claims == 'ftbchunks') {
+        runtimeOnly fg.deobf("dev.ftb.mods:ftb-chunks-forge:${p('ftbchunks_version')}")
+        runtimeOnly fg.deobf("dev.ftb.mods:ftb-teams-forge:${p('ftbteams_version')}")
+        runtimeOnly fg.deobf("dev.ftb.mods:ftb-library-forge:${p('ftblibrary_version')}")
+        runtimeOnly fg.deobf("dev.architectury:architectury-forge:${p('architectury_version')}")
+    }
+    if (claims == 'openpac') {
+        runtimeOnly fg.deobf("maven.modrinth:open-parties-and-claims:${p('openpac_modrinth_version')}")
+    }
+
+    // Recipe-lifecycle runs only: runtime-only, never part of the jar or of any published metadata.
+    if (lifecycle) {
+        runtimeOnly fg.deobf("mezz.jei:jei-${p('minecraft_version')}-forge:${p('jei_version')}")
+    }
+    if (lifecycleCT) {
+        // Curse Maven: the player release jar with no dependency metadata. The blamejared artifact drags in ZenCode
+        // build modules that are not published, and fg.deobf ignores `transitive = false` (verification 2026-12-04).
+        runtimeOnly fg.deobf("curse.maven:crafttweaker-239197:${p('crafttweaker_curse_file')}")
+    }
+    if (lifecycleKJS) {
+        runtimeOnly fg.deobf("curse.maven:kubejs-238086:${p('kubejs_curse_file')}")
+        runtimeOnly fg.deobf("maven.modrinth:sk9knFPE:${p('rhino_modrinth_version')}")
+        runtimeOnly fg.deobf("dev.architectury:architectury-forge:${p('architectury_version')}")
+    }
+}
+
+// Copies the scripting fixtures for the selected lifecycle scenario into its run directory (and removes
+// stale copies), before any run task starts.
+def prepareLifecycleRun = tasks.register('prepareLifecycleRun') {
+    group = 'verification'
+    description = 'Installs the CraftTweaker/KubeJS recipe-lifecycle fixture scripts for -Pathenaeum.lifecycle runs.'
+    onlyIf { lifecycle != '' }
+    def dir = file(runDir)
+    def zs = file('src/lifecycle/crafttweaker/athenaeum_lifecycle.zs')
+    def js = file('src/lifecycle/kubejs/server_scripts/athenaeum_lifecycle.js')
+    inputs.files(zs, js)
+    outputs.upToDateWhen { false }
+    doLast {
+        def ctTarget = new File(dir, 'scripts/athenaeum_lifecycle.zs')
+        def kjsTarget = new File(dir, 'kubejs/server_scripts/athenaeum_lifecycle.js')
+        ctTarget.delete()
+        kjsTarget.delete()
+        if (lifecycleCT) {
+            ctTarget.parentFile.mkdirs()
+            ctTarget.bytes = zs.bytes
+        }
+        if (lifecycleKJS) {
+            kjsTarget.parentFile.mkdirs()
+            kjsTarget.bytes = js.bytes
+        }
+        new File(dir, 'athenaeum-lifecycle').deleteDir()
+    }
+}
+tasks.matching { it.name in ['runClient', 'runServer', 'runGameTestServer'] }.configureEach {
+    dependsOn prepareLifecycleRun
+}
+
+def replaceProperties = [
+        minecraft_version      : p('minecraft_version'), minecraft_version_range: p('minecraft_version_range'),
+        forge_version          : p('forge_version'), forge_version_range: p('forge_version_range'),
+        loader_version_range   : p('loader_version_range'),
+        mod_id                 : p('mod_id'), mod_name: p('mod_name'), mod_license: p('mod_license'),
+        mod_version            : p('mod_version'), mod_authors: p('mod_authors'), mod_credits: p('mod_credits'),
+        mod_description        : p('mod_description'), mod_issue_tracker: p('mod_issue_tracker'),
+        mod_display_url        : p('mod_display_url'),
+]
+
+tasks.named('processResources', ProcessResources).configure {
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('processTestmodResources', ProcessResources).configure {
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'   : p('mod_id'),
+                'Specification-Vendor'  : 'KuroNeko87',
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor' : 'KuroNeko87'
+        ])
+    }
+    from('LICENSE') { into 'META-INF' }
+    from('NOTICE') { into 'META-INF' }
+    finalizedBy 'reobfJar'
+}
+
+// Reproducible archives (A7.2, D-A59): no file timestamps, stable entry order, for every jar this build makes.
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+tasks.named('sourcesJar', Jar).configure {
+    from('LICENSE') { into 'META-INF' }
+    from('NOTICE') { into 'META-INF' }
+}
+// Javadoc jar (A7.2, D-A57): the public tiers only (api, integration); internal packages are not documented.
+tasks.named('javadoc', Javadoc).configure {
+    source = fileTree('src/main/java') {
+        include 'com/kuroneko87/athenaeum/api/**/*.java'
+        include 'com/kuroneko87/athenaeum/integration/**/*.java'
+    }
+    classpath = sourceSets.main.compileClasspath + sourceSets.main.output
+    title = "${p('mod_name')} ${project.version} API"
+    options.encoding = 'UTF-8'
+    options.addBooleanOption('notimestamp', true)   // no generation date in the pages (D-A59)
+    options.addStringOption('Xdoclint:none', '-quiet') // completeness is gated by apiDocCheck
+}
+tasks.named('javadocJar', Jar).configure {
+    from('LICENSE') { into 'META-INF' }
+    from('NOTICE') { into 'META-INF' }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Release packaging check (A1 verification): runs after reobfJar, as part of `build`.
+// ---------------------------------------------------------------------------------------------
+def verifyReleaseJar = tasks.register('verifyReleaseJar') {
+    group = 'verification'
+    description = 'Checks the reobfuscated release jar: no test mod, expanded metadata, licence files, SRG names.'
+    dependsOn 'reobfJar'
+    def jarFile = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    inputs.file(jarFile)
+    doLast {
+        def problems = []
+        def zip = new java.util.zip.ZipFile(jarFile.get().asFile)
+        try {
+            def names = zip.entries().toList()*.name
+            names.findAll { it.contains('testmod') || it.startsWith('data/athenaeum_testmod/') || it.startsWith('lifecycle_extra/')
+                    || it.startsWith('data/minecraft/') || it.endsWith('.zs') || it.endsWith('.js') }.each {
+                problems << "test-only entry in release jar: ${it}"
+            }
+            // A6.1 (D-A49): resources only in Athenaeum's own namespace; no mandatory dependency except Forge and Minecraft
+            names.findAll { (it.startsWith('data/') || it.startsWith('assets/')) && it.count('/') >= 2 }.each {
+                def ns = it.split('/')[1]
+                if (ns != 'athenaeum') problems << "resource outside the athenaeum namespace: ${it}"
+            }
+            def tomlText = zip.getEntry('META-INF/mods.toml') ? zip.getInputStream(zip.getEntry('META-INF/mods.toml')).text : ''
+            tomlText.split(/\[\[dependencies\./).drop(1).each { block ->
+                def dep = (block =~ /modId\s*=\s*"([^"]+)"/)
+                def mandatory = (block =~ /mandatory\s*=\s*true/).find()
+                if (dep.find() && mandatory && !(dep.group(1) in ['forge', 'minecraft'])) {
+                    problems << "mandatory dependency other than forge/minecraft: ${dep.group(1)}"
+                }
+            }
+            // A5.6: optional integrations are compile-only; nothing of them (or any nested jar) may be bundled
+            names.findAll { it.startsWith('mezz/') || it.startsWith('com/blamejared/') || it.startsWith('org/openzen/')
+                    || it.startsWith('dev/latvian/') || it.startsWith('dev/architectury/') || it.startsWith('net/darkhax/')
+                    || it.startsWith('dev/ftb/') || it.startsWith('xaero/')
+                    || it.startsWith('META-INF/jarjar/') || it.endsWith('.jar') }.each {
+                problems << "bundled optional dependency in release jar: ${it}"
+            }
+            ['META-INF/mods.toml', 'META-INF/LICENSE', 'META-INF/NOTICE', 'pack.mcmeta'].each {
+                if (!(it in names)) problems << "missing ${it}"
+            }
+            def toml = zip.getInputStream(zip.getEntry('META-INF/mods.toml')).text
+            if (toml.contains('${')) problems << 'mods.toml contains unexpanded ${...} placeholders'
+            if (!toml.contains('modId="athenaeum"')) problems << 'mods.toml does not declare modId="athenaeum"'
+            if (toml.contains('athenaeum_testmod')) problems << 'mods.toml mentions athenaeum_testmod'
+            // Reobfuscation: Minecraft member names used by Athenaeum must be SRG names in the release jar.
+            def classBytes = names.findAll { it.endsWith('.class') }.collect {
+                new String(zip.getInputStream(zip.getEntry(it)).bytes, 'ISO-8859-1')
+            }.join('\n')
+            ['replaceRecipes', 'noOcclusion', 'isRedstoneConductor', 'getRecipeManager'].each {
+                if (classBytes.contains(it)) problems << "mojmap name '${it}' still present: jar is not reobfuscated"
+            }
+            if (!(classBytes =~ /m_\d+_/)) problems << 'no SRG method names found: jar is not reobfuscated'
+        } finally {
+            zip.close()
+        }
+        if (problems) {
+            throw new GradleException("Release jar check failed:\n - " + problems.join('\n - '))
+        }
+        logger.lifecycle("[athenaeum] verifyReleaseJar: OK (${jarFile.get().asFile.name})")
+    }
+}
+tasks.named('build') { dependsOn verifyReleaseJar }
+
+// Apache-2.0 modification notice (A7.2, D-A57): every distributed source file carries the port header.
+def licenseHeaderCheck = tasks.register('licenseHeaderCheck') {
+    group = 'verification'
+    description = 'Fails when a main source file lacks the Apache-2.0 modification notice (A7.2).'
+    def sources = fileTree('src/main/java') { include '**/*.java' }
+    inputs.files(sources)
+    doLast {
+        def missing = sources.files.findAll { f ->
+            def head = f.readLines('UTF-8').take(6).join('\n')
+            !(head.contains("port of codetaylor's Athenaeum (Apache-2.0)") && head.contains('See NOTICE'))
+        }.collect { it.path }
+        if (missing) throw new GradleException("Missing modification notice in:\n - " + missing.join('\n - '))
+        logger.lifecycle("[athenaeum] licenseHeaderCheck: OK (${sources.files.size()} files)")
+    }
+}
+tasks.named('check') { dependsOn licenseHeaderCheck }
+
+// Sources jar, javadoc jar and POM (A7.2, D-A57): licence files present, nothing development-only, no dependency
+// declared in the POM (Athenaeum needs only Forge and Minecraft, which a mod POM does not declare).
+def verifyReleaseArtifacts = tasks.register('verifyReleaseArtifacts') {
+    group = 'verification'
+    description = 'Checks the sources jar, javadoc jar and POM of the release (A7.2).'
+    dependsOn 'sourcesJar', 'javadocJar', 'generatePomFileForMavenJavaPublication'
+    def sourcesFile = tasks.named('sourcesJar', Jar).flatMap { it.archiveFile }
+    def javadocFile = tasks.named('javadocJar', Jar).flatMap { it.archiveFile }
+    def pomFile = layout.buildDirectory.file('publications/mavenJava/pom-default.xml')
+    inputs.files(sourcesFile, javadocFile, pomFile)
+    doLast {
+        def problems = []
+        def entries = { File f -> def z = new java.util.zip.ZipFile(f); try { z.entries().toList()*.name } finally { z.close() } }
+        def src = entries(sourcesFile.get().asFile)
+        ['META-INF/LICENSE', 'META-INF/NOTICE', 'META-INF/mods.toml', 'pack.mcmeta',
+         'com/kuroneko87/athenaeum/Athenaeum.java'].each { if (!(it in src)) problems << "sources jar: missing ${it}" }
+        src.findAll { !it.endsWith('/') }.each { e ->
+            def ok = e in ['META-INF/LICENSE', 'META-INF/NOTICE', 'META-INF/mods.toml', 'META-INF/MANIFEST.MF', 'pack.mcmeta'] ||
+                    (e.startsWith('com/kuroneko87/athenaeum/') && e.endsWith('.java')) ||
+                    e.startsWith('assets/athenaeum/') || e.startsWith('data/athenaeum/')
+            if (!ok || e.contains('testmod')) problems << "sources jar: unexpected entry ${e}"
+        }
+        def doc = entries(javadocFile.get().asFile)
+        ['META-INF/LICENSE', 'META-INF/NOTICE', 'index.html'].each { if (!(it in doc)) problems << "javadoc jar: missing ${it}" }
+        if (!doc.any { it.startsWith('com/kuroneko87/athenaeum/api/') }) problems << 'javadoc jar: no api pages'
+        doc.findAll { it.contains('/internal/') || it.contains('testmod') }.each { problems << "javadoc jar: non-public page ${it}" }
+        def pom = pomFile.get().asFile.getText('UTF-8')
+        if (pom.contains('<dependencies>') || pom.contains('<dependency>')) problems << 'POM declares dependencies'
+        if (!pom.contains('Apache-2.0')) problems << 'POM has no Apache-2.0 licence'
+        if (!pom.contains("<version>${project.version}</version>")) problems << "POM version is not ${project.version}"
+        if (problems) throw new GradleException("Release artifact check failed:\n - " + problems.join('\n - '))
+        logger.lifecycle("[athenaeum] verifyReleaseArtifacts: OK (sources ${src.size()} entries, javadoc ${doc.size()} entries, POM without dependencies)")
+    }
+}
+tasks.named('build') { dependsOn verifyReleaseArtifacts }
+
+// Publications carry the reobfuscated jar: publishing waits for reobfJar (jar is only finalized by it).
+tasks.withType(AbstractPublishToMaven).configureEach { dependsOn 'reobfJar' }
+
+// Release bundle (A7.2, D-A57, D-A59): file-based Maven repository under build/repo and the distributable files with
+// SHA-256 and SHA-512 checksums under build/release. Checksums are computed from the files that are distributed.
+tasks.register('releaseArtifacts') {
+    group = 'publishing'
+    description = 'Builds the release bundle: build/repo (Maven) and build/release (jar, sources, javadoc, POM, checksums).'
+    dependsOn 'build', 'publishMavenJavaPublicationToReleaseRepository'
+    def outDir = layout.buildDirectory.dir('release')
+    def files = [tasks.named('jar', Jar).flatMap { it.archiveFile }, tasks.named('sourcesJar', Jar).flatMap { it.archiveFile },
+                 tasks.named('javadocJar', Jar).flatMap { it.archiveFile }]
+    def pomFile = layout.buildDirectory.file('publications/mavenJava/pom-default.xml')
+    outputs.dir(outDir)
+    doLast {
+        def dir = outDir.get().asFile
+        project.delete(dir)
+        dir.mkdirs()
+        def copies = files.collect { it.get().asFile }.collect { f -> def t = new File(dir, f.name); t.bytes = f.bytes; t }
+        def pomCopy = new File(dir, "${p('mod_id')}-${project.version}.pom")
+        pomCopy.bytes = pomFile.get().asFile.bytes
+        copies << pomCopy
+        ['SHA-256': 'SHA256SUMS', 'SHA-512': 'SHA512SUMS'].each { alg, name ->
+            def lines = copies.sort { it.name }.collect { f ->
+                def md = java.security.MessageDigest.getInstance(alg)
+                md.digest(f.bytes).encodeHex().toString() + '  ' + f.name
+            }
+            new File(dir, name).text = lines.join('\n') + '\n'
+        }
+        logger.lifecycle("[athenaeum] releaseArtifacts: ${copies.size()} files with SHA256SUMS and SHA512SUMS in ${dir}; Maven repository in ${layout.buildDirectory.dir('repo').get().asFile}")
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Public API documentation gate (A6.2, D-A50): runs the toolchain javadoc with doclint over the api and integration
+// packages. Fails on any public/protected member without a comment and on javadoc errors; every other doclint warning
+// (missing @param/@return, which D-A50 does not require when the description says it) is only counted in the report.
+// ---------------------------------------------------------------------------------------------
+def apiDocCheck = tasks.register('apiDocCheck') {
+    group = 'verification'
+    description = 'Fails when a public API member has no javadoc (A6.2, D-A50).'
+    dependsOn 'classes'
+    def apiSources = fileTree('src/main/java') {
+        include 'com/kuroneko87/athenaeum/api/**/*.java'
+        include 'com/kuroneko87/athenaeum/integration/**/*.java'
+    }
+    def classpath = sourceSets.main.compileClasspath + sourceSets.main.output
+    def javadocTool = javaToolchains.javadocToolFor { languageVersion = JavaLanguageVersion.of(17) }
+    def outDir = layout.buildDirectory.dir('tmp/apiDocCheck')
+    def report = layout.buildDirectory.file('reports/apiDocCheck.txt')
+    inputs.files(apiSources)
+    outputs.file(report)
+    doLast {
+        def dir = outDir.get().asFile
+        project.delete(dir)
+        dir.mkdirs()
+        def q = { String path -> '"' + path.replace('\\', '/') + '"' }
+        def argFile = new File(dir, 'args.txt')
+        argFile.text = (['-Xdoclint:all', '-protected', '-Xmaxwarns', '100000', '-Xmaxerrs', '100000', '-quiet',
+                         '-encoding', 'UTF-8', '-d', q(new File(dir, 'html').path), '-classpath', q(classpath.asPath)]
+                + apiSources.files.collect { q(it.path) }).join('\n')
+        def run = providers.exec {
+            executable javadocTool.get().executablePath.asFile
+            args "@${argFile.path}"
+            ignoreExitValue = true
+        }
+        def output = run.standardOutput.asText.get() + run.standardError.asText.get()
+        def lines = output.readLines()
+        def missing = lines.findAll { it.contains('warning: no comment') }
+        def errors = lines.findAll { it.contains(': error:') }
+        def counts = lines.findAll { it.contains(': warning: ') && !it.contains('warning: no comment') }
+                .collect { it.substring(it.indexOf(': warning: ') + 11).trim() }
+                .countBy { it }.sort { -it.value }
+        def summary = ["apiDocCheck: ${apiSources.files.size()} files, exit ${run.result.get().exitValue}",
+                       "members without a comment: ${missing.size()}", "errors: ${errors.size()}",
+                       'other doclint warnings (reported, not failing):'] + counts.collect { "  ${it.value} ${it.key}" }
+        def reportFile = report.get().asFile
+        reportFile.parentFile.mkdirs()
+        reportFile.text = (summary + ['', 'missing:'] + missing + ['', 'errors:'] + errors).join('\n') + '\n'
+        if (missing || errors || run.result.get().exitValue != 0) {
+            throw new GradleException("API documentation check failed (${missing.size()} without a comment, ${errors.size()} errors, "
+                    + "exit ${run.result.get().exitValue}):\n - " + (missing + errors).take(50).join('\n - ')
+                    + "\nFull report: ${reportFile}")
+        }
+        logger.lifecycle("[athenaeum] apiDocCheck: OK (${apiSources.files.size()} files; ${counts.values().sum() ?: 0} other doclint warnings reported in ${reportFile.name})")
+    }
+}
+tasks.named('check') { dependsOn apiDocCheck }
+
+// Stable API baseline and structural compatibility check (A7.1, D-A55, D-A56; policy in docs/COMPATIBILITY.md).
+// The baseline is written deliberately at a release (gradlew apiBaseline) and committed; the check runs in `check`.
+def apiBaselineFile = file('api/athenaeum-1.0.0.api')
+def apiCompatTask = { String name, String mode, String desc ->
+    tasks.register(name, JavaExec) {
+        group = 'verification'
+        description = desc
+        dependsOn 'classes', 'apicompatClasses'
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        classpath = sourceSets.apicompat.runtimeClasspath
+        mainClass = 'ApiCompat'
+        def classesDir = sourceSets.main.java.destinationDirectory
+        def report = layout.buildDirectory.file('reports/apiCompatCheck.txt')
+        inputs.dir(classesDir)
+        if (mode == 'check') {
+            inputs.file(apiBaselineFile)
+            outputs.file(report)
+        }
+        doFirst {
+            args mode, classesDir.get().asFile.path, apiBaselineFile.path, project.version.toString()
+            if (mode == 'check') args report.get().asFile.path
+        }
+    }
+}
+def apiCompatCheck = apiCompatTask('apiCompatCheck', 'check',
+        'Fails on a breaking change to the stable API, an exposed experimental/internal type, or a failed self-test (A7.1).')
+apiCompatTask('apiBaseline', 'write', 'Writes the stable API baseline api/athenaeum-1.0.0.api (release use only, A7.1).')
+tasks.named('check') { dependsOn apiCompatCheck }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Release path (GRADLE_STRATEGY §3): Pyrotech release builds consume this artifact via mavenLocal or a repo.
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = p('mod_id')
+            artifact jar
+            artifact sourcesJar
+            artifact javadocJar
+            pom {
+                name = p('mod_name')
+                description = 'Unofficial Minecraft 1.20.1 Forge port of codetaylor\'s Athenaeum library.'
+                url = p('mod_display_url')
+                licenses {
+                    license {
+                        name = 'Apache-2.0'
+                        url = 'https://www.apache.org/licenses/LICENSE-2.0'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'KuroNeko87'
+                        name = 'KuroNeko87'
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        mavenLocal()
+        // File-based release repository (A7.2, D-A57): build/repo, copied as-is to a host of the maintainer's choice.
+        maven {
+            name = 'release'
+            url = layout.buildDirectory.dir('repo')
+        }
+    }
+}

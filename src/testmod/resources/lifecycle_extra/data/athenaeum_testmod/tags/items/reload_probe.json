@@ -1,0 +1,5 @@
+{
+  "__comment": "Athenaeum A2.2 fixture (opt-in pack): adds minecraft:stick to the reload probe tag.",
+  "replace": false,
+  "values": [ "minecraft:stick" ]
+}

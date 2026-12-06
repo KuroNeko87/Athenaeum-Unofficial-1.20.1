@@ -1,0 +1,17 @@
+# Development-only test mod for Athenaeum. Never shipped (the jar task only packages the main source set).
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="athenaeum_testmod"
+version="${mod_version}"
+displayName="Athenaeum Test Mod (dev only)"
+description='''Reference blocks, recipes and GameTests that validate the Athenaeum library.'''
+
+[[dependencies.athenaeum_testmod]]
+    modId="athenaeum"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

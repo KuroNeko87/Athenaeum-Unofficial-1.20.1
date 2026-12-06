@@ -1,0 +1,9 @@
+{
+  "__comment": "Athenaeum lifecycle fixture: datapack REPLACEMENT (same id, different result) of a vanilla campfire recipe.",
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": { "item": "minecraft:potato" },
+  "result": "minecraft:poisonous_potato",
+  "experience": 0.35,
+  "cookingtime": 600
+}

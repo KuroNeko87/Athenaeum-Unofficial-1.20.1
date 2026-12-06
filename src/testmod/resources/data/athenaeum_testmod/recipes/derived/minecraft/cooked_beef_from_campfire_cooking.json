@@ -1,0 +1,5 @@
+{
+  "type": "athenaeum_testmod:echo",
+  "input": { "item": "minecraft:beef" },
+  "result": { "item": "minecraft:diamond" }
+}
