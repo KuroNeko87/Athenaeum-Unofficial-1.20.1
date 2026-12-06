@@ -13,7 +13,7 @@
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1 -Steps build,gametest
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1 -Steps lifecycle -Scenarios kubejs
 
-  Steps: build, gametest, server, client, scripted, stages, pyrotech, maven, lifecycle, pyrotech-lifecycle, pyrotech-jei, pyrotech-scripted, perf, claims  (default: all)
+  Steps: build, gametest, server, client, scripted, stages, pyrotech, maven, lifecycle, pyrotech-lifecycle, pyrotech-jei, pyrotech-scripted, perf, claims, rc, clean-server (default: all of these); final (A7.6, explicit only: -Steps build,final,clean-server -CandidateDir <validated build\release copy>)
   pyrotech-lifecycle (A5.4): Pyrotech's CraftTweaker / KubeJS scripting checks, one run per -Scenarios entry.
   pyrotech-jei (A5.5): Pyrotech's automatic JEI client check (a game window opens and closes by itself), one run per
   -Scenarios entry; restores the upstream JEI texture first (KI-16) and collects the screenshots.
@@ -38,6 +38,8 @@ param(
   [string[]] $Claims = @('ftbchunks', 'openpac'),
   [string] $PyrotechDir = (Join-Path $PSScriptRoot '..\..\..\Pyrotech'),
   [switch] $AcceptEula,
+  # A7.6 step `final`: the build\release folder of the validated release candidate (e.g. <run>\release-2)
+  [string] $CandidateDir = '',
   # JDK 17 used for every Gradle call (A7.2): the machine-specific org.gradle.java.home left the committed gradle.properties.
   [string] $JavaHome = 'C:\Modding\Minecraft\jdk',
   [int] $StartupTimeoutSec = 600
@@ -46,7 +48,7 @@ param(
 $ErrorActionPreference = 'Stop'
 # `powershell -File script.ps1 -Steps build,gametest` passes ONE string "build,gametest" (comma lists are only
 # parsed as arrays inside PowerShell), which matched no step and ran nothing (run 20261204-233117). Split them.
-$Known = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server')
+$Known = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server', 'final')
 $Steps = @($Steps | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $Scenarios = @($Scenarios | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $unknown = @($Steps | Where-Object { $Known -notcontains $_ })
@@ -198,7 +200,9 @@ Write-Host "Athenaeum: $Ath"; Write-Host "Pyrotech:  $Pyro"; Write-Host "Output:
 if ($Steps -contains 'build') {
   $rc = Invoke-Gradle $Ath 'athenaeum-build.log' @('clean', 'build')
   $buildLog = Join-Path $Out 'athenaeum-build.log'
-  $gates = @('verifyReleaseJar: OK', 'verifyReleaseArtifacts: OK', 'apiDocCheck: OK', 'licenseHeaderCheck: OK', '[apicompat] OK')
+  # A7.4/A7.6: the example mod compiles and the guide's snippets equal their source regions
+  $gates = @('verifyReleaseJar: OK', 'verifyReleaseArtifacts: OK', 'apiDocCheck: OK', 'licenseHeaderCheck: OK', '[apicompat] OK',
+    '> Task :compileExamplesJava', 'exampleSnippetCheck: DEVELOPER_GUIDE.md: 16 snippets')
   $missingGates = @($gates | Where-Object { -not (Select-String -Path $buildLog -SimpleMatch -Pattern $_ -Quiet) })
   $ok = ($rc -eq 0) -and $missingGates.Count -eq 0
   $compatLine = Select-String -Path $buildLog -SimpleMatch -Pattern '[apicompat] ' | Select-Object -Last 1
@@ -211,6 +215,15 @@ if ($Steps -contains 'build') {
     ($(if ($ok) { 'PASS' } else { 'FAIL' })) "exit $rc; $(if ($docLine) { $docLine.Line.Trim() } else { 'no apiDocCheck line' }); $(if ($compatLine) { $compatLine.Line.Trim() } else { 'no apicompat line' })$(if ($missingGates.Count) { '; missing: ' + ($missingGates -join ', ') }); see athenaeum-build.log"
   if (Test-Path (Join-Path $Ath 'build\libs')) {
     Get-ChildItem (Join-Path $Ath 'build\libs') | Select-Object Name, Length | Out-File (Join-Path $Out 'athenaeum-libs.txt')
+    # A7.6: independent of the Gradle checks, no distributable jar may contain the example mod (or the test mod)
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $leaks = @(); $jars = @(Get-ChildItem (Join-Path $Ath 'build\libs') -Filter 'athenaeum-*.jar')
+    foreach ($j in $jars) {
+      $zip = [System.IO.Compression.ZipFile]::OpenRead($j.FullName)
+      try { $leaks += @($zip.Entries | Where-Object { $_.FullName -match '^com/example/|testmod' } | ForEach-Object { "$($j.Name)!$($_.FullName)" }) } finally { $zip.Dispose() }
+    }
+    Add-Result 'V1X' 'Distributable jars (main, sources, javadoc) contain no example-mod or test-mod entries (A7.4, D-A58)' `
+      ($(if ($jars.Count -ge 3 -and $leaks.Count -eq 0) { 'PASS' } else { 'FAIL' })) "jars checked: $(($jars | ForEach-Object Name) -join ', '); leaked entries: $($leaks.Count)$(if ($leaks.Count) { ' (first: ' + $leaks[0] + ')' })"
   }
 }
 
@@ -821,6 +834,88 @@ if ($Steps -contains 'clean-server') {
             "$(if ($pyroInit) { 'Pyrotech init' } else { 'no Pyrotech init' }); gamestages integration=$gs; optional jars found $($optJars.Count)/$($optional.Count); error lines from our mods: $($ourErrors.Count)$(if ($ourErrors.Count) { ' (first: ' + $ourErrors[0].Line.Trim() + ')' }); load failure=$loadFail; exit $($proc.ExitCode)")
       }
     }
+  }
+}
+
+# --------------------------------------------------------------------------- A7.6: final release artifacts
+# After the version change (no -rc, no -SNAPSHOT): builds the release bundle and compares it with the validated release
+# candidate (-CandidateDir). Every entry must be identical, or identical once the candidate version string is replaced by
+# the final one (mods.toml, manifest, POM, javadoc titles); anything else is reported. Checks Pyrotech's declaration and
+# the jar it built (run `clean-server` in the same call for the production smoke test).
+if ($Steps -contains 'final') {
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $ver = Get-AthenaeumVersion
+  $pyroProps = if ($Pyro) { Get-Content (Join-Path $Pyro 'gradle.properties') } else { @() }
+  $pyroVer = ($pyroProps | Select-String '^athenaeum_version=(.+)$' | Select-Object -First 1)
+  $pyroRange = ($pyroProps | Select-String '^athenaeum_version_range=(.+)$' | Select-Object -First 1)
+  $pyroVer = if ($pyroVer) { $pyroVer.Matches[0].Groups[1].Value.Trim() } else { '' }
+  $pyroRange = if ($pyroRange) { $pyroRange.Matches[0].Groups[1].Value.Trim() } else { '' }
+  $stable = $ver -match '^1\.20\.1-\d+\.\d+\.\d+$'
+  $expectedRange = '[1.20.1-1.0.0,1.20.1-2.0.0)'
+  Add-Result 'F-version' "Final version $ver (no pre-release suffix); Pyrotech declares athenaeum_version=$ver and $expectedRange" `
+    ($(if ($stable -and $pyroVer -eq $ver -and $pyroRange -eq $expectedRange) { 'PASS' } else { 'FAIL' })) "mod_version=$ver; Pyrotech athenaeum_version=$pyroVer; range=$pyroRange"
+
+  $rcF = Invoke-Gradle $Ath 'final-release.log' @('clean', 'releaseArtifacts')
+  $finalDir = Join-Path $Out 'release-final'
+  if (Test-Path (Join-Path $Ath 'build\release')) { Copy-Item (Join-Path $Ath 'build\release') $finalDir -Recurse -Force }
+  if (-not $CandidateDir -or -not (Test-Path $CandidateDir)) {
+    Add-Result 'F-diff' 'Final artifacts differ from the validated release candidate only by the version' 'FAIL' "candidate folder not found: '$CandidateDir' (pass -CandidateDir)"
+  } elseif ($rcF -ne 0 -or -not (Test-Path $finalDir)) {
+    Add-Result 'F-diff' 'Final artifacts differ from the validated release candidate only by the version' 'FAIL' "releaseArtifacts exit $rcF; see final-release.log"
+  } else {
+    $candJar = Get-ChildItem $CandidateDir -Filter 'athenaeum-*.jar' | Where-Object { $_.Name -notmatch '-(sources|javadoc)\.jar$' } | Select-Object -First 1
+    $candVer = $candJar.BaseName -replace '^athenaeum-', ''
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $read = {
+      param($path)
+      $map = @{}
+      $zip = [System.IO.Compression.ZipFile]::OpenRead($path)
+      try {
+        foreach ($e in $zip.Entries) {
+          $st = $e.Open(); $ms = New-Object System.IO.MemoryStream; $st.CopyTo($ms); $st.Close(); $map[$e.FullName] = $ms.ToArray()
+        }
+      } finally { $zip.Dispose() }
+      $map
+    }
+    $same = 0; $versionOnly = @(); $problems = @()
+    foreach ($cf in Get-ChildItem $CandidateDir -File | Where-Object { $_.Name -notlike 'SHA*SUMS' }) {
+      $fname = $cf.Name.Replace($candVer, $ver)
+      $ff = Join-Path $finalDir $fname
+      if (-not (Test-Path $ff)) { $problems += "missing in final: $fname"; continue }
+      if ($cf.Extension -ne '.jar') {
+        $a = [IO.File]::ReadAllText($cf.FullName).Replace($candVer, $ver); $b = [IO.File]::ReadAllText($ff)
+        if ($a -ceq $b) { $versionOnly += $fname } else { $problems += "$fname differs beyond the version" }
+        continue
+      }
+      $ca = & $read $cf.FullName; $fa = & $read $ff
+      $names = @($ca.Keys | ForEach-Object { $_.Replace($candVer, $ver) })
+      foreach ($n in @($fa.Keys | Where-Object { $names -notcontains $_ })) { $problems += "${fname}: new entry $n" }
+      foreach ($k in $ca.Keys) {
+        $n = $k.Replace($candVer, $ver)
+        if (-not $fa.ContainsKey($n)) { $problems += "${fname}: entry removed $k"; continue }
+        $x = $ca[$k]; $y = $fa[$n]
+        if ([Convert]::ToBase64String($x) -ceq [Convert]::ToBase64String($y)) { $same++; continue }
+        $tx = $utf8.GetString($x).Replace($candVer, $ver); $ty = $utf8.GetString($y)
+        if ($k -notmatch '\.class$' -and $tx -ceq $ty) { $versionOnly += "${fname}!$n" } else { $problems += "${fname}: $n differs beyond the version" }
+      }
+    }
+    Copy-Item $CandidateDir (Join-Path $Out 'release-candidate-compared') -Recurse -Force
+    ($versionOnly + @('--- problems ---') + $problems) | Set-Content (Join-Path $Out 'final-diff.txt')
+    Add-Result 'F-diff' "Final artifacts ($ver) differ from the validated release candidate ($candVer) only by the version string (A7.6)" `
+      ($(if ($problems.Count -eq 0 -and $versionOnly.Count -gt 0) { 'PASS' } else { 'FAIL' })) `
+      ("identical entries: $same; version-only differences: $($versionOnly.Count) ($(($versionOnly | Select-Object -First 8) -join ', ')); other differences: $($problems.Count)$(if ($problems.Count) { ' (' + (($problems | Select-Object -First 5) -join '; ') + ')' }); full list: final-diff.txt; " +
+       "SHA-256: $(if (Test-Path (Join-Path $finalDir 'SHA256SUMS')) { (Get-Content (Join-Path $finalDir 'SHA256SUMS')) -join ' ; ' } else { 'missing' })")
+  }
+  # Pyrotech's built jar declares the stable range (the jar from clean-server, or a fresh build against mavenLocal)
+  if ($Pyro) {
+    $pj = Get-ChildItem (Join-Path $Pyro 'build\libs') -Filter 'pyrotech-*.jar' -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '-(sources|javadoc)\.jar$' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    $toml = ''
+    if ($pj) {
+      $zip = [System.IO.Compression.ZipFile]::OpenRead($pj.FullName)
+      try { $e = $zip.GetEntry('META-INF/mods.toml'); if ($e) { $r = New-Object IO.StreamReader($e.Open()); $toml = $r.ReadToEnd(); $r.Close() } } finally { $zip.Dispose() }
+    }
+    $declares = $toml -match [regex]::Escape("versionRange=`"$expectedRange`"")
+    Add-Result 'F-pyrotech' "Pyrotech's built jar requires Athenaeum $expectedRange" ($(if ($declares) { 'PASS' } else { 'FAIL' })) "jar: $(if ($pj) { $pj.Name } else { 'none (run clean-server in the same call)' }); declared: $declares"
   }
 }
 

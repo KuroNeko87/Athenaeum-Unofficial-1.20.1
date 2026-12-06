@@ -11,13 +11,14 @@ Prepared in A7.2 (D-A57). Items marked **KuroNeko87** are the maintainer's actio
 ## Final build (after acceptance)
 - [ ] `mod_version=1.20.1-1.0.0` in gradle.properties; CHANGELOG section `[1.20.1-1.0.0]` with the date.
 - [ ] Pyrotech `athenaeum_version=1.20.1-1.0.0`, `athenaeum_version_range=[1.20.1-1.0.0,1.20.1-2.0.0)`.
-- [ ] `verify-a1.ps1 -Steps build,release` plus the production smoke test on the final artifacts.
-- [ ] Diff of the final bundle against the validated candidate shows only version and release metadata changes.
+- [ ] `verify-a1.ps1 -Steps build,clean-server,final -AcceptEula -CandidateDir <run>\release-2`: V1, V1X, the production
+      smoke test (CS-*) on the final artifacts, F-version, F-diff (only the version string differs from the validated
+      candidate), F-pyrotech (Pyrotech's jar requires `[1.20.1-1.0.0,1.20.1-2.0.0)`).
 - [ ] `build/release` archived with SHA256SUMS and SHA512SUMS.
 
 ## Publication (KuroNeko87)
-- [ ] Confirm the repository URL and issue tracker (`mod_display_url`, `mod_issue_tracker` in gradle.properties; today
-      the GitHub profile https://github.com/KuroNeko87). If they change, rebuild before publishing.
+- [x] Repository URL and issue tracker set to the published repository (`mod_display_url`, `mod_issue_tracker`; set before
+      the A7.6 regression so the validated candidate already carries them).
 - [ ] Tag the release commit `v1.20.1-1.0.0`.
 - [ ] GitHub release: upload the four files and both checksum files from `build/release`; text from the CHANGELOG.
 - [ ] CurseForge / Modrinth: project page from docs/release/STORE_PAGE.md; upload `athenaeum-1.20.1-1.0.0.jar` only;

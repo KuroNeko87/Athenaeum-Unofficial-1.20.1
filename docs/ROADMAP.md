@@ -46,6 +46,8 @@ After A7, Pyrotech M2–M12 continue as in Pyrotech PORTING_ROADMAP, depending o
 | Promotion of experimental APIs (fluids, large stacks, zone renderers, sync diagnostics) | first Pyrotech device that uses each | minor, with a DECISION_LOG entry |
 | A8 candidate: GUI library | only if Artisan Worktables is authorized | — |
 
+The three resizable handlers are evaluated together for shared infrastructure when the first of them is needed, from the real consumer requirements and without a design fixed in advance (D-A62).
+
 ## 3. Complexity comparison: standalone library vs internal replacement
 
 | Aspect | Internal replacement (previous D-05) | Standalone Athenaeum (this proposal) |

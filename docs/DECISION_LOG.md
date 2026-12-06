@@ -413,3 +413,9 @@ requirements under the compatibility policy.
 
 ### D-A61 · APPROVED (KuroNeko87, 2026-12-06) · Credits and AI note
 Credits name KuroNeko87 (port) and codetaylor (original) only. AI assistance is mentioned in one short README line and nowhere else: removed from NOTICE, `mod_credits` and the store-page draft; commits carry no AI co-author trailers. Same for Pyrotech (its D-20 amended).
+
+### D-A62 · DIRECTIVE (KuroNeko87, 2026-12-06) · Resizable inventories after 1.0.0
+The five A7.5 gaps stay post-1.0 work; none is implemented in A7. When the resizable inventories are built (growing
+handler, growing large-stack handler, growing handler with per-item limits), evaluate shared infrastructure between
+them first and avoid needless duplication, but prescribe no design until the actual requirements of their first
+consumers (Pyrotech campfire, compost and compacting bins, pit kiln, bags) have been examined.

@@ -52,7 +52,8 @@ in §5 below for the released version.
    `api/athenaeum-1.0.0.api` deliberately (commit it with the release).
 3. Run the verification (`tools/verify/verify-a1.ps1`; a release candidate gets the full regression including `rc` and
    `clean-server`, plus the production client check (docs/release/PRODUCTION_CLIENT_CHECK.md); a version-only change
-   from a validated candidate gets `build,release,clean-server` as the production smoke test).
+   from a validated candidate gets `-Steps build,clean-server,final -CandidateDir <the candidate's build\release copy>`:
+   the production smoke test plus the comparison that the final artifacts differ from the candidate only by the version).
 4. `gradlew clean releaseArtifacts`; the files under `build/release` are the release.
 5. Follow docs/release/RELEASE_CHECKLIST.md (tagging and publication are the maintainer's actions).
 
@@ -60,4 +61,5 @@ in §5 below for the released version.
 | Version | Byte-identical | Normalized-equivalent only | Notes |
 |---|---|---|---|
 | 1.20.1-1.0.0-rc.1 (first build) | **all four files** (run 20261206-131656) | none | JDK 17.0.5, Gradle 8.8 wrapper. Checksums superseded: NOTICE and `mod_credits` changed afterwards (D-A61), so the rc.1 artifacts are rebuilt and re-recorded at the regression |
-| 1.20.1-1.0.0-rc.1 (after D-A61 metadata) | to be confirmed by the `release` step of the A7.6 regression | | Checksums of the validated candidate, run 20261206-144511: jar `e92997880762152002e4109832f685b3903c8619117c8f5d74daea43babfcc7d`, sources `0d09b112952998bac5a943f2b0913c8fb2db79e4d1207179f7179f7a7932c89a`, javadoc `d21e8e268ab2ea98a827bd0b8d27db74fc6174e4a22fc60a0bea59b9e798b2b1`, POM `36c9f8def9b008c2fdf3d4cc5c54d2a0656f38cad7c508020cc41dd8de8d2d16` |
+| 1.20.1-1.0.0-rc.1 (after D-A61 metadata) | not re-measured | | Superseded before A7.6: the repository URL, issue tracker and mod description were updated (gradle.properties). Checksums from run 20261206-144511, for the record: jar `e92997880762152002e4109832f685b3903c8619117c8f5d74daea43babfcc7d`, sources `0d09b112952998bac5a943f2b0913c8fb2db79e4d1207179f7179f7a7932c89a`, javadoc `d21e8e268ab2ea98a827bd0b8d27db74fc6174e4a22fc60a0bea59b9e798b2b1`, POM `36c9f8def9b008c2fdf3d4cc5c54d2a0656f38cad7c508020cc41dd8de8d2d16` |
+| 1.20.1-1.0.0-rc.1 (A7.6 candidate: repository URLs, current description) | to be confirmed by the `release` step of the A7.6 regression | | The validated candidate; its `build\release` copy is the reference for the final comparison |
