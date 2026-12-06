@@ -1,6 +1,11 @@
 # Changelog (Athenaeum 1.20.1)
 
 ## [Unreleased]
+### A7.3 – Release-candidate validation tooling (2026-12-06)
+- Verify step `rc`: every Pyrotech check against the published release-candidate jar instead of the sibling project.
+- Verify step `clean-server`: production servers from the official Forge installer with only release jars (three mod sets).
+- `tools/release/prepare-prism-instance.ps1` and docs/release/PRODUCTION_CLIENT_CHECK.md for the single production-client session.
+
 ### Publication preparation (2026-12-06)
 - README added (installation, credits, licence). Published files name only KuroNeko87 and the upstream author; private development notes are kept out of the repository.
 - No JDK path committed in either project.

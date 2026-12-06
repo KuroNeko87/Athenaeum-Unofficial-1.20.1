@@ -50,8 +50,9 @@ in §5 below for the released version.
 1. Version: `mod_version` in gradle.properties (`1.20.1-X.Y.Z`, candidates `-rc.N`). CHANGELOG section for the version.
 2. API: `gradlew apiCompatCheck` passes; at a major or minor release with additions, `gradlew apiBaseline` rewrites
    `api/athenaeum-1.0.0.api` deliberately (commit it with the release).
-3. Run the verification (`tools/verify/verify-a1.ps1`; a release candidate gets the full regression, a version-only change
-   from a validated candidate gets `build,release` plus the production smoke test).
+3. Run the verification (`tools/verify/verify-a1.ps1`; a release candidate gets the full regression including `rc` and
+   `clean-server`, plus the production client check (docs/release/PRODUCTION_CLIENT_CHECK.md); a version-only change
+   from a validated candidate gets `build,release,clean-server` as the production smoke test).
 4. `gradlew clean releaseArtifacts`; the files under `build/release` are the release.
 5. Follow docs/release/RELEASE_CHECKLIST.md (tagging and publication are the maintainer's actions).
 

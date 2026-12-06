@@ -33,7 +33,7 @@
   Athenaeum Unofficial - KuroNeko87.
 #>
 param(
-  [string[]] $Steps = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims'),
+  [string[]] $Steps = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server'),
   [string[]] $Scenarios = @('none', 'crafttweaker', 'kubejs', 'both'),
   [string[]] $Claims = @('ftbchunks', 'openpac'),
   [string] $PyrotechDir = (Join-Path $PSScriptRoot '..\..\..\Pyrotech'),
@@ -46,7 +46,7 @@ param(
 $ErrorActionPreference = 'Stop'
 # `powershell -File script.ps1 -Steps build,gametest` passes ONE string "build,gametest" (comma lists are only
 # parsed as arrays inside PowerShell), which matched no step and ran nothing (run 20261204-233117). Split them.
-$Known = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims')
+$Known = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server')
 $Steps = @($Steps | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $Scenarios = @($Scenarios | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $unknown = @($Steps | Where-Object { $Known -notcontains $_ })
@@ -64,6 +64,8 @@ $Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $Out = Join-Path $Ath "verification\$Stamp"
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Results = New-Object System.Collections.Generic.List[object]
+# Extra Gradle arguments for every Pyrotech call; the 'rc' step sets the release-candidate jar mode (A7.3).
+$PyroArgs = @()
 
 function Add-Result([string]$Id, [string]$Check, [string]$Status, [string]$Evidence) {
   $Results.Add([pscustomobject]@{ Id = $Id; Check = $Check; Status = $Status; Evidence = $Evidence })
@@ -575,33 +577,35 @@ if ($Steps -contains 'lifecycle') {
 }
 
 # --------------------------------------------------------------------------- Pyrotech scripting (A5.4)
-if ($Steps -contains 'pyrotech-lifecycle') {
-  if (-not $Pyro) { Add-Result 'P-lifecycle' 'Pyrotech scripting checks' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
+# $Sfx: '' (sibling Athenaeum) or '-rc' (the release-candidate jar, A7.3); $script:PyroArgs carries the Gradle switch.
+function Invoke-PyrotechLifecycle([string]$Sfx) {
+  if (-not $Pyro) { Add-Result "P-lifecycle$Sfx" 'Pyrotech scripting checks' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
   else {
     foreach ($s in $Scenarios) {
       $runDir = "run\lifecycle-$s"
-      $rc = Invoke-Gradle $Pyro "pyrotech-lifecycle-$s-gametest.log" @("-Ppyrotech.lifecycle=$s", 'runGameTestServer')
-      Save-GameLogs $Pyro $runDir "pyrotech-lifecycle-$s-gametest"
-      $latest = Join-Path $Out "pyrotech-lifecycle-$s-gametest-latest.log"
+      $rc = Invoke-Gradle $Pyro "pyrotech-lifecycle-$s$Sfx-gametest.log" ($script:PyroArgs + @("-Ppyrotech.lifecycle=$s", 'runGameTestServer'))
+      Save-GameLogs $Pyro $runDir "pyrotech-lifecycle-$s$Sfx-gametest"
+      $latest = Join-Path $Out "pyrotech-lifecycle-$s$Sfx-gametest-latest.log"
       $r = Get-GameTestResult $latest
       $done = (Test-Path $latest) -and (Select-String -Path $latest -Pattern "\[scripting\] RESULT PASS scenario $s" -Quiet)
       $first = if (Test-Path $latest) { Select-String -Path $latest -Pattern '\[scripting\] (?!ok |RESULT|scenario)' | Select-Object -First 1 } else { $null }
-      Add-Result "P-$s" "Pyrotech scripting, scenario '$s': full scripts, reduced scripts, none, full again through /reload (inherited and crude-only additions, source removal with descendants, exclusions, replacement by id, overlap by id, rule off, 1.12 removals, stages, biome speeds)" `
+      Add-Result "P-$s$Sfx" "Pyrotech scripting, scenario '$s': full scripts, reduced scripts, none, full again through /reload (inherited and crude-only additions, source removal with descendants, exclusions, replacement by id, overlap by id, rule off, 1.12 removals, stages, biome speeds)" `
         ($(if ($rc -eq 0 -and $r -and $r.Ok -and $done) { 'PASS' } else { 'FAIL' })) "exit $rc; $(if ($r) { $r.Line } else { 'no GameTest summary' }); walkthrough complete=$done$(if ($first) { '; first problem: ' + $first.Line.Trim() })"
     }
   }
 }
+if ($Steps -contains 'pyrotech-lifecycle') { Invoke-PyrotechLifecycle '' }
 
 # --------------------------------------------------------------------------- Pyrotech JEI (A5.5)
-if ($Steps -contains 'pyrotech-jei') {
-  if (-not $Pyro) { Add-Result 'J-jei' 'Pyrotech JEI client checks' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
+function Invoke-PyrotechJei([string]$Sfx) {
+  if (-not $Pyro) { Add-Result "J-jei$Sfx" 'Pyrotech JEI client checks' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
   else {
     # PNGs never travel through the cloud transfer (Pyrotech KI-16): restore the JEI background from the pinned archive.
-    $restoreLog = Join-Path $Out 'pyrotech-restore-textures.log'
+    $restoreLog = Join-Path $Out "pyrotech-restore-textures$Sfx.log"
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Pyro 'tools\restore-upstream-textures.ps1') *> $restoreLog
     $restoreRc = $LASTEXITCODE
     $restoreLast = (Get-Content $restoreLog -ErrorAction SilentlyContinue | Select-Object -Last 1)
-    Add-Result 'J-textures' 'Upstream textures restored byte-for-byte from the pinned archive (incl. the JEI background textures/gui/jei9.png)' `
+    Add-Result "J-textures$Sfx" 'Upstream textures restored byte-for-byte from the pinned archive (incl. the JEI background textures/gui/jei9.png)' `
       ($(if ($restoreRc -eq 0) { 'PASS' } else { 'FAIL' })) "exit $restoreRc; $restoreLast"
 
     foreach ($s in $Scenarios) {
@@ -610,31 +614,32 @@ if ($Steps -contains 'pyrotech-jei') {
       $shotDir = Join-Path $Pyro "$runDir\screenshots"
       if (Test-Path $report) { Remove-Item $report -Force }
       if (Test-Path $shotDir) { Get-ChildItem $shotDir -Filter 'a5_jei_*.png' | Remove-Item -Force }
-      $line = Invoke-GradleUntil $Pyro $runDir "pyrotech-jei-$s-client.log" @("-Ppyrotech.lifecycle=$s", '-Ppyrotech.jei=true', 'runClient') 'jei/client\] RESULT'
-      Save-GameLogs $Pyro $runDir "pyrotech-jei-$s-client"
-      if (Test-Path $report) { Copy-Item $report (Join-Path $Out "pyrotech-jei-$s-client-report.txt") -Force }
-      $shotOut = Join-Path $Out "screenshots\pyrotech-jei-$s"
+      $line = Invoke-GradleUntil $Pyro $runDir "pyrotech-jei-$s$Sfx-client.log" ($script:PyroArgs + @("-Ppyrotech.lifecycle=$s", '-Ppyrotech.jei=true', 'runClient')) 'jei/client\] RESULT'
+      Save-GameLogs $Pyro $runDir "pyrotech-jei-$s$Sfx-client"
+      if (Test-Path $report) { Copy-Item $report (Join-Path $Out "pyrotech-jei-$s$Sfx-client-report.txt") -Force }
+      $shotOut = Join-Path $Out "screenshots\pyrotech-jei-$s$Sfx"
       New-Item -ItemType Directory -Force -Path $shotOut | Out-Null
       $shots = @()
       if (Test-Path $shotDir) { $shots = @(Get-ChildItem $shotDir -Filter 'a5_jei_*.png'); $shots | Copy-Item -Destination $shotOut -Force }
       $pass = (Test-Path $report) -and (Select-String -Path $report -Pattern 'RESULT PASS' -Quiet)
       $phases = if (Test-Path $report) { @(Select-String -Path $report -Pattern '^PASS ').Count } else { 0 }
       $firstFail = if (Test-Path $report) { Select-String -Path $report -Pattern '^FAIL ' | Select-Object -First 1 } else { $null }
-      $clientLog = Join-Path $Out "pyrotech-jei-$s-client-latest.log"
+      $clientLog = Join-Path $Out "pyrotech-jei-$s$Sfx-client-latest.log"
       $errors = @(Select-String -Path $clientLog -Pattern 'integration\.jei|DryingRackCategory|PyrotechJeiPlugin' -ErrorAction SilentlyContinue |
           Where-Object { $_.Line -match 'ERROR|Exception' })
       $ok = $pass -and $shots.Count -eq 4 -and $errors.Count -eq 0
-      Add-Result "J-$s" "Pyrotech JEI client, scenario '$s': both categories show exactly the expected recipes (ids, order, inputs, outputs, durations with config modifiers, sources, tooltips, catalysts) through config change, scripts, test datapack, module off/on and reloads; screenshots (review them)" `
-        ($(if ($ok) { 'PASS' } else { 'FAIL' })) ("$(if ($line) { $line.Trim() } else { 'no RESULT line before timeout' }); phases passed $phases; screenshots $($shots.Count)/4 in screenshots\pyrotech-jei-$s\; Pyrotech JEI error lines $($errors.Count)" +
+      Add-Result "J-$s$Sfx" "Pyrotech JEI client, scenario '$s': both categories show exactly the expected recipes (ids, order, inputs, outputs, durations with config modifiers, sources, tooltips, catalysts) through config change, scripts, test datapack, module off/on and reloads; screenshots (review them)" `
+        ($(if ($ok) { 'PASS' } else { 'FAIL' })) ("$(if ($line) { $line.Trim() } else { 'no RESULT line before timeout' }); phases passed $phases; screenshots $($shots.Count)/4 in screenshots\pyrotech-jei-$s$Sfx\; Pyrotech JEI error lines $($errors.Count)" +
           $(if ($firstFail) { '; first failure: ' + $firstFail.Line.Trim() } else { '' }))
     }
   }
 }
+if ($Steps -contains 'pyrotech-jei') { Invoke-PyrotechJei '' }
 
 # A6.3 (D-A54; Pyrotech KI-18 item 8): Pyrotech's scripted ladder check, a scripted client against a dedicated server.
-if ($Steps -contains 'pyrotech-scripted') {
-  if (-not $Pyro) { Add-Result 'P-ladder' 'Pyrotech scripted ladder climb' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
-  elseif (-not (Test-Eula $Pyro)) { Add-Result 'P-ladder' 'Pyrotech scripted ladder climb' 'SKIPPED' 'run\eula.txt is not eula=true' }
+function Invoke-PyrotechScripted([string]$Sfx) {
+  if (-not $Pyro) { Add-Result "P-ladder$Sfx" 'Pyrotech scripted ladder climb' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
+  elseif (-not (Test-Eula $Pyro)) { Add-Result "P-ladder$Sfx" 'Pyrotech scripted ladder climb' 'SKIPPED' 'run\eula.txt is not eula=true' }
   else {
     $srvRel = 'run\scripted-server'
     $cliRel = 'run\scripted-client'
@@ -648,14 +653,14 @@ if ($Steps -contains 'pyrotech-scripted') {
       'level-type=minecraft\:flat', 'spawn-protection=0', 'gamemode=survival', 'difficulty=peaceful',
       'spawn-monsters=false', 'max-tick-time=-1', 'view-distance=4', 'simulation-distance=4')
     # bring the client's project cache up to date before any game runs (see Invoke-ScriptedPair)
-    $prc = Invoke-Gradle $Pyro 'pyrotech-scripted-prime-client.log' @('--project-cache-dir', '.gradle-scripted', '-Ppyrotech.scripted=client', 'gametestClasses', 'prepareRunClient')
+    $prc = Invoke-Gradle $Pyro "pyrotech-scripted$Sfx-prime-client.log" ($script:PyroArgs + @('--project-cache-dir', '.gradle-scripted', '-Ppyrotech.scripted=client', 'gametestClasses', 'prepareRunClient'))
     if ($prc -ne 0) { Write-Host "  priming the client build cache failed (exit $prc); the launch will compile itself" -ForegroundColor Yellow }
     $srvLog = Join-Path $srv 'logs\latest.log'
     if (Test-Path $srvLog) { Remove-Item $srvLog -Force -ErrorAction SilentlyContinue }
     $ladderStart = Get-Date
-    Write-Host "> $Pyro> gradlew -Ppyrotech.scripted=server runServer  (background)" -ForegroundColor Cyan
+    Write-Host "> $Pyro> gradlew $($script:PyroArgs -join ' ') -Ppyrotech.scripted=server runServer  (background)" -ForegroundColor Cyan
     $sp = Start-Process -FilePath cmd.exe -WorkingDirectory $Pyro -PassThru -WindowStyle Minimized `
-        -ArgumentList "/c gradlew.bat --no-daemon --console=plain -Ppyrotech.scripted=server runServer > `"$(Join-Path $Out 'pyrotech-scripted-server.log')`" 2>&1"
+        -ArgumentList "/c gradlew.bat --no-daemon --console=plain $($script:PyroArgs -join ' ') -Ppyrotech.scripted=server runServer > `"$(Join-Path $Out "pyrotech-scripted$Sfx-server.log")`" 2>&1"
     $deadline = (Get-Date).AddSeconds($StartupTimeoutSec)
     $ready = $null
     while ((Get-Date) -lt $deadline -and -not $sp.HasExited -and -not $ready) {
@@ -664,18 +669,155 @@ if ($Steps -contains 'pyrotech-scripted') {
     }
     $clientLine = $null
     if ($ready) {
-      $clientLine = Invoke-GradleUntil $Pyro $cliRel 'pyrotech-scripted-client.log' `
-          @('--project-cache-dir', '.gradle-scripted', '-Ppyrotech.scripted=client', 'runClient') '\[pyrotech-scripted/client\] RESULT'
+      $clientLine = Invoke-GradleUntil $Pyro $cliRel "pyrotech-scripted$Sfx-client.log" `
+          ($script:PyroArgs + @('--project-cache-dir', '.gradle-scripted', '-Ppyrotech.scripted=client', 'runClient')) '\[pyrotech-scripted/client\] RESULT'
     }
     if (-not $sp.HasExited) { & taskkill.exe /PID $sp.Id /T /F | Out-Null; Start-Sleep -Seconds 3 }
-    Save-GameLogs $Pyro $srvRel 'pyrotech-scripted-server'
-    Save-GameLogs $Pyro $cliRel 'pyrotech-scripted-client'
+    Save-GameLogs $Pyro $srvRel "pyrotech-scripted$Sfx-server"
+    Save-GameLogs $Pyro $cliRel "pyrotech-scripted$Sfx-client"
     $check = (Get-RunLogLines $Pyro $srvRel $ladderStart) | Select-String -Pattern '\[pyrotech-scripted/server\] CHECK ladder (PASS|FAIL).*$' -ErrorAction SilentlyContinue | Select-Object -Last 1
     $ok = $ready -and $clientLine -and ($clientLine -match 'RESULT PASS') -and $check -and $check.Matches[0].Groups[1].Value -eq 'PASS'
-    $evidence = if (-not $ready) { 'dedicated server did not reach Done (see pyrotech-scripted-server.log)' } else {
+    $evidence = if (-not $ready) { 'dedicated server did not reach Done (see pyrotech-scripted$Sfx-server.log)' } else {
       "client: $(if ($clientLine) { ($clientLine -replace '^.*\[pyrotech-scripted/client\] ', '').Trim() } else { 'no RESULT line before timeout' }); server: $(if ($check) { ($check.Line -replace '^.*\[pyrotech-scripted/server\] ', '').Trim() } else { 'no CHECK line' })" }
-    Add-Result 'P-ladder' 'Pyrotech drying-rack ladder with a scripted client on a dedicated server (KI-18 item 8): walking into a column of 4 racks climbs, sneaking holds, the descent is limited to the climb speed, the server accepts the height and no fall damage is taken' `
+    Add-Result "P-ladder$Sfx" 'Pyrotech drying-rack ladder with a scripted client on a dedicated server (KI-18 item 8): walking into a column of 4 racks climbs, sneaking holds, the descent is limited to the climb speed, the server accepts the height and no fall damage is taken' `
       ($(if ($ok) { 'PASS' } else { 'FAIL' })) $evidence
+  }
+}
+if ($Steps -contains 'pyrotech-scripted') { Invoke-PyrotechScripted '' }
+
+# --------------------------------------------------------------------------- A7.3: Pyrotech against the release candidate
+# The release-candidate jar (reobfuscated, published to mavenLocal) instead of the sibling project, for every Pyrotech
+# check: build, GameTests and restart, scripting walkthroughs, JEI clients, the scripted ladder pair (A7_PLAN R3.1).
+function Get-AthenaeumVersion { (Get-Content (Join-Path $Ath 'gradle.properties') | Select-String '^mod_version=(.+)$').Matches[0].Groups[1].Value.Trim() }
+if ($Steps -contains 'rc') {
+  if (-not $Pyro) { Add-Result 'RC-pyrotech' 'Pyrotech against the release candidate' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
+  else {
+    $ver = Get-AthenaeumVersion
+    $rc1 = Invoke-Gradle $Ath 'rc-athenaeum-publish.log' @('clean', 'publishToMavenLocal')
+    $m2Jar = Join-Path $env:USERPROFILE ".m2\repository\com\kuroneko87\athenaeum\$ver\athenaeum-$ver.jar"
+    $libJar = Join-Path $Ath "build\libs\athenaeum-$ver.jar"
+    $same = (Test-Path $m2Jar) -and (Test-Path $libJar) -and ((Get-FileHash $m2Jar).Hash -eq (Get-FileHash $libJar).Hash)
+    $rc2 = Invoke-Gradle $Pyro 'rc-pyrotech-build.log' @('-Dpyrotech.useMavenAthenaeum=true', 'clean', 'build')
+    $art = Select-String -Path (Join-Path $Out 'rc-pyrotech-build.log') -Pattern 'Athenaeum source: artifact' -Quiet
+    $rc3 = Invoke-Gradle $Pyro 'rc-pyrotech-gametest.log' @('-Dpyrotech.useMavenAthenaeum=true', 'runGameTestServer')
+    Save-GameLogs $Pyro 'run' 'rc-pyrotech-gametest'
+    $r = Get-GameTestResult (Join-Path $Out 'rc-pyrotech-gametest-latest.log')
+    $debug = Join-Path $Out 'rc-pyrotech-gametest-debug.log'
+    $fromJar = Select-String -Path $debug -Pattern ("Found valid mod file athenaeum-" + [regex]::Escape($ver) + "\.jar with \{athenaeum\}") -Quiet -ErrorAction SilentlyContinue
+    $fromDirs = Select-String -Path $debug -Pattern 'Athenaeum\\build\\(classes|resources)' -Quiet -ErrorAction SilentlyContinue
+    $rc4 = Invoke-Gradle $Pyro 'rc-pyrotech-gametest-restart.log' @('-Dpyrotech.useMavenAthenaeum=true', 'runGameTestServer')
+    Save-GameLogs $Pyro 'run' 'rc-pyrotech-gametest-restart'
+    $restart = Select-String -Path (Join-Path $Out 'rc-pyrotech-gametest-restart-latest.log') -Pattern '\[restart\] VERIFIED' -Quiet -ErrorAction SilentlyContinue
+    $ok = $rc1 -eq 0 -and $same -and $rc2 -eq 0 -and $art -and $rc3 -eq 0 -and $r -and $r.Ok -and $fromJar -and -not $fromDirs -and $rc4 -eq 0 -and $restart
+    Add-Result 'RC-pyrotech' "Pyrotech built and tested against the release candidate athenaeum-$ver.jar (mavenLocal, reobfuscated; GameTests + restart; no sibling classes)" `
+      ($(if ($ok) { 'PASS' } else { 'FAIL' })) "exits $rc1/$rc2/$rc3/$rc4; published jar = build jar: $same; artifact mode=$art; loaded from the jar=$fromJar; sibling dirs used=$fromDirs; $(if ($r) { $r.Line } else { 'no GameTest summary' }); restart verified=$restart"
+    $script:PyroArgs = @('-Dpyrotech.useMavenAthenaeum=true')
+    try {
+      Invoke-PyrotechLifecycle '-rc'
+      Invoke-PyrotechJei '-rc'
+      Invoke-PyrotechScripted '-rc'
+    } finally { $script:PyroArgs = @() }
+  }
+}
+
+# --------------------------------------------------------------------------- A7.3: clean production servers
+# The official Forge 1.20.1-47.3.0 installer builds a production server (SRG names, no dev runtime); only release jars go
+# into mods\: Athenaeum alone; with Pyrotech (built against the release candidate); with Pyrotech and the optional
+# integrations (CraftTweaker, KubeJS + Rhino + Architectury, GameStages + Bookshelf, JEI) as their published jars from
+# the Gradle cache. The server starts, reaches Done, runs the queued `stop`, and its log is checked (A7_PLAN R3.3).
+function Find-CachedJar([string]$Group, [string]$Artifact, [string]$Version) {
+  $root = Join-Path $env:USERPROFILE ".gradle\caches\modules-2\files-2.1\$Group\$Artifact\$Version"
+  if (-not (Test-Path $root)) { return $null }
+  Get-ChildItem $root -Recurse -Filter '*.jar' | Where-Object { $_.Name -notmatch '-(sources|javadoc|api)\.jar$' } | Select-Object -First 1
+}
+if ($Steps -contains 'clean-server') {
+  $csRoot = Join-Path $Ath 'run\clean-server'
+  if (-not (Test-Eula $Ath)) { Add-Result 'CS-install' 'Clean Forge installation' 'SKIPPED' 'run\eula.txt is not eula=true (pass -AcceptEula)' }
+  else {
+    $ver = Get-AthenaeumVersion
+    New-Item -ItemType Directory -Force -Path $csRoot | Out-Null
+    # release artifacts with fresh checksums, then Pyrotech built against them
+    $rcA = Invoke-Gradle $Ath 'clean-server-release.log' @('releaseArtifacts', 'publishToMavenLocal')
+    $relDir = Join-Path $Ath 'build\release'
+    if (Test-Path $relDir) { Copy-Item $relDir (Join-Path $Out 'release-candidate') -Recurse -Force }
+    $athJar = Join-Path $relDir "athenaeum-$ver.jar"
+    $rcP = Invoke-Gradle $Pyro 'clean-server-pyrotech-build.log' @('-Dpyrotech.useMavenAthenaeum=true', 'clean', 'build')
+    $pyroJar = Get-ChildItem (Join-Path $Pyro 'build\libs') -Filter 'pyrotech-*.jar' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -notmatch '-(sources|javadoc)\.jar$' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    # Forge installer (cached), production server installed once
+    $installer = Join-Path $csRoot 'forge-1.20.1-47.3.0-installer.jar'
+    $base = Join-Path $csRoot 'base'
+    $installOk = $true
+    try {
+      if (-not (Test-Path $installer)) {
+        Invoke-WebRequest -UseBasicParsing -Uri 'https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-installer.jar' -OutFile $installer
+      }
+      if (-not (Test-Path (Join-Path $base 'libraries\net\minecraftforge\forge\1.20.1-47.3.0\win_args.txt'))) {
+        New-Item -ItemType Directory -Force -Path $base | Out-Null
+        $installLog = Join-Path $Out 'clean-server-install.log'
+        & cmd.exe /c "`"$env:JAVA_HOME\bin\java.exe`" -jar `"$installer`" --installServer `"$base`" > `"$installLog`" 2>&1"
+        $installOk = $LASTEXITCODE -eq 0
+      }
+    } catch { $installOk = $false; Write-Host "  Forge installer: $($_.Exception.Message)" -ForegroundColor Yellow }
+    $installOk = $installOk -and (Test-Path (Join-Path $base 'libraries\net\minecraftforge\forge\1.20.1-47.3.0\win_args.txt'))
+    Add-Result 'CS-install' 'Release candidate artifacts (fresh checksums) and a clean Forge 1.20.1-47.3.0 server from the official installer' `
+      ($(if ($rcA -eq 0 -and $rcP -eq 0 -and $installOk -and (Test-Path $athJar) -and $pyroJar) { 'PASS' } else { 'FAIL' })) `
+      ("release exit $rcA; Pyrotech build exit $rcP; installer ok=$installOk; $(if (Test-Path (Join-Path $relDir 'SHA256SUMS')) { 'SHA-256: ' + ((Get-Content (Join-Path $relDir 'SHA256SUMS')) -join ' ; ') } else { 'no SHA256SUMS' }); Pyrotech jar: $(if ($pyroJar) { $pyroJar.Name } else { 'missing' })")
+    if ($installOk -and (Test-Path $athJar) -and $pyroJar) {
+      $optional = @(
+        @('curse.maven', 'crafttweaker-239197', '6914010'), @('curse.maven', 'kubejs-238086', '5853326'),
+        @('maven.modrinth', 'sk9knFPE', 'uNALdylI'), @('dev.architectury', 'architectury-forge', '9.2.14'),
+        @('maven.modrinth', 'game-stages', 'El97XbC9'), @('maven.modrinth', 'bookshelf-lib', 'tNwsir0K'),
+        @('mezz.jei', 'jei-1.20.1-forge', '15.20.0.130'))
+      $optJars = @($optional | ForEach-Object { Find-CachedJar $_[0] $_[1] $_[2] } | Where-Object { $_ })
+      $sets = [ordered]@{
+        'athenaeum' = @(Get-Item $athJar)
+        'pyrotech'  = @((Get-Item $athJar), $pyroJar)
+        'optional'  = @((Get-Item $athJar), $pyroJar) + $optJars
+      }
+      foreach ($name in $sets.Keys) {
+        $dir = Join-Path $csRoot $name
+        if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
+        Copy-Item $base $dir -Recurse
+        $mods = Join-Path $dir 'mods'
+        New-Item -ItemType Directory -Force -Path $mods | Out-Null
+        $sets[$name] | ForEach-Object { Copy-Item $_.FullName $mods }
+        Set-Content -Path (Join-Path $dir 'eula.txt') -Value 'eula=true' -Encoding ASCII
+        Set-Content -Path (Join-Path $dir 'server.properties') -Encoding ASCII -Value @(
+          'online-mode=false', 'server-port=25594', 'level-name=world', 'level-type=minecraft\:flat', 'view-distance=4', 'simulation-distance=4')
+        $stdin = Join-Path $dir 'stop.txt'
+        Set-Content -Path $stdin -Value 'stop' -Encoding ASCII
+        Write-Host "> clean server '$name': $(($sets[$name] | ForEach-Object Name) -join ', ')" -ForegroundColor Cyan
+        $proc = Start-Process -FilePath (Join-Path $env:JAVA_HOME 'bin\java.exe') -WorkingDirectory $dir -PassThru -WindowStyle Minimized `
+            -ArgumentList '@user_jvm_args.txt', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/win_args.txt', 'nogui' `
+            -RedirectStandardInput $stdin -RedirectStandardOutput (Join-Path $Out "clean-server-$name-console.log") -RedirectStandardError (Join-Path $Out "clean-server-$name-stderr.log")
+        if (-not $proc.WaitForExit($StartupTimeoutSec * 1000)) { & taskkill.exe /PID $proc.Id /T /F | Out-Null }
+        Save-GameLogs $csRoot $name "clean-server-$name"
+        $latest = Join-Path $Out "clean-server-$name-latest.log"
+        $debug = Join-Path $Out "clean-server-$name-debug.log"
+        $text = if (Test-Path $latest) { Get-Content $latest } else { @() }
+        $done = $text | Select-String -Pattern 'Done \(\d' | Select-Object -First 1
+        $athInit = $text | Select-String -SimpleMatch 'Athenaeum Unofficial initialized' -Quiet
+        $scroll = $text | Select-String -Pattern 'Scroll protection: ' | Select-Object -First 1
+        $post = $text | Select-String -Pattern 'Recipe post-processing: (\d+) processor\(s\) \((\d+) failed\), (\d+) added' | Select-Object -Last 1
+        $pyroInit = $text | Select-String -Pattern 'Pyrotech \(Unofficial Port\) constructed with \d+ modules' | Select-Object -First 1
+        $gs = $text | Select-String -SimpleMatch "[athenaeum] Integration 'gamestages' loaded" -Quiet
+        $ourErrors = @($text | Select-String -Pattern '(?i)(athenaeum|pyrotech|kuroneko87)' | Where-Object { $_.Line -match '/ERROR\]|Exception|NoSuchMethod|NoClassDefFound|ClassNotFound|Mixin apply failed' } |
+            Where-Object { $_.Line -notmatch 'malformed|intentional' })
+        $loadFail = $text | Select-String -Pattern 'Mod loading has failed|Missing or unsupported mandatory dependencies|Failed to create mod instance' -Quiet
+        $found = if (Test-Path $debug) { @(Select-String -Path $debug -Pattern 'Found valid mod file (\S+) with \{([^}]*)\}' | ForEach-Object { $_.Matches[0].Groups[2].Value }) } else { @() }
+        $expectIds = switch ($name) { 'athenaeum' { @('athenaeum') } 'pyrotech' { @('athenaeum', 'pyrotech') } default { @('athenaeum', 'pyrotech', 'crafttweaker', 'kubejs', 'gamestages', 'jei') } }
+        $missingIds = @($expectIds | Where-Object { $found -notcontains $_ })
+        $ok = $done -and $athInit -and $scroll -and -not $loadFail -and $ourErrors.Count -eq 0 -and $missingIds.Count -eq 0
+        # Athenaeum alone has no post-processor to run; with Pyrotech the crude -> drying rack inheritance must add recipes
+        if ($name -ne 'athenaeum') { $ok = $ok -and $pyroInit -and $post -and $post.Matches[0].Groups[2].Value -eq '0' -and [int]$post.Matches[0].Groups[3].Value -gt 0 }
+        if ($name -eq 'optional') { $ok = $ok -and $gs -and $optJars.Count -eq $optional.Count }
+        Add-Result "CS-$name" "Clean production server, mods: $name (release jars only; reaches Done, our mods load, with Pyrotech the recipe inheritance adds recipes, no errors from our mods, stops cleanly)" `
+          ($(if ($ok) { 'PASS' } else { 'FAIL' })) ("$(if ($done) { ($done.Line -replace '^.*\]: ', '').Trim() } else { 'no Done line' }); mods: $($found -join ', ')$(if ($missingIds.Count) { '; MISSING: ' + ($missingIds -join ', ') }); " +
+            "Athenaeum init=$athInit; $(if ($scroll) { ($scroll.Line -replace '^.*\]: ', '').Trim() } else { 'no scroll-protection line' }); $(if ($post) { ($post.Line -replace '^.*\]: ', '').Trim() } else { 'no post-processing line' }); " +
+            "$(if ($pyroInit) { 'Pyrotech init' } else { 'no Pyrotech init' }); gamestages integration=$gs; optional jars found $($optJars.Count)/$($optional.Count); error lines from our mods: $($ourErrors.Count)$(if ($ourErrors.Count) { ' (first: ' + $ourErrors[0].Line.Trim() + ')' }); load failure=$loadFail; exit $($proc.ExitCode)")
+      }
+    }
   }
 }
 
