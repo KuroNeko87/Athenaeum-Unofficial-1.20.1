@@ -32,7 +32,19 @@ Pyrotech **M1 becomes "Foundation + Athenaeum integration"**. Representative Pyr
 | 5 | A5 | M3 continues | **Done differently (A5_PLAN, D-34):** the inheritance engine was validated with **drying rack ← crude drying rack** (stone kiln ← pit kiln comes with those devices); `DataRegistry` carries stage requirements, inheritance switches and biome speeds (materials/fuels in M5/M7); crude drying rack at full parity |
 | 6 | A6–A7 | M3/M4 devices in volume | full Pyrotech M1 audit; Athenaeum 1.0.0 |
 
-After A7, Pyrotech M2–M12 continue as in Pyrotech PORTING_ROADMAP. Any Athenaeum gap found during Pyrotech work becomes an Athenaeum patch release (coordinated change set, version bump) and is never worked around inside Pyrotech.
+After A7, Pyrotech M2–M12 continue as in Pyrotech PORTING_ROADMAP, depending on `[1.20.1-1.0.0,1.20.1-2.0.0)`. Any Athenaeum gap found during Pyrotech work becomes an Athenaeum release in a coordinated change set (new API: minor; fix: patch; COMPATIBILITY.md) and is never worked around inside Pyrotech.
+
+**Post-1.0 work, driven by consumers (A7.5).** Every 1.12 class now has a disposition (`audit/ath_status.csv`, PYROTECH_COVERAGE_MATRIX). Open items, each started only when its first consumer is ported (Pyrotech docs/ATHENAEUM_REUSE.md):
+
+| Item | First consumer | Release |
+|---|---|---|
+| LIFO item handler (`LIFOStackHandler`) | Pyrotech campfire (M2) | minor |
+| Growing item handler (`DynamicStackHandler`) | compost bin, compacting bin (M3) | minor |
+| Growing large-stack handler (`LargeDynamicStackHandler`) | pit kiln, pit ash (M3) | minor (with `LargeItemHandler` promotion) |
+| Fluid-container zones (`InteractionBucketBase`) | soaking pot, barrel (M3) | minor (with fluid API promotion) |
+| Growing large handler with per-item limit (`LargeDynamicItemLimitedStackHandler`) | bags (M4) | minor |
+| Promotion of experimental APIs (fluids, large stacks, zone renderers, sync diagnostics) | first Pyrotech device that uses each | minor, with a DECISION_LOG entry |
+| A8 candidate: GUI library | only if Artisan Worktables is authorized | — |
 
 ## 3. Complexity comparison: standalone library vs internal replacement
 

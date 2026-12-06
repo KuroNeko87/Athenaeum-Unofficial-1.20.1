@@ -7,12 +7,14 @@ Every Athenaeum class Pyrotech 1.12.2 depends on (directly or transitively), the
 | Milestone | Classes needed by Pyrotech | Pyrotech import sites |
 |---|---|---|
 | A1 | 28 | 121 |
-| A2 | 67 | 559 |
-| A3 | 14 | 186 |
+| A2 | 63 | 549 |
+| A3 | 12 | 156 |
 | A4 | 10 | 99 |
 | A5 | 15 | 222 |
+| A3+A4 | 1 | 25 |
+| post-1.0 | 5 | 15 |
 
-**Progress** (Pyrotech-needed classes, from `audit/ath_status.csv`): done 31 · not_started 81 · replaced 7 · replaced_native 15. `done` = 1.20.1 equivalent exists in Athenaeum; `replaced_native` = Forge/vanilla provides it; `replaced` = superseded by another Athenaeum API; `moved` = re-planned to the listed milestone.
+**Progress** (Pyrotech-needed classes, from `audit/ath_status.csv`): consumer 4 · done 51 · gap 5 · replaced 15 · replaced_native 59. `done` = 1.20.1 equivalent exists in Athenaeum; `replaced_native` = Forge/vanilla provides it; `replaced` = superseded by another Athenaeum API; `consumer` = belongs in the consumer mod, no library API; `not_needed` = no consumer; `deferred` = only other downstream mods need it; `gap` = needed by Pyrotech, not in Athenaeum 1.0.0 (milestone post-1.0; the status names the first consumer) (A7.5; Pyrotech docs/ATHENAEUM_REUSE.md).
 
 | Class | Package | Pyrotech files | Classification | 1.16 starting point | Delivered in | Pyrotech-called methods (refs) | Status |
 |---|---|---|---|---|---|---|---|
@@ -44,109 +46,109 @@ Every Athenaeum class Pyrotech 1.12.2 depends on (directly or transitively), the
 | `RegistryEventHandlerNoOp` | registry | 0 (transitive) | Replace with native |  | A1 |  | replaced_native → DeferredRegister / RegisterEvent (D-A06) |
 | `ITileEntityRegistrationStrategy` | registry.strategy | 0 (transitive) | Replace with native |  | A1 |  | replaced_native → RegistryBundle.blockEntity (D-A06) |
 | `IBlockColored` | spi | 0 (transitive) | Modernize |  | A1 |  | replaced_native → RegisterColorHandlersEvent (D-A13) |
-| `StackHelper` | util | 62 | Modernize | yes | A2 | getItemBurnTime(5), decreaseStackInSlot(3), getTagSafe(17), decrease(1), addToInventoryOrSpawn(3), spawnStackHandlerContentsOnTop(24), spawnStackHandlerContentsOnTop(24), spawnStackHandlerSlotContentsOnTop(8), spawnStack… | not_started |
-| `Properties` | util | 43 | Replace with native |  | A2 |  | not_started |
+| `StackHelper` | util | 62 | Modernize | yes | A2 | getItemBurnTime(5), decreaseStackInSlot(3), getTagSafe(17), decrease(1), addToInventoryOrSpawn(3), spawnStackHandlerContentsOnTop(24), spawnStackHandlerContentsOnTop(24), spawnStackHandlerSlotContentsOnTop(8), spawnStack… | replaced → api.inventory.ItemHandlers.dropContents (contents on break) + native ForgeHooks.getBurnTime, ItemHandlerHelper.giveItemToPlayer, ItemStack#getOrCreateTag, Containers.dropItemStack (A7.5) |
+| `Properties` | util | 43 | Replace with native |  | A2 |  | replaced_native → BlockStateProperties (A7.5) |
 | `ITileData` | network.tile.spi | 36 | Modernize | yes | A2 |  | done → ISyncedData (D-A20) |
-| `RandomHelper` | util | 33 | Preserve |  | A2 | random(71) | not_started |
+| `RandomHelper` | util | 33 | Preserve |  | A2 | random(71) | replaced_native → RandomSource (Level#getRandom) (A7.5) |
 | `ITileDataItemStackHandler` | network.tile.spi | 25 | Modernize | yes | A2 |  | replaced → ObservableItemHandler + SyncedItemHandler (D-A20) |
 | `TileEntityDataBase` | network.tile.spi | 25 | Modernize | yes | A2 | onTileDataUpdate(10), getUpdateTag(2), getUpdatePacket(1), onDataPacket(1) | done → SyncedBlockEntity (D-A20) |
-| `AABBHelper` | util | 24 | Modernize |  | A2 | rotateHorizontalCCW90Centered(7), create(72) | not_started |
-| `BlockHelper` | util | 21 | Modernize |  | A2 | notifyBlockUpdate(11), forBlocksInRange(3), forBlocksInRangeShuffled(1), forBlocksInCube(9), forBlocksInCubeShuffled(5) | not_started |
+| `AABBHelper` | util | 24 | Modernize |  | A2 | rotateHorizontalCCW90Centered(7), create(72) | replaced → zones: InteractionZone.Builder#pixels (rotated with the facing); block shapes: Block.box; shape rotation by facing stays in Pyrotech (D-A28) |
+| `BlockHelper` | util | 21 | Modernize |  | A2 | notifyBlockUpdate(11), forBlocksInRange(3), forBlocksInRangeShuffled(1), forBlocksInCube(9), forBlocksInCubeShuffled(5) | replaced_native → Level#sendBlockUpdated; BlockPos.betweenClosed/withinManhattan (shuffled iteration stays in Pyrotech) (A7.5) |
 | `TileDataItemStackHandler` | network.tile.data | 18 | Modernize | yes | A2 | getStackHandler(10), <init>(27), <init>(27) | done → SyncedItemHandler (per-slot deltas) (D-A20) |
 | `ObservableStackHandler` | inventory | 17 | Modernize | yes | A2 | addObserver(28) | done → api.inventory.ObservableItemHandler (D-A20) |
-| `ArrayHelper` | util | 17 | Preserve |  | A2 | combine(1), combine(1), copy(10), copy(10), contains(26), containsInt(2), getOrLast(12), getOrLast(12), getOrLast(12) | not_started |
-| `ModelRegistrationHelper` | util | 17 | Replace with native |  | A2 | registerBlockItemModels(8), registerBlockItemModel(2), registerVariantBlockItemModels(9), registerBlockItemModelForMeta(2), registerItemModels(9), registerItemModels(9), registerItemModel(13), registerItemModel(13), regi… | not_started |
+| `ArrayHelper` | util | 17 | Preserve |  | A2 | combine(1), combine(1), copy(10), copy(10), contains(26), containsInt(2), getOrLast(12), getOrLast(12), getOrLast(12) | replaced_native → JDK Arrays/List (A7.5) |
+| `ModelRegistrationHelper` | util | 17 | Replace with native |  | A2 | registerBlockItemModels(8), registerBlockItemModel(2), registerVariantBlockItemModels(9), registerBlockItemModelForMeta(2), registerItemModels(9), registerItemModels(9), registerItemModel(13), registerItemModel(13), regi… | replaced_native → JSON models / datagen (D-A06) |
 | `TileDataFloat` | network.tile.data | 15 | Modernize | yes | A2 | set(66), get(89), add(37), <init>(19), <init>(19) | done → SyncedFloat (epsilon) (D-A20) |
-| `OreDictHelper` | util | 15 | Replace with native |  | A2 | register(2), contains(18) | not_started |
-| `ParseResult` | parser.recipe.item | 14 | Replace with native |  | A2 | getDomain(10), getPath(10), getMeta(17), toString(3), matches(8), <init>(6), <init>(6), <init>(6) | not_started |
-| `RecipeItemParser` | parser.recipe.item | 14 | Replace with native |  | A2 | parse(16) | not_started |
+| `OreDictHelper` | util | 15 | Replace with native |  | A2 | register(2), contains(18) | replaced_native → item tags (TagKey); Pyrotech ORE_DICTIONARY_MIGRATION.md (A7.5) |
+| `ParseResult` | parser.recipe.item | 14 | Replace with native |  | A2 | getDomain(10), getPath(10), getMeta(17), toString(3), matches(8), <init>(6), <init>(6), <init>(6) | replaced_native → ResourceLocation/TagKey in configs; Ingredient and ItemStack codecs; RecipeJson errors for recipe files (meta strings obsolete after the flattening) (A7.5) |
+| `RecipeItemParser` | parser.recipe.item | 14 | Replace with native |  | A2 | parse(16) | replaced_native → ResourceLocation/TagKey in configs; Ingredient and ItemStack codecs; RecipeJson errors for recipe files (meta strings obsolete after the flattening) (A7.5) |
 | `ITileDataService` | network.tile | 12 | Modernize | yes | A2 |  | done → api.blockentity.BlockEntitySync (D-A20) |
-| `MalformedRecipeItemException` | parser.recipe.item | 11 | Replace with native |  | A2 |  | not_started |
-| `Injector` | util | 11 | Replace with native |  | A2 | inject(36) | not_started |
+| `MalformedRecipeItemException` | parser.recipe.item | 11 | Replace with native |  | A2 |  | replaced_native → ResourceLocation/TagKey in configs; Ingredient and ItemStack codecs; RecipeJson errors for recipe files (meta strings obsolete after the flattening) (A7.5) |
+| `Injector` | util | 11 | Replace with native |  | A2 | inject(36) | replaced_native → RegistryObject fields (DeferredRegister) (D-A04) |
 | `TileDataLargeItemStackHandler` | network.tile.data | 10 | Modernize | yes | A2 | <init>(10), <init>(10) | done → SyncedItemHandler (count-safe: CountLarge NBT, varint wire) (D-A22) |
-| `StringHelper` | util | 10 | Preserve |  | A2 | ticksToHMS(13) | not_started |
+| `StringHelper` | util | 10 | Preserve |  | A2 | ticksToHMS(13) | replaced_native → StringUtil.formatTickDuration (A7.5) |
 | `ObservableFluidTank` | inventory | 8 | Modernize | yes | A2 | addObserver(12), fillInternal(13), drainInternal(4) | done → api.inventory.ObservableFluidTank (also reports setFluid) (D-A20) |
-| `IPacketService` | network | 8 | Replace with native | yes | A2 |  | not_started |
+| `IPacketService` | network | 8 | Replace with native | yes | A2 |  | replaced_native → Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages (A7.5) |
 | `ITileDataFluidTank` | network.tile.spi | 8 | Modernize | yes | A2 |  | replaced → ObservableFluidTank + SyncedFluidTank (D-A20) |
 | `TileDataBoolean` | network.tile.data | 7 | Modernize | yes | A2 | set(44), get(63), <init>(8), <init>(8) | done → SyncedBoolean (D-A20) |
 | `TileDataFluidTank` | network.tile.data | 7 | Modernize | yes | A2 | getFluidTank(9), <init>(7), <init>(7) | done → SyncedFluidTank (D-A20) |
 | `LargeObservableStackHandler` | inventory | 6 | Modernize | yes | A2 | addObserver(7) | done → api.inventory.LargeItemHandler (observable) (D-A22) |
-| `IPacketRegistry` | network | 6 | Replace with native |  | A2 |  | not_started |
+| `IPacketRegistry` | network | 6 | Replace with native |  | A2 |  | replaced_native → Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages (A7.5) |
 | `TileDataInteger` | network.tile.data | 6 | Modernize | yes | A2 | set(33), get(58), add(26), <init>(8), <init>(8) | done → SyncedInt (D-A20) |
-| `EnumMaterial` | reference | 6 | Modernize |  | A2 | getToolMaterial(12) | not_started |
-| `DynamicStackHandler` | inventory | 4 | Modernize | yes | A2 | getTotalItemCount(9), getFirstNonEmptyItemStack(3), insertItem(14), extractItem(16), extractItem(16), insertItem(14), clearStacks(1) | not_started |
-| `FacingHelper` | util | 4 | Modernize |  | A2 | rotateFacingCW(7), rotateFacingCW(7), translateFacing(1) | not_started |
-| `LargeDynamicStackHandler` | inventory | 3 | Modernize | yes | A2 | serializeNBT(5), deserializeNBT(5), <init>(1) | not_started |
+| `EnumMaterial` | reference | 6 | Modernize |  | A2 | getToolMaterial(12) | consumer → Pyrotech tool tiers: ForgeTier + TierSortingRegistry (materials registry, Pyrotech D-12) (Pyrotech M2) (A7.5) |
+| `FacingHelper` | util | 4 | Modernize |  | A2 | rotateFacingCW(7), rotateFacingCW(7), translateFacing(1) | replaced_native → Direction#getClockWise/getCounterClockWise; RelativeSide for capabilities (A7.5) |
 | `TileDataBase` | network.tile.spi | 3 | Modernize | yes | A2 | addChangeObserver(5), isDirty(4), forceUpdate(1), update(5) | done → SyncedDataBase (D-A20) |
-| `ModuleMaterials` | reference | 3 | Modernize |  | A2 |  | not_started |
+| `ModuleMaterials` | reference | 3 | Modernize |  | A2 |  | consumer → Pyrotech tool tiers (Pyrotech D-12) (Pyrotech M2) (A7.5) |
 | `TileEntityBase` | spi | 3 | Modernize |  | A2 |  | done → SyncedBlockEntity (D-A20) |
-| `PacketBlockPosBase` | spi.packet | 3 | Replace with native | yes | A2 | fromBytes(6), toBytes(6) | not_started |
-| `FluidUtilFix` | util | 3 | Replace with native |  | A2 | interactWithFluidHandler(2), tryPlaceFluid(5), tryPlaceFluid(5) | not_started |
-| `TickCounter` | util | 3 | Preserve |  | A2 | increment(3), increment(3), <init>(3), <init>(3) | not_started |
+| `PacketBlockPosBase` | spi.packet | 3 | Replace with native | yes | A2 | fromBytes(6), toBytes(6) | replaced_native → SimpleChannel message record with FriendlyByteBuf#writeBlockPos; block entity data goes through SyncedBlockEntity (A7.5) |
+| `FluidUtilFix` | util | 3 | Replace with native |  | A2 | interactWithFluidHandler(2), tryPlaceFluid(5), tryPlaceFluid(5) | replaced_native → Forge FluidUtil (1.12 bugs fixed upstream) (A7.5) |
+| `TickCounter` | util | 3 | Preserve |  | A2 | increment(3), increment(3), <init>(3), <init>(3) | consumer → an int field in the block entity (as the ported drying rack does) (Pyrotech M1) (A7.5) |
 | `IObservableStackHandler` | inventory | 2 | Modernize | yes | A2 |  | done → ObservableItemHandler.Listener (D-A20) |
-| `LIFOStackHandler` | inventory | 2 | Modernize | yes | A2 | insertItem(6), extractItem(8), getLastNonEmptyIndex(1), getFirstEmptyIndex(2) | not_started |
-| `FileHelper` | util | 2 | Preserve | yes | A2 | closeSilently(4) | not_started |
-| `FluidHelper` | util | 2 | Modernize | yes | A2 | playFluidFillSoundServer(2), playFluidEmptySoundServer(1) | not_started |
-| `MathConstants` | util | 2 | Preserve | yes | A2 |  | not_started |
-| `LargeDynamicItemLimitedStackHandler` | inventory | 1 | Modernize | yes | A2 | insertItem(4), insertItem(4) | not_started |
+| `FileHelper` | util | 2 | Preserve | yes | A2 | closeSilently(4) | replaced_native → try-with-resources (A7.5) |
+| `FluidHelper` | util | 2 | Modernize | yes | A2 | playFluidFillSoundServer(2), playFluidEmptySoundServer(1) | replaced_native → FluidType#getSound(SoundActions.BUCKET_FILL/BUCKET_EMPTY) (A7.5) |
+| `MathConstants` | util | 2 | Preserve | yes | A2 |  | replaced_native → Mth / Math constants (A7.5) |
 | `SCPacketTileData` | network.tile | 1 | Modernize | yes | A2 |  | done → internal BlockEntityDataPacket (Athenaeum channel) (D-A20) |
 | `TileDataString` | network.tile.data | 1 | Modernize |  | A2 | set(6), get(3), <init>(1), <init>(1) | done → SyncedString (D-A20) |
-| `CloneStateMapper` | util | 1 | Replace with native |  | A2 | forBlock(1) | not_started |
-| `EnchantmentHelper` | util | 1 | Replace with native |  | A2 | getExperienceToNextLevel(1) | not_started |
-| `IngredientHelper` | util | 1 | Modernize |  | A2 | fromStackWithNBT(1) | not_started |
-| `PacketHelper` | util | 1 | Replace with native |  | A2 | writeString(2), readString(2) | not_started |
-| `WeightedPicker` | util | 1 | Preserve |  | A2 | add(1), get(1), toString(2), <init>(1), <init>(1) | not_started |
+| `CloneStateMapper` | util | 1 | Replace with native |  | A2 | forBlock(1) | replaced_native → blockstate JSON / datagen (D-A06) |
+| `EnchantmentHelper` | util | 1 | Replace with native |  | A2 | getExperienceToNextLevel(1) | replaced_native → net.minecraft.world.item.enchantment.EnchantmentHelper (A7.5) |
+| `IngredientHelper` | util | 1 | Modernize |  | A2 | fromStackWithNBT(1) | replaced_native → Forge StrictNBTIngredient / PartialNBTIngredient (A7.5) |
+| `PacketHelper` | util | 1 | Replace with native |  | A2 | writeString(2), readString(2) | replaced_native → FriendlyByteBuf#readUtf/writeUtf (A7.5) |
+| `WeightedPicker` | util | 1 | Preserve |  | A2 | add(1), get(1), toString(2), <init>(1), <init>(1) | replaced_native → SimpleWeightedRandomList / WeightedRandom (A7.5) |
 | `IObservableFluidTank` | inventory | 0 (transitive) | Modernize | yes | A2 |  | done → ObservableFluidTank.Listener (D-A20) |
 | `LargeItemStackHandler` | inventory | 0 (transitive) | Modernize | yes | A2 |  | done → api.inventory.LargeItemHandler + LargeStacks (CountLarge kept) (D-A22) |
-| `NetworkEntityIdSupplier` | network | 0 (transitive) | Replace with native |  | A2 |  | not_started |
-| `PacketRegistry` | network | 0 (transitive) | Replace with native |  | A2 |  | not_started |
-| `PacketService` | network | 0 (transitive) | Replace with native | yes | A2 |  | not_started |
-| `ThreadedNetworkWrapper` | network | 0 (transitive) | Replace with native |  | A2 |  | not_started |
+| `NetworkEntityIdSupplier` | network | 0 (transitive) | Replace with native |  | A2 |  | replaced_native → Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages (A7.5) |
+| `PacketRegistry` | network | 0 (transitive) | Replace with native |  | A2 |  | replaced_native → Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages (A7.5) |
+| `PacketService` | network | 0 (transitive) | Replace with native | yes | A2 |  | replaced_native → Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages (A7.5) |
+| `ThreadedNetworkWrapper` | network | 0 (transitive) | Replace with native |  | A2 |  | replaced_native → Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages (A7.5) |
 | `TileDataService` | network.tile | 0 (transitive) | Modernize | yes | A2 |  | done → internal SyncTracker (per-level, explicit release: #8 fix) (D-A20) |
 | `TileDataServiceContainer` | network.tile | 0 (transitive) | Modernize | yes | A2 |  | replaced → single Athenaeum channel; no per-mod service container (D-A20) |
-| `TileDataServiceLogger` | network.tile | 0 (transitive) | Modernize | yes | A2 |  | not_started |
+| `TileDataServiceLogger` | network.tile | 0 (transitive) | Modernize | yes | A2 |  | replaced → api.blockentity.BlockEntitySync diagnostics (experimental) + /athenaeum client inspect (D-A20) |
 | `TileDataTracker` | network.tile | 0 (transitive) | Modernize | yes | A2 |  | done → SyncedDataSet (D-A20) |
-| `TileDataServiceClientMonitor` | network.tile.client | 0 (transitive) | Modernize | yes | A2 |  | not_started |
-| `TileDataTrackerUpdateMonitor` | network.tile.client | 0 (transitive) | Modernize | yes | A2 |  | not_started |
+| `TileDataServiceClientMonitor` | network.tile.client | 0 (transitive) | Modernize | yes | A2 |  | replaced → api.blockentity.BlockEntitySync diagnostics (experimental) + internal ClientInspectCommand (D-A20) |
+| `TileDataTrackerUpdateMonitor` | network.tile.client | 0 (transitive) | Modernize | yes | A2 |  | replaced → api.blockentity.BlockEntitySync diagnostics (experimental) + internal ClientInspectCommand (D-A20) |
 | `ITileDataContainer` | network.tile.spi | 0 (transitive) | Modernize | yes | A2 |  | done → ISyncedDataHost (D-A20) |
-| `TileEntityDataContainerBase` | network.tile.spi | 0 (transitive) | Modernize |  | A2 |  | not_started |
-| `CPacketTileEntityBase` | spi.packet | 0 (transitive) | Replace with native | yes | A2 |  | not_started |
-| `IInteraction` | interaction.spi | 63 | Modernize |  | A3 |  | not_started |
-| `IBlockInteractable` | interaction.spi | 32 | Modernize |  | A3 |  | not_started |
-| `ITileInteractable` | interaction.spi | 28 | Modernize |  | A3 |  | not_started |
-| `InteractionItemStack` | interaction.spi | 25 | Modernize |  | A3 | getTransform(4), getStackInSlot(77), insert(1), isEmpty(88), isItemStackValid(5), interact(5), renderSolidPass(20), renderSolidPassText(8), getTextOffset(6), renderAdditivePass(16), forceRenderAdditivePassWhileSneaking(1… | not_started |
-| `InteractionBounds` | interaction.api | 14 | Modernize |  | A3 |  | not_started |
-| `InteractionUseItemBase` | interaction.spi | 9 | Modernize |  | A3 |  | not_started |
-| `InteractionBucketBase` | interaction.spi | 5 | Modernize |  | A3 |  | not_started |
-| `IInteractionItem` | interaction.spi | 2 | Modernize |  | A3 |  | not_started |
-| `IInteractionItemStack` | interaction.spi | 2 | Modernize |  | A3 |  | not_started |
-| `InteractionBase` | interaction.spi | 2 | Modernize |  | A3 |  | not_started |
-| `InteractionRayTraceData` | interaction.util | 2 | Modernize |  | A3 | getInteraction(2) | not_started |
-| `InteractionMouseScrollEventHandler` | interaction.event | 1 | Modernize |  | A3 | <init>(1) | not_started |
-| `CSPacketInteractionMouseWheel` | interaction.network | 1 | Modernize |  | A3 |  | not_started |
-| `InteractionRayTracer` | interaction.util | 0 (transitive) | Modernize |  | A3 |  | not_started |
-| `Transform` | interaction.api | 37 | Modernize |  | A4 | translate(49), translate(49), rotate(54), rotate(54), rotate(54), scale(41), scale(41), <init>(39) | not_started |
-| `SoundHelper` | util | 15 | Modernize |  | A4 | getPitchEntityItemPickup(1), playSoundServer(21), playSoundServer(21), playSoundServer(21) | not_started |
-| `IInteractionRenderer` | interaction.spi | 12 | Modernize |  | A4 |  | not_started |
-| `InteractionRenderers` | interaction.api | 9 | Modernize |  | A4 | renderSolidPass(9), renderSolidPassText(9), renderAdditivePass(9), renderItemModel(5), renderItemCount(3), renderItemModelCustom(12), setupAdditiveGLState(13), cleanupAdditiveGLState(13), setupItemTransforms(6), renderIt… | not_started |
-| `ParticleHelper` | util | 8 | Modernize |  | A4 | spawnProgressParticlesClient(11) | not_started |
-| `RenderHelper` | util | 7 | Modernize |  | A4 | renderItemModel(7), renderItemModelCustom(6), renderItemModelCustom(6) | not_started |
-| `TESRInteractable` | interaction.spi | 5 | Modernize |  | A4 |  | not_started |
-| `GuiHelper` | gui | 2 | Replace with native | yes | A4 | drawTexturedRect(1), drawVerticalScaledTexturedModalRectFromIconAnchorBottomLeft(1) | not_started |
-| `Quaternion` | interaction.api | 2 | Modernize |  | A4 | <init>(1), <init>(1) | not_started |
-| `TooltipHelper` | util | 2 | Modernize | yes | A4 | addTooltip(8) | not_started |
-| `Stages` | integration.gamestages | 57 | Modernize |  | A5 | allowed(4), and(4), or(4), not(4), not(4) | not_started |
-| `RecipeHelper` | util | 50 | Modernize |  | A5 | removeAllRecipes(11), hasFurnaceFoodRecipe(7), inherit(28), inherit(28), inherit(28) | not_started |
-| `ZenDocArg` | tools | 21 | Replace with native |  | A5 |  | not_started |
-| `ZenDocClass` | tools | 21 | Replace with native |  | A5 |  | not_started |
-| `ZenDocMethod` | tools | 21 | Replace with native |  | A5 |  | not_started |
-| `ZenDocPrepend` | tools | 21 | Replace with native |  | A5 |  | not_started |
-| `IRecipeSingleOutput` | recipe | 13 | Modernize |  | A5 |  | not_started |
-| `CTInputHelper` | integration.crafttweaker.mtlib.helpers | 5 | Replace with native |  | A5 | toStack(6), toIngredient(7), toIngredient(7), toString(3), toFluid(1), toIngredient(7), toIngredientArray(1), apply(14) | not_started |
-| `CTLogHelper` | integration.crafttweaker.mtlib.helpers | 5 | Replace with native |  | A5 | logError(2), logError(2), logErrorFromZenMethod(1), getStackDescription(6), getStackDescription(6), getStackDescription(6) | not_started |
-| `GameStages` | integration.gamestages | 4 | Modernize |  | A5 | allowed(4) | not_started |
-| `IRecipeSingleFluidOutput` | recipe | 2 | Modernize |  | A5 |  | not_started |
-| `CompoundIngredientPublic` | recipe | 1 | Modernize |  | A5 | <init>(1) | not_started |
-| `ZenDocExporter` | tools | 1 | Replace with native |  | A5 | export(1) | not_started |
-| `ZenDocAppend` | tools | 0 (transitive) | Replace with native |  | A5 |  | not_started |
-| `ZenDocNullable` | tools | 0 (transitive) | Replace with native |  | A5 |  | not_started |
+| `TileEntityDataContainerBase` | network.tile.spi | 0 (transitive) | Modernize |  | A2 |  | replaced → api.blockentity.SyncedBlockEntity (D-A20) |
+| `CPacketTileEntityBase` | spi.packet | 0 (transitive) | Replace with native | yes | A2 |  | replaced_native → SimpleChannel message record with FriendlyByteBuf#writeBlockPos; block entity data goes through SyncedBlockEntity (A7.5) |
+| `IInteraction` | interaction.spi | 63 | Modernize |  | A3 |  | done → api.interaction.InteractionZone + Interaction (render hooks: A4) (D-A27) |
+| `IBlockInteractable` | interaction.spi | 32 | Modernize |  | A3 |  | done → api.interaction.Interactions.use (+ trace/pick) (D-A27) |
+| `ITileInteractable` | interaction.spi | 28 | Modernize |  | A3 |  | done → api.interaction.Interactable (+ InteractionLayout) (D-A27) |
+| `InteractionBounds` | interaction.api | 14 | Modernize |  | A3 |  | done → InteractionZone.Builder box/pixels (normalized; BLOCK/SLAB are one-line boxes) (D-A31) |
+| `InteractionUseItemBase` | interaction.spi | 9 | Modernize |  | A3 |  | replaced → api.interaction.Interaction implemented by the consumer (use a held tool or item on a zone) (D-A31) |
+| `IInteractionItem` | interaction.spi | 2 | Modernize |  | A3 |  | replaced → api.interaction.Interaction implemented by the consumer (held item from InteractionContext); first use: bloomery tongs (Pyrotech M5) (D-A31) |
+| `IInteractionItemStack` | interaction.spi | 2 | Modernize |  | A3 |  | done → api.interaction.ItemSlotInteraction (D-A28) |
+| `InteractionBase` | interaction.spi | 2 | Modernize |  | A3 |  | done → api.interaction.InteractionZone (sides/hands/types/priority) (D-A27) |
+| `InteractionRayTraceData` | interaction.util | 2 | Modernize |  | A3 | getInteraction(2) | done → api.interaction.ZoneHit (D-A27) |
+| `InteractionMouseScrollEventHandler` | interaction.event | 1 | Modernize |  | A3 | <init>(1) | done → internal ClientInteractionEvents + ScrollRequests (server re-traces every scroll) (D-A32) |
+| `CSPacketInteractionMouseWheel` | interaction.network | 1 | Modernize |  | A3 |  | done → internal ScrollInteractionPacket (Athenaeum channel) (D-A32) |
+| `InteractionRayTracer` | interaction.util | 0 (transitive) | Modernize |  | A3 |  | done → api.interaction.ZoneSpace + internal ZoneTracer/ZoneOrdering (D-A25) |
+| `InteractionItemStack` | interaction.spi | 25 | Modernize |  | A3+A4 | getTransform(4), getStackInSlot(77), insert(1), isEmpty(88), isItemStackValid(5), interact(5), renderSolidPass(20), renderSolidPassText(8), getTextOffset(6), renderAdditivePass(16), forceRenderAdditivePassWhileSneaking(1… | done → api.interaction.ItemSlotInteraction (display hooks A4: display/textOffset) (D-A27) |
+| `Transform` | interaction.api | 37 | Modernize |  | A4 | translate(49), translate(49), rotate(54), rotate(54), rotate(54), scale(41), scale(41), <init>(39) | done → api.render.Transform (immutable) + DisplayTransform (D-A33) |
+| `SoundHelper` | util | 15 | Modernize |  | A4 | getPitchEntityItemPickup(1), playSoundServer(21), playSoundServer(21), playSoundServer(21) | replaced_native → Level#playSound(null, …) on the server; pickup pitch is one line in the consumer (A7.5) |
+| `IInteractionRenderer` | interaction.spi | 12 | Modernize |  | A4 |  | done → api.client.render.ZoneRenderer (D-A33) |
+| `InteractionRenderers` | interaction.api | 9 | Modernize |  | A4 | renderSolidPass(9), renderSolidPassText(9), renderAdditivePass(9), renderItemModel(5), renderItemCount(3), renderItemModelCustom(12), setupAdditiveGLState(13), cleanupAdditiveGLState(13), setupItemTransforms(6), renderIt… | done → api.client.render.ZoneRenderers + internal.client.render.ItemSlotRenderer/GhostRenderTypes/GhostBuffers (D-A33) |
+| `ParticleHelper` | util | 8 | Modernize |  | A4 | spawnProgressParticlesClient(11) | done → api.render.ProgressParticles (D-A33) |
+| `RenderHelper` | util | 7 | Modernize |  | A4 | renderItemModel(7), renderItemModelCustom(6), renderItemModelCustom(6) | replaced_native → ItemRenderer#renderStatic (world) and GuiGraphics#renderItem (JEI/screens); the interactable item display is api.client.render.InteractableRenderer (D-A33) |
+| `TESRInteractable` | interaction.spi | 5 | Modernize |  | A4 |  | done → api.client.render.InteractableRenderer (generic; register per type) (D-A33) |
+| `GuiHelper` | gui | 2 | Replace with native | yes | A4 | drawTexturedRect(1), drawVerticalScaledTexturedModalRectFromIconAnchorBottomLeft(1) | replaced_native → GuiGraphics#blit (Pyrotech uses it only in the Patchouli plugin and one overlay) (Pyrotech M8) (A7.5) |
+| `Quaternion` | interaction.api | 2 | Modernize |  | A4 | <init>(1), <init>(1) | done → JOML Quaternionf inside api.render.Transform (copied out; never exposed) (D-A33) |
+| `TooltipHelper` | util | 2 | Modernize | yes | A4 | addTooltip(8) | replaced_native → Component tooltips (appendHoverText, ItemTooltipEvent) (A7.5) |
+| `Stages` | integration.gamestages | 57 | Modernize |  | A5 | allowed(4), and(4), or(4), not(4), not(4) | done → api.stage.StageRequirement (stage/allOf/anyOf/not) + Stages.allowed; datapack/KubeJS/CraftTweaker forms (D-A41) |
+| `RecipeHelper` | util | 50 | Modernize |  | A5 | removeAllRecipes(11), hasFurnaceFoodRecipe(7), inherit(28), inherit(28), inherit(28) | done → inherit → api.recipe.inherit.RecipeInheritance; removeAllRecipes → datapacks/scripts or RecipePostProcessors; hasFurnaceFoodRecipe → RecipeManager lookup (D-A45) |
+| `ZenDocArg` | tools | 21 | Replace with native |  | A5 |  | replaced_native → CraftTweaker 14 @Document annotations (Pyrotech M9) (A7.5) |
+| `ZenDocClass` | tools | 21 | Replace with native |  | A5 |  | replaced_native → CraftTweaker 14 @Document annotations (Pyrotech M9) (A7.5) |
+| `ZenDocMethod` | tools | 21 | Replace with native |  | A5 |  | replaced_native → CraftTweaker 14 @Document annotations (Pyrotech M9) (A7.5) |
+| `ZenDocPrepend` | tools | 21 | Replace with native |  | A5 |  | replaced_native → CraftTweaker 14 @Document annotations (Pyrotech M9) (A7.5) |
+| `IRecipeSingleOutput` | recipe | 13 | Modernize |  | A5 |  | replaced_native → Recipe#getResultItem; RecipeLookup for lookups (D-A39) |
+| `CTInputHelper` | integration.crafttweaker.mtlib.helpers | 5 | Replace with native |  | A5 | toStack(6), toIngredient(7), toIngredient(7), toString(3), toFluid(1), toIngredient(7), toIngredientArray(1), apply(14) | replaced_native → CraftTweaker 14 IIngredient/IItemStack/IFluidStack conversions and CraftTweakerAPI.LOGGER (Pyrotech M9) (A7.5) |
+| `CTLogHelper` | integration.crafttweaker.mtlib.helpers | 5 | Replace with native |  | A5 | logError(2), logError(2), logErrorFromZenMethod(1), getStackDescription(6), getStackDescription(6), getStackDescription(6) | replaced_native → CraftTweaker 14 IIngredient/IItemStack/IFluidStack conversions and CraftTweakerAPI.LOGGER (Pyrotech M9) (A7.5) |
+| `GameStages` | integration.gamestages | 4 | Modernize |  | A5 | allowed(4) | done → api.stage.StageProvider; GameStages adapter internal (GameStagesIntegration) (D-A41) |
+| `IRecipeSingleFluidOutput` | recipe | 2 | Modernize |  | A5 |  | consumer → a FluidStack field in Pyrotech recipe records (barrel M3, stone machines M5); no library type needed (Pyrotech M3) (A7.5) |
+| `CompoundIngredientPublic` | recipe | 1 | Modernize |  | A5 | <init>(1) | replaced_native → Forge CompoundIngredient.of (D-A39) |
+| `ZenDocExporter` | tools | 1 | Replace with native |  | A5 | export(1) | replaced_native → CraftTweaker 14 documentation export (@Document, docsgen) (Pyrotech M9) (A7.5) |
+| `ZenDocAppend` | tools | 0 (transitive) | Replace with native |  | A5 |  | replaced_native → CraftTweaker 14 @Document annotations (Pyrotech M9) (A7.5) |
+| `ZenDocNullable` | tools | 0 (transitive) | Replace with native |  | A5 |  | replaced_native → CraftTweaker 14 @Document annotations (Pyrotech M9) (A7.5) |
+| `InteractionBucketBase` | interaction.spi | 5 | Modernize |  | post-1.0 |  | gap → fluid-container zone (fill/drain a tank with a bucket or container) over the experimental fluid API; also barrel (M3), tank (M4), crucible (M5); first consumer: soaking pot (Pyrotech M3) (A7.5) |
+| `DynamicStackHandler` | inventory | 4 | Modernize | yes | post-1.0 | getTotalItemCount(9), getFirstNonEmptyItemStack(3), insertItem(14), extractItem(16), extractItem(16), insertItem(14), clearStacks(1) | gap → resizable item handler (getTotalItemCount, first non-empty); also bloomery (M5), carcass (M6); first consumer: compost bin / compacting bin (Pyrotech M3) (D-A22) |
+| `LargeDynamicStackHandler` | inventory | 3 | Modernize | yes | post-1.0 | serializeNBT(5), deserializeNBT(5), <init>(1) | gap → resizable variant of the experimental LargeItemHandler (counts above 64, CountLarge NBT); also pit ash (M3), stone machines (M5); first consumer: pit kiln (Pyrotech M3) (D-A22) |
+| `LIFOStackHandler` | inventory | 2 | Modernize | yes | post-1.0 | insertItem(6), extractItem(8), getLastNonEmptyIndex(1), getFirstEmptyIndex(2) | gap → last-in-first-out item handler; also slag pile (M5); first consumer: campfire (Pyrotech M2) (D-A22) |
+| `LargeDynamicItemLimitedStackHandler` | inventory | 1 | Modernize | yes | post-1.0 | insertItem(4), insertItem(4) | gap → resizable large handler with per-item limit; first consumer: bags (Pyrotech M4) (D-A22) |

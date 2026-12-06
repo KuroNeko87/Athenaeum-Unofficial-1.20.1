@@ -113,20 +113,20 @@ Per-class exceptions (e.g. util classes, unused classes → Remove, Pyrotech-use
 | ATH-C-051 | interaction.spi | `IInteractionRenderer` | interface | 22 | 0 | Modernize | 12 |  |  |  | A4 |
 | ATH-C-052 | interaction.spi | `ITileInteractable` | interface | 104 | 0 | Modernize | 28 |  | artisan_workstumps_1.12(2) |  | A3 |
 | ATH-C-053 | interaction.spi | `InteractionBase` | abstract class | 52 | 3 | Modernize | 2 |  |  |  | A3 |
-| ATH-C-054 | interaction.spi | `InteractionBucketBase` | abstract class | 50 | 1 | Modernize | 5 |  | artisan_workstumps_1.12(1) |  | A3 |
-| ATH-C-055 | interaction.spi | `InteractionItemStack` | class | 345 | 14 | Modernize | 25 |  | artisan_workstumps_1.12(2) |  | A3 |
+| ATH-C-054 | interaction.spi | `InteractionBucketBase` | abstract class | 50 | 1 | Modernize | 5 |  | artisan_workstumps_1.12(1) |  | post-1.0 |
+| ATH-C-055 | interaction.spi | `InteractionItemStack` | class | 345 | 14 | Modernize | 25 |  | artisan_workstumps_1.12(2) |  | A3+A4 |
 | ATH-C-056 | interaction.spi | `InteractionUseItemBase` | abstract class | 95 | 2 | Modernize | 9 |  | artisan_workstumps_1.12(2) |  | A3 |
 | ATH-C-057 | interaction.spi | `TESRInteractable` | class | 196 | 1 | Modernize | 5 |  | artisan_workstumps_1.12(1) |  | A4 |
 | ATH-C-058 | interaction.util | `InteractionRayTraceData` | class | 49 | 4 | Modernize | 2 |  | artisan_workstumps_1.12(1) |  | A3 |
 | ATH-C-059 | interaction.util | `InteractionRayTracer` | class | 123 | 1 | Modernize | 0 | yes |  |  | A3 |
 | ATH-C-060 | inventory | `DynamicItemLimitedStackHandler` | class | 78 | 2 | Remove | 0 |  |  | inventory/spi/DynamicItemLimitedStackHandler.java | A2 |
-| ATH-C-061 | inventory | `DynamicStackHandler` | class | 157 | 10 | Modernize | 4 |  |  | inventory/spi/DynamicStackHandler.java | A2 |
+| ATH-C-061 | inventory | `DynamicStackHandler` | class | 157 | 10 | Modernize | 4 |  |  | inventory/spi/DynamicStackHandler.java | post-1.0 |
 | ATH-C-062 | inventory | `IObservableEnergyStorage` | interface | 14 | 0 | Remove | 0 |  |  | inventory/spi/IObservableEnergyStorage.java | A2 |
 | ATH-C-063 | inventory | `IObservableFluidTank` | interface | 14 | 0 | Modernize | 0 | yes |  | inventory/spi/IObservableFluidTank.java | A2 |
 | ATH-C-064 | inventory | `IObservableStackHandler` | interface | 14 | 0 | Modernize | 2 |  |  | inventory/spi/IObservableStackHandler.java | A2 |
-| ATH-C-065 | inventory | `LIFOStackHandler` | class | 124 | 7 | Modernize | 2 |  |  | inventory/spi/LIFOStackHandler.java | A2 |
-| ATH-C-066 | inventory | `LargeDynamicItemLimitedStackHandler` | class | 78 | 2 | Modernize | 1 |  |  | inventory/spi/LargeDynamicItemLimitedStackHandler.java | A2 |
-| ATH-C-067 | inventory | `LargeDynamicStackHandler` | class | 54 | 2 | Modernize | 3 |  |  | inventory/spi/LargeDynamicStackHandler.java | A2 |
+| ATH-C-065 | inventory | `LIFOStackHandler` | class | 124 | 7 | Modernize | 2 |  |  | inventory/spi/LIFOStackHandler.java | post-1.0 |
+| ATH-C-066 | inventory | `LargeDynamicItemLimitedStackHandler` | class | 78 | 2 | Modernize | 1 |  |  | inventory/spi/LargeDynamicItemLimitedStackHandler.java | post-1.0 |
+| ATH-C-067 | inventory | `LargeDynamicStackHandler` | class | 54 | 2 | Modernize | 3 |  |  | inventory/spi/LargeDynamicStackHandler.java | post-1.0 |
 | ATH-C-068 | inventory | `LargeItemStackHandler` | class | 67 | 2 | Modernize | 0 | yes |  | inventory/spi/LargeItemStackHandler.java | A2 |
 | ATH-C-069 | inventory | `LargeObservableStackHandler` | class | 35 | 1 | Modernize | 6 |  |  | inventory/spi/LargeObservableStackHandler.java | A2 |
 | ATH-C-070 | inventory | `ObservableEnergyStorage` | class | 104 | 5 | Modernize | 0 |  | artisan_automation_1.12(1) | inventory/spi/ObservableEnergyStorage.java | A2 |

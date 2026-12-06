@@ -108,13 +108,14 @@ with open(os.path.join(D, "PYROTECH_COVERAGE_MATRIX.md"), "w", encoding="utf-8")
             "and the methods Pyrotech actually calls. A Pyrotech device can be ported once all of its classes are delivered (status column).\n\n")
     by_ms = Counter(ms(r) for r in used)
     f.write("| Milestone | Classes needed by Pyrotech | Pyrotech import sites |\n|---|---|---|\n")
-    for k in ("A1", "A2", "A3", "A4", "A5", "deferred", "—"):
+    for k in ["A1", "A2", "A3", "A4", "A5", "deferred", "—"] + sorted(set(by_ms) - {"A1", "A2", "A3", "A4", "A5", "deferred", "—"}):
         if by_ms.get(k):
             f.write(f"| {k} | {by_ms[k]} | {sum(int(r['pyrotech_files']) for r in used if ms(r) == k)} |\n")
     prog = Counter((ST[r["id"]]["status"] if r["id"] in ST else "not_started") for r in used)
     f.write("\n**Progress** (Pyrotech-needed classes, from `audit/ath_status.csv`): " + " · ".join(f"{k} {v}" for k, v in sorted(prog.items())) +
             ". `done` = 1.20.1 equivalent exists in Athenaeum; `replaced_native` = Forge/vanilla provides it; `replaced` = superseded by another Athenaeum API; "
-            "`moved` = re-planned to the listed milestone.\n")
+            "`consumer` = belongs in the consumer mod, no library API; `not_needed` = no consumer; `deferred` = only other downstream mods need it; "
+            "`gap` = needed by Pyrotech, not in Athenaeum 1.0.0 (milestone post-1.0; the status names the first consumer) (A7.5; Pyrotech docs/ATHENAEUM_REUSE.md).\n")
     f.write("\n| Class | Package | Pyrotech files | Classification | 1.16 starting point | Delivered in | Pyrotech-called methods (refs) | Status |\n|---|---|---|---|---|---|---|---|\n")
     for r in sorted(used, key=lambda r: (ms(r), -int(r["pyrotech_files"]))):
         f.write(f"| `{r['class']}` | {r['package']} | {r['pyrotech_files']}{' (transitive)' if r['pyrotech_transitive_only'] == 'True' else ''} | {r['classification']} | "
@@ -162,3 +163,23 @@ with open(os.path.join(D, "DOWNSTREAM_COVERAGE.md"), "w", encoding="utf-8") as f
     for r in _EMB:
         cp = f"{r['athenaeum_id']} `{_byid[r['athenaeum_id']]['class']}`" if r["athenaeum_id"] else "none"
         f.write(f"| `{r['embedded_class']}` | {r['embedded_package']} | {cp} | {r['athenaeum_equivalent']} | {r['milestone']} | {r['note']} |\n")
+
+
+# ------------------------------------------------------------------ MIGRATING_FROM_1.12.md (A7.4)
+_LABEL = {"done": "ported", "replaced": "replaced by another Athenaeum API", "replaced_native": "use vanilla/Forge",
+          "consumer": "belongs in your mod", "not_needed": "dropped (no consumer)", "deferred": "deferred (not in 1.0)",
+          "gap": "not yet: planned with its first consumer", "in_progress": "in progress"}
+_INTRO = open(os.path.join(HERE, "doc_parts", "migrating_intro.md"), encoding="utf-8").read()
+with open(os.path.join(D, "MIGRATING_FROM_1.12.md"), "w", encoding="utf-8") as f:
+    f.write(_INTRO.rstrip("\n") + "\n\n")
+    counts = Counter(ST[r["id"]]["status"] if r["id"] in ST else "not_started" for r in C)
+    f.write("**All " + str(len(C)) + " classes of Athenaeum 1.12.2:** " +
+            " · ".join(f"{_LABEL.get(k, k)} {v}" for k, v in sorted(counts.items(), key=lambda kv: -kv[1])) + ".\n\n")
+    for pkg in sorted({r["package"] for r in C}, key=lambda p: (p != "(root)", p)):
+        f.write(f"### `{pkg}`\n\n| 1.12 class | Status | In 1.20.1 |\n|---|---|---|\n")
+        for r in sorted((r for r in C if r["package"] == pkg), key=lambda r: r["class"]):
+            o = ST.get(r["id"], {})
+            st = o.get("status", "not_started")
+            f.write(f"| `{r['class']}` | {_LABEL.get(st, st)} | {e(o.get('replacement', ''))} |\n")
+        f.write("\n")
+print("athenaeum docs: MIGRATING_FROM_1.12.md")

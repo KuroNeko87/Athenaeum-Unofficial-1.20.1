@@ -91,6 +91,12 @@ sourceSets {
         runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
     }
 }
+// Example mod for docs/DEVELOPER_GUIDE.md (A7.4, D-A58): compiled against the public API, never run or distributed.
+sourceSets {
+    examples {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+    }
+}
 // API compatibility tool (A7.1, D-A56): build tooling only, never part of any artifact.
 sourceSets {
     apicompat {
@@ -348,7 +354,7 @@ def verifyReleaseJar = tasks.register('verifyReleaseJar') {
         def zip = new java.util.zip.ZipFile(jarFile.get().asFile)
         try {
             def names = zip.entries().toList()*.name
-            names.findAll { it.contains('testmod') || it.startsWith('data/athenaeum_testmod/') || it.startsWith('lifecycle_extra/')
+            names.findAll { it.contains('testmod') || it.startsWith('com/example/') || it.startsWith('data/athenaeum_testmod/') || it.startsWith('lifecycle_extra/')
                     || it.startsWith('data/minecraft/') || it.endsWith('.zs') || it.endsWith('.js') }.each {
                 problems << "test-only entry in release jar: ${it}"
             }
@@ -415,6 +421,73 @@ def licenseHeaderCheck = tasks.register('licenseHeaderCheck') {
 }
 tasks.named('check') { dependsOn licenseHeaderCheck }
 
+// Developer guide snippets (A7.4, D-A58): every `<!-- example: File.java#region -->` marker in the guides is followed by a
+// ```java block equal to that region of src/examples (dedented). `-PupdateSnippets` rewrites the blocks instead of failing.
+def exampleGuides = files('docs/DEVELOPER_GUIDE.md', 'docs/MIGRATING_FROM_1.12.md')
+def exampleSources = fileTree('src/examples/java') { include '**/*.java' }
+def exampleSnippetCheck = tasks.register('exampleSnippetCheck') {
+    group = 'verification'
+    description = 'Fails when a guide snippet differs from its example source region, or an example uses internal classes.'
+    dependsOn 'compileExamplesJava'
+    def update = project.hasProperty('updateSnippets')
+    inputs.files(exampleGuides)
+    inputs.files(exampleSources)
+    inputs.property('update', update)
+    doLast {
+        def problems = []
+        def byName = [:]
+        exampleSources.files.each { f ->
+            byName[f.name] = f
+            def text = f.getText('UTF-8')
+            (text =~ /(?m)^import\s+(static\s+)?([\w.]+);/).each { m ->
+                if (m[2].contains('.internal.')) problems << "${f.name} imports internal class ${m[2]}"
+            }
+            if (text =~ /com\.kuroneko87\.athenaeum\.internal\./) problems << "${f.name} refers to an internal package"
+        }
+        def regionOf = { String file, String region ->
+            def f = byName[file]
+            if (f == null) return null
+            def lines = f.readLines('UTF-8')
+            def start = lines.findIndexOf { it.trim() == "// region:${region}" }
+            def end = lines.findIndexOf { it.trim() == "// endregion:${region}" }
+            if (start < 0 || end < start) return null
+            def body = lines.subList(start + 1, end).findAll { !(it.trim() ==~ /\/\/ (end)?region:[\w-]+/) }
+            def indent = body.findAll { it.trim() }.collect { it.length() - it.stripLeading().length() }.min() ?: 0
+            return body.collect { it.length() >= indent ? it.substring(indent) : it.trim() }.join('\n')
+        }
+        exampleGuides.files.findAll { it.exists() }.each { guide ->
+            def lines = guide.readLines('UTF-8')
+            def out = []
+            int i = 0
+            int count = 0
+            while (i < lines.size()) {
+                def line = lines[i]
+                out << line
+                def m = (line =~ /^<!-- example: ([\w.]+)#([\w-]+) -->$/)
+                i++
+                if (!m.find()) continue
+                count++
+                def expected = regionOf(m.group(1), m.group(2))
+                if (expected == null) { problems << "${guide.name}: no region ${m.group(1)}#${m.group(2)}"; continue }
+                def actual = null
+                if (i < lines.size() && lines[i] == '```java') {
+                    def close = (i + 1..<lines.size()).find { lines[it] == '```' }
+                    if (close != null) { actual = lines.subList(i + 1, close).join('\n'); i = close + 1 }
+                }
+                if (!update && actual == null) problems << "${guide.name}: marker ${m.group(1)}#${m.group(2)} has no java block"
+                else if (!update && actual != expected) problems << "${guide.name}: snippet ${m.group(1)}#${m.group(2)} differs from the source"
+                out << '```java'
+                out.addAll(expected.split('\n', -1) as List)
+                out << '```'
+            }
+            if (update) guide.write(out.join('\n') + '\n', 'UTF-8')
+            logger.lifecycle("[athenaeum] exampleSnippetCheck: ${guide.name}: ${count} snippets")
+        }
+        if (problems) throw new GradleException("Example snippet check failed:\n - " + problems.join('\n - '))
+    }
+}
+tasks.named('check') { dependsOn exampleSnippetCheck }
+
 // Sources jar, javadoc jar and POM (A7.2, D-A57): licence files present, nothing development-only, no dependency
 // declared in the POM (Athenaeum needs only Forge and Minecraft, which a mod POM does not declare).
 def verifyReleaseArtifacts = tasks.register('verifyReleaseArtifacts') {
@@ -440,7 +513,7 @@ def verifyReleaseArtifacts = tasks.register('verifyReleaseArtifacts') {
         def doc = entries(javadocFile.get().asFile)
         ['META-INF/LICENSE', 'META-INF/NOTICE', 'index.html'].each { if (!(it in doc)) problems << "javadoc jar: missing ${it}" }
         if (!doc.any { it.startsWith('com/kuroneko87/athenaeum/api/') }) problems << 'javadoc jar: no api pages'
-        doc.findAll { it.contains('/internal/') || it.contains('testmod') }.each { problems << "javadoc jar: non-public page ${it}" }
+        doc.findAll { it.contains('/internal/') || it.contains('testmod') || it.startsWith('com/example/') }.each { problems << "javadoc jar: non-public page ${it}" }
         def pom = pomFile.get().asFile.getText('UTF-8')
         if (pom.contains('<dependencies>') || pom.contains('<dependency>')) problems << 'POM declares dependencies'
         if (!pom.contains('Apache-2.0')) problems << 'POM has no Apache-2.0 licence'

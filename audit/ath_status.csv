@@ -1,6 +1,27 @@
 id,package,class,status,milestone,replacement,decision
+ATH-C-001,(root),ConfigChangedEventHandler,not_needed,,Forge ModConfigEvent (not used by Pyrotech or any surveyed downstream mod),D-A06
 ATH-C-002,(root),ModAthenaeum,done,A1,Athenaeum,D-A01
 ATH-C-003,(root),ModAthenaeumConfig,done,A1,AthenaeumConfig,D-A01
+ATH-C-004,gui,ContainerBase,deferred,,GUI library: AbstractContainerMenu/AbstractContainerScreen (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-005,gui,GuiContainerBase,deferred,,GUI library: AbstractContainerMenu/AbstractContainerScreen (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-006,gui,GuiHandler,deferred,,GUI library: AbstractContainerMenu/AbstractContainerScreen (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-007,gui,GuiHelper,replaced_native,,GuiGraphics#blit (Pyrotech uses it only in the Patchouli plugin and one overlay) (Pyrotech M8),A7.5
+ATH-C-008,gui,SlotMovable,deferred,,GUI library: AbstractContainerMenu/AbstractContainerScreen (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-009,gui,Texture,deferred,,GUI library: AbstractContainerMenu/AbstractContainerScreen (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-010,gui.element,GuiElementBase,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-011,gui.element,GuiElementFluidTankBase,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-012,gui.element,GuiElementFluidTankHorizontal,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-013,gui.element,GuiElementFluidTankVertical,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-014,gui.element,GuiElementItemStack,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-015,gui.element,GuiElementTextureBase,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-016,gui.element,GuiElementTextureButtonBase,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-017,gui.element,GuiElementTextureRectangle,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-018,gui.element,GuiElementTiledTextureAtlasSpriteBase,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-019,gui.element,GuiElementTitle,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-020,gui.element,IGuiElement,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-021,gui.element,IGuiElementClickable,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-022,gui.element,IGuiElementTooltipExtendedProvider,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
+ATH-C-023,gui.element,IGuiElementTooltipProvider,deferred,,GUI library widgets (Artisan mods only; not needed by Pyrotech),D-A06
 ATH-C-024,integration,IIntegrationPluginHandler,done,A1,IIntegrationPlugin,D-A04
 ATH-C-025,integration,IntegrationPluginHandlerRegistry,done,A1,IntegrationLoader,D-A04
 ATH-C-026,integration,SimplePluginHandler,done,A1,"IntegrationLoader.add(target, className)",D-A04
@@ -8,12 +29,46 @@ ATH-C-027,integration.crafttweaker,IntegrationPluginHandler,replaced,A1,Integrat
 ATH-C-028,integration.crafttweaker,ModuleIntegration,replaced,A1,IntegrationLoader (consumer-owned CraftTweaker plugin),D-A07
 ATH-C-029,integration.crafttweaker,PluginDelegate,replaced,A1,IntegrationLoader (consumer-owned CraftTweaker plugin),D-A07
 ATH-C-030,integration.crafttweaker,PluginModDelegate,replaced,A1,IntegrationLoader (consumer-owned CraftTweaker plugin),D-A07
+ATH-C-031,integration.crafttweaker.mtlib.helpers,CTInputHelper,replaced_native,,CraftTweaker 14 IIngredient/IItemStack/IFluidStack conversions and CraftTweakerAPI.LOGGER (Pyrotech M9),A7.5
+ATH-C-032,integration.crafttweaker.mtlib.helpers,CTLogHelper,replaced_native,,CraftTweaker 14 IIngredient/IItemStack/IFluidStack conversions and CraftTweakerAPI.LOGGER (Pyrotech M9),A7.5
+ATH-C-033,integration.crafttweaker.mtlib.helpers,CTReflectionHelper,not_needed,,MTLib-era helper; CraftTweaker 14 IRecipeManager/actions (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-034,integration.crafttweaker.mtlib.helpers,CTStackHelper,not_needed,,MTLib-era helper; CraftTweaker 14 IRecipeManager/actions (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-035,integration.crafttweaker.mtlib.helpers,CTStringHelper,not_needed,,MTLib-era helper; CraftTweaker 14 IRecipeManager/actions (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-036,integration.crafttweaker.mtlib.utils,BaseUndoable,not_needed,,CraftTweaker 14 actions; scripts rerun on every reload (no undo),A7.5
+ATH-C-037,integration.gamestages,GameStages,done,,api.stage.StageProvider; GameStages adapter internal (GameStagesIntegration),D-A41
+ATH-C-038,integration.gamestages,Stages,done,,api.stage.StageRequirement (stage/allOf/anyOf/not) + Stages.allowed; datapack/KubeJS/CraftTweaker forms,D-A41
 ATH-C-039,integration.jei,IntegrationPluginHandler,replaced_native,A1,JEI @JeiPlugin discovery,D-A13
 ATH-C-040,integration.jei,PluginDelegate,replaced_native,A1,JEI @JeiPlugin discovery,D-A13
+ATH-C-041,interaction.api,InteractionBounds,done,A3,InteractionZone.Builder box/pixels (normalized; BLOCK/SLAB are one-line boxes),D-A31
+ATH-C-042,interaction.api,InteractionRenderers,done,A4,api.client.render.ZoneRenderers + internal.client.render.ItemSlotRenderer/GhostRenderTypes/GhostBuffers,D-A33
+ATH-C-043,interaction.api,Quaternion,done,A4,JOML Quaternionf inside api.render.Transform (copied out; never exposed),D-A33
+ATH-C-044,interaction.api,Transform,done,A4,api.render.Transform (immutable) + DisplayTransform,D-A33
+ATH-C-045,interaction.event,InteractionMouseScrollEventHandler,done,,internal ClientInteractionEvents + ScrollRequests (server re-traces every scroll),D-A32
+ATH-C-046,interaction.network,CSPacketInteractionMouseWheel,done,,internal ScrollInteractionPacket (Athenaeum channel),D-A32
+ATH-C-047,interaction.spi,IBlockInteractable,done,A3,api.interaction.Interactions.use (+ trace/pick),D-A27
+ATH-C-048,interaction.spi,IInteraction,done,A3,api.interaction.InteractionZone + Interaction (render hooks: A4),D-A27
+ATH-C-049,interaction.spi,IInteractionItem,replaced,,api.interaction.Interaction implemented by the consumer (held item from InteractionContext); first use: bloomery tongs (Pyrotech M5),D-A31
+ATH-C-050,interaction.spi,IInteractionItemStack,done,,api.interaction.ItemSlotInteraction,D-A28
+ATH-C-051,interaction.spi,IInteractionRenderer,done,A4,api.client.render.ZoneRenderer,D-A33
+ATH-C-052,interaction.spi,ITileInteractable,done,A3,api.interaction.Interactable (+ InteractionLayout),D-A27
+ATH-C-053,interaction.spi,InteractionBase,done,A3,api.interaction.InteractionZone (sides/hands/types/priority),D-A27
+ATH-C-054,interaction.spi,InteractionBucketBase,gap,post-1.0,"fluid-container zone (fill/drain a tank with a bucket or container) over the experimental fluid API; also barrel (M3), tank (M4), crucible (M5); first consumer: soaking pot (Pyrotech M3)",A7.5
+ATH-C-055,interaction.spi,InteractionItemStack,done,A3+A4,api.interaction.ItemSlotInteraction (display hooks A4: display/textOffset),D-A27
+ATH-C-056,interaction.spi,InteractionUseItemBase,replaced,,api.interaction.Interaction implemented by the consumer (use a held tool or item on a zone),D-A31
+ATH-C-057,interaction.spi,TESRInteractable,done,A4,api.client.render.InteractableRenderer (generic; register per type),D-A33
+ATH-C-058,interaction.util,InteractionRayTraceData,done,A3,api.interaction.ZoneHit,D-A27
+ATH-C-059,interaction.util,InteractionRayTracer,done,A3,api.interaction.ZoneSpace + internal ZoneTracer/ZoneOrdering,D-A25
+ATH-C-060,inventory,DynamicItemLimitedStackHandler,not_needed,,resizable handler with per-item limit (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-061,inventory,DynamicStackHandler,gap,post-1.0,"resizable item handler (getTotalItemCount, first non-empty); also bloomery (M5), carcass (M6); first consumer: compost bin / compacting bin (Pyrotech M3)",D-A22
+ATH-C-062,inventory,IObservableEnergyStorage,deferred,,Forge IEnergyStorage + listener (Artisan Automation only; not needed by Pyrotech),D-A22
 ATH-C-063,inventory,IObservableFluidTank,done,A2,ObservableFluidTank.Listener,D-A20
 ATH-C-064,inventory,IObservableStackHandler,done,A2,ObservableItemHandler.Listener,D-A20
+ATH-C-065,inventory,LIFOStackHandler,gap,post-1.0,last-in-first-out item handler; also slag pile (M5); first consumer: campfire (Pyrotech M2),D-A22
+ATH-C-066,inventory,LargeDynamicItemLimitedStackHandler,gap,post-1.0,resizable large handler with per-item limit; first consumer: bags (Pyrotech M4),D-A22
+ATH-C-067,inventory,LargeDynamicStackHandler,gap,post-1.0,"resizable variant of the experimental LargeItemHandler (counts above 64, CountLarge NBT); also pit ash (M3), stone machines (M5); first consumer: pit kiln (Pyrotech M3)",D-A22
 ATH-C-068,inventory,LargeItemStackHandler,done,A2,api.inventory.LargeItemHandler + LargeStacks (CountLarge kept),D-A22
 ATH-C-069,inventory,LargeObservableStackHandler,done,A2,api.inventory.LargeItemHandler (observable),D-A22
+ATH-C-070,inventory,ObservableEnergyStorage,deferred,,Forge IEnergyStorage + listener (Artisan Automation only; not needed by Pyrotech),D-A22
 ATH-C-071,inventory,ObservableFluidTank,done,A2,api.inventory.ObservableFluidTank (also reports setFluid),D-A20
 ATH-C-072,inventory,ObservableStackHandler,done,A2,api.inventory.ObservableItemHandler,D-A20
 ATH-C-073,inventory,PredicateSlotItemHandler,replaced,A2,FilteredItemHandler + ItemFilter (menu Slot part: A8 GUI library),D-A22
@@ -23,12 +78,23 @@ ATH-C-076,module,ModuleConstructor,replaced_native,A1,@Mod constructor + ModuleM
 ATH-C-077,module,ModuleEventRouter,replaced_native,A1,Forge mod/event buses (lifecycle routing dropped),D-A05
 ATH-C-078,module,ModuleManager,done,A1,ModuleManager + athenaeum:module_enabled recipe/loot conditions,D-A05
 ATH-C-079,module,ModuleRegistry,replaced_native,A1,ModuleManager (per-mod registry of modules),D-A05
+ATH-C-080,network,IPacketRegistry,replaced_native,,Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages,A7.5
+ATH-C-081,network,IPacketService,replaced_native,,Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages,A7.5
+ATH-C-082,network,NetworkEntityIdSupplier,replaced_native,,Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages,A7.5
+ATH-C-083,network,PacketRegistry,replaced_native,,Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages,A7.5
+ATH-C-084,network,PacketService,replaced_native,,Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages,A7.5
+ATH-C-085,network,ThreadedNetworkWrapper,replaced_native,,Forge SimpleChannel owned by each mod (Athenaeum keeps its channel internal); Pyrotech registers its own particle messages,A7.5
 ATH-C-086,network.tile,ITileDataService,done,A2,api.blockentity.BlockEntitySync,D-A20
 ATH-C-087,network.tile,SCPacketTileData,done,A2,internal BlockEntityDataPacket (Athenaeum channel),D-A20
 ATH-C-088,network.tile,TileDataService,done,A2,"internal SyncTracker (per-level, explicit release: #8 fix)",D-A20
 ATH-C-089,network.tile,TileDataServiceContainer,replaced,A2,single Athenaeum channel; no per-mod service container,D-A20
+ATH-C-090,network.tile,TileDataServiceLogger,replaced,,api.blockentity.BlockEntitySync diagnostics (experimental) + /athenaeum client inspect,D-A20
 ATH-C-091,network.tile,TileDataTracker,done,A2,SyncedDataSet,D-A20
+ATH-C-092,network.tile.client,TileDataServiceClientMonitor,replaced,,api.blockentity.BlockEntitySync diagnostics (experimental) + internal ClientInspectCommand,D-A20
+ATH-C-093,network.tile.client,TileDataServiceOverlayRenderer,replaced,,api.blockentity.BlockEntitySync diagnostics (experimental) + internal ClientInspectCommand,D-A20
+ATH-C-094,network.tile.client,TileDataTrackerUpdateMonitor,replaced,,api.blockentity.BlockEntitySync diagnostics (experimental) + internal ClientInspectCommand,D-A20
 ATH-C-095,network.tile.data,TileDataBoolean,done,A2,SyncedBoolean,D-A20
+ATH-C-096,network.tile.data,TileDataEnergyStorage,deferred,,synced energy storage (Artisan Automation only; extend SyncedDataBase if needed),D-A20
 ATH-C-097,network.tile.data,TileDataEnum,done,A2,SyncedEnum,D-A20
 ATH-C-098,network.tile.data,TileDataFloat,done,A2,SyncedFloat (epsilon),D-A20
 ATH-C-099,network.tile.data,TileDataFluidTank,done,A2,SyncedFluidTank,D-A20
@@ -39,10 +105,39 @@ ATH-C-103,network.tile.data,TileDataLargeItemStackHandler,done,A2,"SyncedItemHan
 ATH-C-104,network.tile.data,TileDataString,done,A2,SyncedString,D-A20
 ATH-C-105,network.tile.spi,ITileData,done,A2,ISyncedData,D-A20
 ATH-C-106,network.tile.spi,ITileDataContainer,done,A2,ISyncedDataHost,D-A20
+ATH-C-107,network.tile.spi,ITileDataEnergyStorage,deferred,,synced energy storage (Artisan Automation only; extend SyncedDataBase if needed),D-A20
 ATH-C-108,network.tile.spi,ITileDataFluidTank,replaced,A2,ObservableFluidTank + SyncedFluidTank,D-A20
 ATH-C-109,network.tile.spi,ITileDataItemStackHandler,replaced,A2,ObservableItemHandler + SyncedItemHandler,D-A20
 ATH-C-110,network.tile.spi,TileDataBase,done,A2,SyncedDataBase,D-A20
 ATH-C-111,network.tile.spi,TileEntityDataBase,done,A2,SyncedBlockEntity,D-A20
+ATH-C-112,network.tile.spi,TileEntityDataContainerBase,replaced,,api.blockentity.SyncedBlockEntity,D-A20
+ATH-C-113,packer,GsonPackDataSupplier,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-114,packer,ImageCollector,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-115,packer,ImageMetaData,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-116,packer,ImageVisitor,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-117,packer,PackAPI,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-118,packer,PackData,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-119,packer,PackDataPathResolver,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-120,packer,PackedData,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-121,packer,Packer,not_needed,,"texture atlas packer, a dev tool (Artisan Automation 1.12 only); vanilla atlases",D-A06
+ATH-C-122,packer.atlas,Atlas,not_needed,,"texture atlas packer, a dev tool; vanilla atlases",D-A06
+ATH-C-123,packer.atlas,AtlasOutOfRoomException,not_needed,,"texture atlas packer, a dev tool; vanilla atlases",D-A06
+ATH-C-124,packer.atlas,ILeaseMap,not_needed,,"texture atlas packer, a dev tool; vanilla atlases",D-A06
+ATH-C-125,packer.atlas,Lease,not_needed,,"texture atlas packer, a dev tool; vanilla atlases",D-A06
+ATH-C-126,packer.atlas,LeaseComparator,not_needed,,"texture atlas packer, a dev tool; vanilla atlases",D-A06
+ATH-C-127,packer.atlas,Node,not_needed,,"texture atlas packer, a dev tool; vanilla atlases",D-A06
+ATH-C-128,packer.atlas,NodeHandler,not_needed,,"texture atlas packer, a dev tool; vanilla atlases",D-A06
+ATH-C-129,packer.atlas,NodePool,not_needed,,"texture atlas packer, a dev tool; vanilla atlases",D-A06
+ATH-C-130,parser.recipe.item,MalformedRecipeItemException,replaced_native,,ResourceLocation/TagKey in configs; Ingredient and ItemStack codecs; RecipeJson errors for recipe files (meta strings obsolete after the flattening),A7.5
+ATH-C-131,parser.recipe.item,ParseResult,replaced_native,,ResourceLocation/TagKey in configs; Ingredient and ItemStack codecs; RecipeJson errors for recipe files (meta strings obsolete after the flattening),A7.5
+ATH-C-132,parser.recipe.item,RecipeItemParser,replaced_native,,ResourceLocation/TagKey in configs; Ingredient and ItemStack codecs; RecipeJson errors for recipe files (meta strings obsolete after the flattening),A7.5
+ATH-C-133,property,PropertyObject,not_needed,,BlockStateProperties (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-134,recipe,CompoundIngredientPublic,replaced_native,,Forge CompoundIngredient.of,D-A39
+ATH-C-135,recipe,IRecipeSingleFluidOutput,consumer,,"a FluidStack field in Pyrotech recipe records (barrel M3, stone machines M5); no library type needed (Pyrotech M3)",A7.5
+ATH-C-136,recipe,IRecipeSingleOutput,replaced_native,,Recipe#getResultItem; RecipeLookup for lookups,D-A39
+ATH-C-137,recipe,IngredientFluidStack,not_needed,,fluid ingredient (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-138,reference,EnumMaterial,consumer,,"Pyrotech tool tiers: ForgeTier + TierSortingRegistry (materials registry, Pyrotech D-12) (Pyrotech M2)",A7.5
+ATH-C-139,reference,ModuleMaterials,consumer,,Pyrotech tool tiers (Pyrotech D-12) (Pyrotech M2),A7.5
 ATH-C-140,registry,IRegistryEventHandler,replaced_native,A1,DeferredRegister / RegisterEvent,D-A06
 ATH-C-141,registry,Registry,done,A1,RegistryBundle (DeferredRegister/RegistryObject),D-A04
 ATH-C-142,registry,RegistryEventHandler,replaced_native,A1,DeferredRegister / RegisterEvent,D-A06
@@ -50,23 +145,58 @@ ATH-C-143,registry,RegistryEventHandlerNoOp,replaced_native,A1,DeferredRegister 
 ATH-C-144,registry.strategy,IClientModelRegistrationStrategy,replaced_native,A1,JSON models / datagen,D-A06
 ATH-C-145,registry.strategy,IForgeRegistryEventRegistrationStrategy,replaced_native,A1,DeferredRegister,D-A06
 ATH-C-146,registry.strategy,ITileEntityRegistrationStrategy,replaced_native,A1,RegistryBundle.blockEntity,D-A06
+ATH-C-147,registry.strategy,ITileEntitySpecialRendererRegistrationStrategy,replaced_native,,EntityRenderersEvent.RegisterRenderers (InteractableRenderer.register for interactables),D-A06
+ATH-C-148,registry.strategy,VariantBlockItemModelRegistrationStrategy,replaced_native,,JSON models / datagen,D-A06
+ATH-C-149,spi,BiomeBase,not_needed,,vanilla Item/TieredItem/biome JSON (not used by Pyrotech or any surveyed downstream mod),D-A13
 ATH-C-150,spi,BlockPartialBase,done,A1,PartialBlocks.properties(...),D-A13
 ATH-C-151,spi,IBlockColored,replaced_native,A1,RegisterColorHandlersEvent,D-A13
 ATH-C-152,spi,IBlockVariant,replaced_native,A1,StringRepresentable + flattened registry names (Pyrotech D-02),D-A13
 ATH-C-153,spi,IVariant,replaced_native,A1,StringRepresentable + flattened registry names (Pyrotech D-02),D-A13
+ATH-C-154,spi,ItemBase,not_needed,,vanilla Item/TieredItem/biome JSON (not used by Pyrotech or any surveyed downstream mod),D-A13
+ATH-C-155,spi,ItemToolBase,not_needed,,vanilla Item/TieredItem/biome JSON (not used by Pyrotech or any surveyed downstream mod),D-A13
 ATH-C-156,spi,TileEntityBase,done,A2,SyncedBlockEntity,D-A20
-ATH-C-041,interaction.api,InteractionBounds,done,A3,InteractionZone.Builder box/pixels (normalized; BLOCK/SLAB are one-line boxes),D-A31
-ATH-C-047,interaction.spi,IBlockInteractable,done,A3,api.interaction.Interactions.use (+ trace/pick),D-A27
-ATH-C-048,interaction.spi,IInteraction,done,A3,api.interaction.InteractionZone + Interaction (render hooks: A4),D-A27
-ATH-C-052,interaction.spi,ITileInteractable,done,A3,api.interaction.Interactable (+ InteractionLayout),D-A27
-ATH-C-053,interaction.spi,InteractionBase,done,A3,api.interaction.InteractionZone (sides/hands/types/priority),D-A27
-ATH-C-058,interaction.util,InteractionRayTraceData,done,A3,api.interaction.ZoneHit,D-A27
-ATH-C-059,interaction.util,InteractionRayTracer,done,A3,api.interaction.ZoneSpace + internal ZoneTracer/ZoneOrdering,D-A25
-ATH-C-055,interaction.spi,InteractionItemStack,done,A3+A4,api.interaction.ItemSlotInteraction (display hooks A4: display/textOffset),D-A27
-ATH-C-042,interaction.api,InteractionRenderers,done,A4,api.client.render.ZoneRenderers + internal.client.render.ItemSlotRenderer/GhostRenderTypes/GhostBuffers,D-A33
-ATH-C-043,interaction.api,Quaternion,done,A4,JOML Quaternionf inside api.render.Transform (copied out; never exposed),D-A33
-ATH-C-044,interaction.api,Transform,done,A4,api.render.Transform (immutable) + DisplayTransform,D-A33
-ATH-C-051,interaction.spi,IInteractionRenderer,done,A4,api.client.render.ZoneRenderer,D-A33
-ATH-C-057,interaction.spi,TESRInteractable,done,A4,api.client.render.InteractableRenderer (generic; register per type),D-A33
+ATH-C-157,spi.packet,CPacketTileEntityBase,replaced_native,,SimpleChannel message record with FriendlyByteBuf#writeBlockPos; block entity data goes through SyncedBlockEntity,A7.5
+ATH-C-158,spi.packet,PacketBlockPosBase,replaced_native,,SimpleChannel message record with FriendlyByteBuf#writeBlockPos; block entity data goes through SyncedBlockEntity,A7.5
+ATH-C-159,spi.packet,SPacketTileEntityBase,replaced_native,,SimpleChannel message record with FriendlyByteBuf#writeBlockPos; block entity data goes through SyncedBlockEntity,A7.5
+ATH-C-160,tile,IContainer,replaced,,api.inventory.ItemHandlers.dropContents (break drops of a block entity),A7.5
+ATH-C-161,tile,IContainerProvider,replaced,,api.inventory.ItemHandlers.dropContents (break drops of a block entity),A7.5
+ATH-C-162,tools,ZenDocAppend,replaced_native,,CraftTweaker 14 @Document annotations (Pyrotech M9),A7.5
+ATH-C-163,tools,ZenDocArg,replaced_native,,CraftTweaker 14 @Document annotations (Pyrotech M9),A7.5
+ATH-C-164,tools,ZenDocClass,replaced_native,,CraftTweaker 14 @Document annotations (Pyrotech M9),A7.5
+ATH-C-165,tools,ZenDocExporter,replaced_native,,"CraftTweaker 14 documentation export (@Document, docsgen) (Pyrotech M9)",A7.5
+ATH-C-166,tools,ZenDocMethod,replaced_native,,CraftTweaker 14 @Document annotations (Pyrotech M9),A7.5
+ATH-C-167,tools,ZenDocNullable,replaced_native,,CraftTweaker 14 @Document annotations (Pyrotech M9),A7.5
+ATH-C-168,tools,ZenDocPrepend,replaced_native,,CraftTweaker 14 @Document annotations (Pyrotech M9),A7.5
+ATH-C-169,util,AABBHelper,replaced,,zones: InteractionZone.Builder#pixels (rotated with the facing); block shapes: Block.box; shape rotation by facing stays in Pyrotech,D-A28
+ATH-C-170,util,ArrayHelper,replaced_native,,JDK Arrays/List,A7.5
+ATH-C-171,util,BlockHelper,replaced_native,,Level#sendBlockUpdated; BlockPos.betweenClosed/withinManhattan (shuffled iteration stays in Pyrotech),A7.5
+ATH-C-172,util,BlockRegistrationHelper,not_needed,,RegistryBundle (not used by Pyrotech or any surveyed downstream mod),D-A04
+ATH-C-173,util,CloneStateMapper,replaced_native,,blockstate JSON / datagen,D-A06
+ATH-C-174,util,DistanceHelper,not_needed,,Vec3/BlockPos distance methods (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-175,util,EnchantmentHelper,replaced_native,,net.minecraft.world.item.enchantment.EnchantmentHelper,A7.5
+ATH-C-176,util,FacingHelper,replaced_native,,Direction#getClockWise/getCounterClockWise; RelativeSide for capabilities,A7.5
+ATH-C-177,util,FileHelper,replaced_native,,try-with-resources,A7.5
+ATH-C-178,util,FluidHelper,replaced_native,,FluidType#getSound(SoundActions.BUCKET_FILL/BUCKET_EMPTY),A7.5
+ATH-C-179,util,FluidUtilFix,replaced_native,,Forge FluidUtil (1.12 bugs fixed upstream),A7.5
+ATH-C-180,util,IngredientHelper,replaced_native,,Forge StrictNBTIngredient / PartialNBTIngredient,A7.5
+ATH-C-181,util,Injector,replaced_native,,RegistryObject fields (DeferredRegister),D-A04
+ATH-C-182,util,LRUCache,not_needed,,JDK LinkedHashMap (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-183,util,MathConstants,replaced_native,,Mth / Math constants,A7.5
+ATH-C-184,util,ModelHelper,not_needed,,(not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-185,util,ModelRegistrationHelper,replaced_native,,JSON models / datagen,D-A06
+ATH-C-186,util,OreDictHelper,replaced_native,,item tags (TagKey); Pyrotech ORE_DICTIONARY_MIGRATION.md,A7.5
+ATH-C-187,util,PacketHelper,replaced_native,,FriendlyByteBuf#readUtf/writeUtf,A7.5
 ATH-C-188,util,ParticleHelper,done,A4,api.render.ProgressParticles,D-A33
-ATH-C-194,util,RenderHelper,in_progress,A4,vanilla ItemRenderer#renderStatic + Font#drawInBatch (item/text parts); fluid/model helpers with first consumers,D-A33
+ATH-C-189,util,PortalFramePlacer,not_needed,,(not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-190,util,Properties,replaced_native,,BlockStateProperties,A7.5
+ATH-C-191,util,QuaternionHelper,not_needed,,JOML (not used by Pyrotech or any surveyed downstream mod),A7.5
+ATH-C-192,util,RandomHelper,replaced_native,,RandomSource (Level#getRandom),A7.5
+ATH-C-193,util,RecipeHelper,done,,inherit → api.recipe.inherit.RecipeInheritance; removeAllRecipes → datapacks/scripts or RecipePostProcessors; hasFurnaceFoodRecipe → RecipeManager lookup,D-A45
+ATH-C-194,util,RenderHelper,replaced_native,A4,ItemRenderer#renderStatic (world) and GuiGraphics#renderItem (JEI/screens); the interactable item display is api.client.render.InteractableRenderer,D-A33
+ATH-C-195,util,SoundHelper,replaced_native,,"Level#playSound(null, …) on the server; pickup pitch is one line in the consumer",A7.5
+ATH-C-196,util,StackHelper,replaced,,"api.inventory.ItemHandlers.dropContents (contents on break) + native ForgeHooks.getBurnTime, ItemHandlerHelper.giveItemToPlayer, ItemStack#getOrCreateTag, Containers.dropItemStack",A7.5
+ATH-C-197,util,StringHelper,replaced_native,,StringUtil.formatTickDuration,A7.5
+ATH-C-198,util,TickCounter,consumer,,an int field in the block entity (as the ported drying rack does) (Pyrotech M1),A7.5
+ATH-C-199,util,TileEntityRegistrationHelper,not_needed,,RegistryBundle.blockEntity (not used by Pyrotech or any surveyed downstream mod),D-A04
+ATH-C-200,util,TooltipHelper,replaced_native,,"Component tooltips (appendHoverText, ItemTooltipEvent)",A7.5
+ATH-C-201,util,WeightedPicker,replaced_native,,SimpleWeightedRandomList / WeightedRandom,A7.5

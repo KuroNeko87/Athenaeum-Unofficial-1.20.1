@@ -1,6 +1,12 @@
 # Changelog (Athenaeum 1.20.1)
 
 ## [Unreleased]
+### A7.4 and A7.5 – Consumer documentation and Pyrotech transition review (2026-12-06; cloud-verified)
+- docs/DEVELOPER_GUIDE.md: setup and every part of the API, quoting a compiled example mod (`src/examples`, never distributed); `exampleSnippetCheck` in `check` keeps the guide equal to the sources (D-A58).
+- docs/INTEGRATIONS.md (tested versions, unsupported claim mods, user-facing limitations) and docs/MIGRATING_FROM_1.12.md (concepts and all 201 classes of Athenaeum 1.12.2); README links them.
+- Every Athenaeum 1.12 class has a disposition (`audit/ath_status.csv`); five gaps remain for post-1.0 minor releases, each with its first Pyrotech consumer (ROADMAP §2). No code change to the library.
+- Production client check of rc.1 passed (D-A60), completing A7.3.
+
 ### A7.3 – Release-candidate validation tooling (2026-12-06)
 - Verify step `rc`: every Pyrotech check against the published release-candidate jar instead of the sibling project.
 - Verify step `clean-server`: production servers from the official Forge installer with only release jars (three mod sets).
