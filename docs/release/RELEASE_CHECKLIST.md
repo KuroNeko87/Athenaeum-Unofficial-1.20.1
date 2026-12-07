@@ -17,7 +17,7 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is tagged, pus
 - [x] Pyrotech `athenaeum_version=1.20.1-1.1.0`, `athenaeum_version_range=[1.20.1-1.1.0,1.20.1-2.0.0)`.
 - [x] `verify-a1.ps1 -Steps build,clean-server,final -AcceptEula -CandidateDir <candidate run>\release-candidate`: F-version, F-diff (version-only), F-pyrotech (run 20261207-150148, no failures).
 - [x] `build/release` archived with SHA256SUMS and SHA512SUMS (`verification\20261207-150148\release-final`); RELEASING.md §5.
-- [ ] Read-only privacy audit of both repositories before any push.
+- [x] Read-only privacy audit of both repositories before any push: 0 findings (2026-12-07, after the release-record commit).
 - [ ] **KuroNeko87**: tag `v1.20.1-1.1.0`, GitHub release with the four files and both checksum files.
 
 ---
