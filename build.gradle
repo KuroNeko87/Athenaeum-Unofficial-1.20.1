@@ -622,7 +622,7 @@ def apiReleaseNumber = { String v ->
     m.find() ? [m.group(1) as int, m.group(2) as int, m.group(3) as int] : null
 }
 def apiBaselineFiles = fileTree('api') { include 'athenaeum-*.api' }.files.findAll { it.name ==~ /athenaeum-\d+\.\d+\.\d+\.api/ }
-def apiBaselineFile = apiBaselineFiles.max { f -> def p = (f.name =~ /(\d+)\.(\d+)\.(\d+)/); p.find(); (p.group(1) as int) * 1_000_000 + (p.group(2) as int) * 1_000 + (p.group(3) as int) }
+def apiBaselineFile = apiBaselineFiles.max { f -> def vm = (f.name =~ /(\d+)\.(\d+)\.(\d+)/); vm.find(); (vm.group(1) as int) * 1_000_000 + (vm.group(2) as int) * 1_000 + (vm.group(3) as int) }
 def apiCurrent = apiReleaseNumber(project.version.toString())
 def apiBaselineWriteFile = file("api/athenaeum-${apiCurrent ? apiCurrent.join('.') : 'unknown'}.api")
 def apiCompatTask = { String name, String mode, String desc ->
