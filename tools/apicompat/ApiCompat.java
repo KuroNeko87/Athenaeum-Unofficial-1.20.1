@@ -100,9 +100,9 @@ public final class ApiCompat {
       System.exit(2);
     }
     Model model = load(Path.of(args[1]));
-    Path baselineFile = Path.of(args[2]);
     String version = args[3];
     if (args[0].equals("write")) {
+      Path baselineFile = Path.of(args[2]); // check mode: args[2] lists every kept baseline (D-A67)
       Files.createDirectories(baselineFile.toAbsolutePath().getParent());
       Files.writeString(baselineFile, serialize(model.stable, version), StandardCharsets.UTF_8);
       System.out.println("[apicompat] baseline written: " + model.stable.size() + " stable types, "

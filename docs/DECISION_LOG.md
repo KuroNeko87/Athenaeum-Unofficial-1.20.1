@@ -480,3 +480,5 @@ bytecode and javadoc resources).
   clean-server`, plus the production client check (rows 1–18). Not rerun: `scripted`, `stages`, `lifecycle`,
   `perf`, `claims` (interaction scrolling, stage adapters, recipe lifecycle and performance code unchanged since 1.0.0;
   the combined regression at Pyrotech M2.7 covers them again).
+- **Correction (run 20261207-144446):** `ApiCompat` parsed the baseline argument as one path before branching, which failed on Windows once two baselines were passed; the path is now parsed in write mode only.
+
