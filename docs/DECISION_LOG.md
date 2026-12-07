@@ -435,3 +435,13 @@ checked equal by Pyrotech's `checkToolchain`); verify step V0-jdk checks the Jav
 Targeted run 20261206-221324: all checks PASS except the expected F-diff of the 1.0.0 rebuild (classified: toolchain
 bytecode and javadoc resources).
 
+
+### D-A64 · DIRECTIVE (KuroNeko87, 2026-12-07) · Verification efficiency after 1.0.0
+- Pyrotech-only changes: targeted Pyrotech verification (`verify-a1.ps1 -Steps pyrotech`; it builds Athenaeum as the
+  sibling subproject because that is technically required, but does not rerun Athenaeum's standalone regression).
+- Athenaeum's standalone regression runs when library code changes or a failure implicates the library. Kept: the
+  targeted 1.1.0 release regression, and the combined regression at Pyrotech M2.7.
+- `verify-a1.ps1`: a step whose prerequisite build failed in the same run is reported SKIPPED instead of running
+  (V2 after V1; V6/V6R and the Pyrotech boundary checks after V5); game logs older than the start of the Gradle
+  invocation that should have written them are never copied into the run folder, so earlier runs cannot be read as
+  evidence of the current one.

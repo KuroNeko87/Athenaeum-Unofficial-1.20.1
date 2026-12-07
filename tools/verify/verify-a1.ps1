@@ -86,11 +86,20 @@ function Add-Result([string]$Id, [string]$Check, [string]$Status, [string]$Evide
   Write-Host ("[{0}] {1} - {2}: {3}" -f $Status, $Id, $Check, $Evidence) -ForegroundColor $color
 }
 
+# Copies the game logs of the run that just ended. A log older than the start of the last Gradle invocation belongs
+# to an earlier run (the game never started, e.g. after a build failure) and is NOT copied, so it can never be read as
+# evidence of this run (KuroNeko87 review 2026-12-07).
+$script:LastGradleStart = Get-Date
 function Save-GameLogs([string]$ProjectDir, [string]$RunDir, [string]$Prefix) {
   $logs = Join-Path $ProjectDir "$RunDir\logs"
   foreach ($name in 'latest.log', 'debug.log') {
     $src = Join-Path $logs $name
-    if (Test-Path $src) { Copy-Item $src (Join-Path $Out "$Prefix-$name") -Force }
+    if (-not (Test-Path $src)) { continue }
+    if ((Get-Item $src).LastWriteTime -lt $script:LastGradleStart) {
+      Write-Host "  [stale] $src was written before this step started; not used as evidence" -ForegroundColor Yellow
+      continue
+    }
+    Copy-Item $src (Join-Path $Out "$Prefix-$name") -Force
   }
 }
 
@@ -119,6 +128,7 @@ function Get-RunLogLines([string]$ProjectDir, [string]$RunDir, [datetime]$Since)
 function Invoke-Gradle([string]$ProjectDir, [string]$Log, [string[]]$GradleArgs) {
   $logPath = Join-Path $Out $Log
   Write-Host "> $ProjectDir> gradlew $($GradleArgs -join ' ')" -ForegroundColor Cyan
+  $script:LastGradleStart = Get-Date
   Push-Location $ProjectDir
   try {
     & cmd.exe /c "gradlew.bat --no-daemon --console=plain $($GradleArgs -join ' ') > `"$logPath`" 2>&1"
@@ -133,6 +143,7 @@ function Invoke-GradleUntil([string]$ProjectDir, [string]$RunDir, [string]$Log, 
   $gameLog = Join-Path $ProjectDir "$RunDir\logs\latest.log"
   if (Test-Path $gameLog) { Remove-Item $gameLog -Force -ErrorAction SilentlyContinue }
   Write-Host "> $ProjectDir> gradlew $($GradleArgs -join ' ')  (until /$ReadyPattern/)" -ForegroundColor Cyan
+  $script:LastGradleStart = Get-Date
   $p = Start-Process -FilePath cmd.exe -WorkingDirectory $ProjectDir -PassThru -WindowStyle Minimized `
       -ArgumentList "/c gradlew.bat --no-daemon --console=plain $($GradleArgs -join ' ') > `"$logPath`" 2>&1"
   $deadline = (Get-Date).AddSeconds($StartupTimeoutSec)
@@ -224,6 +235,7 @@ if ($Steps -contains 'build') {
   if (Test-Path $apiDocReport) { Copy-Item $apiDocReport (Join-Path $Out 'apiDocCheck.txt') }
   Add-Result 'V1' 'Athenaeum standalone: ForgeGradle compile (main + testmod), reobfJar, jar, verifyReleaseJar, apiDocCheck (A6.2), sources and javadoc jars + POM (verifyReleaseArtifacts), licenseHeaderCheck, apiCompatCheck (A7)' `
     ($(if ($ok) { 'PASS' } else { 'FAIL' })) "exit $rc; $(if ($docLine) { $docLine.Line.Trim() } else { 'no apiDocCheck line' }); $(if ($compatLine) { $compatLine.Line.Trim() } else { 'no apicompat line' })$(if ($missingGates.Count) { '; missing: ' + ($missingGates -join ', ') }); see athenaeum-build.log"
+  $script:AthBuildFailed = -not $ok
   if (Test-Path (Join-Path $Ath 'build\libs')) {
     Get-ChildItem (Join-Path $Ath 'build\libs') | Select-Object Name, Length | Out-File (Join-Path $Out 'athenaeum-libs.txt')
     # A7.6: independent of the Gradle checks, no distributable jar may contain the example mod (or the test mod)
@@ -286,7 +298,9 @@ if ($Steps -contains 'release') {
   }
 }
 
-if ($Steps -contains 'gametest') {
+if ($Steps -contains 'gametest' -and $script:AthBuildFailed) {
+  Add-Result 'V2' 'Athenaeum GameTests' 'SKIPPED' 'prerequisite V1 (Athenaeum build) failed in this run'
+} elseif ($Steps -contains 'gametest') {
   $rc = Invoke-Gradle $Ath 'athenaeum-gametest.log' @('runGameTestServer')
   Save-GameLogs $Ath 'run' 'athenaeum-gametest'
   $r = Get-GameTestResult (Join-Path $Out 'athenaeum-gametest-latest.log')
@@ -485,6 +499,7 @@ if ($Steps -contains 'stages') {
 
 # --------------------------------------------------------------------------- Pyrotech (sibling project)
 if ($Steps -contains 'pyrotech') {
+  $pyroBuildOk = $false
   if (-not $Pyro) { Add-Result 'V5' 'Pyrotech checks' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
   else {
     $rc = Invoke-Gradle $Pyro 'pyrotech-build.log' @('clean', 'build')
@@ -494,6 +509,12 @@ if ($Steps -contains 'pyrotech') {
     $jar = Select-String -Path $log -Pattern '\[pyrotech\] verifyReleaseJar: OK' -Quiet
     Add-Result 'V5' 'Pyrotech build with sibling Athenaeum (checkToolchain, compile, reobf, verifyReleaseJar; also builds :athenaeum)' `
       ($(if ($rc -eq 0 -and $sibling -and $tool -and $jar) { 'PASS' } else { 'FAIL' })) "exit $rc; sibling=$sibling checkToolchain=$tool verifyReleaseJar=$jar"
+    $pyroBuildOk = ($rc -eq 0 -and $sibling -and $tool -and $jar)
+  }
+  if ($Pyro -and -not $pyroBuildOk) {
+    Add-Result 'V6' 'Pyrotech GameTests' 'SKIPPED' 'prerequisite V5 (Pyrotech build) failed in this run'
+    Add-Result 'V6R' 'Pyrotech restart persistence' 'SKIPPED' 'prerequisite V5 (Pyrotech build) failed in this run'
+  } elseif ($Pyro) {
 
     $rc = Invoke-Gradle $Pyro 'pyrotech-gametest.log' @('runGameTestServer')
     Save-GameLogs $Pyro 'run' 'pyrotech-gametest'
