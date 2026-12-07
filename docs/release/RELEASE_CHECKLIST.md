@@ -8,13 +8,13 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is tagged, pus
 - [x] API: 0 breaking changes against `api/athenaeum-1.0.0.api` (kept); `apiCompatCheck` now checks every kept baseline.
 - [x] Pyrotech `athenaeum_version=1.20.1-1.1.0-rc.1`, `athenaeum_version_range=[1.20.1-1.1.0-rc.1,1.20.1-2.0.0)` (M2.1 needs 1.1.0 API).
 - [x] Targeted release regression (D-A64): `verify-a1.ps1 -Steps build,release,gametest,server,client,maven,pyrotech,rc,clean-server -AcceptEula`: run 20261207-103913, no failures.
-- [ ] Production client check rows 1–18 (docs/release/PRODUCTION_CLIENT_CHECK.md; rows 16–18 are new for 1.1.0).
+- [x] Production client check rows 1–18 (docs/release/PRODUCTION_CLIENT_CHECK.md; rows 16–18 are new for 1.1.0): all PASS, 2026-12-07.
 - [x] `R-release`: byte-identical twice; checksums recorded in RELEASING.md §5.
 
 ### Final 1.20.1-1.1.0 (after the candidate is accepted)
-- [ ] `mod_version=1.20.1-1.1.0`; CHANGELOG section `[1.20.1-1.1.0]` with the date.
+- [x] `mod_version=1.20.1-1.1.0`; CHANGELOG section `[1.20.1-1.1.0]` with the date.
 - [ ] `gradlew apiBaseline` writes `api/athenaeum-1.1.0.api` (1.0.0 kept); `apiCompatCheck` passes against both.
-- [ ] Pyrotech `athenaeum_version=1.20.1-1.1.0`, `athenaeum_version_range=[1.20.1-1.1.0,1.20.1-2.0.0)`.
+- [x] Pyrotech `athenaeum_version=1.20.1-1.1.0`, `athenaeum_version_range=[1.20.1-1.1.0,1.20.1-2.0.0)`.
 - [ ] `verify-a1.ps1 -Steps build,clean-server,final -AcceptEula -CandidateDir <candidate run>\release-candidate`: F-version, F-diff (version-only), F-pyrotech.
 - [ ] `build/release` archived with SHA256SUMS and SHA512SUMS; RELEASING.md §5.
 - [ ] Read-only privacy audit of both repositories before any push.

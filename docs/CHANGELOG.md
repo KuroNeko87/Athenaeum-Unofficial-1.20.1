@@ -2,8 +2,9 @@
 
 ## [Unreleased]
 
-## [1.20.1-1.1.0-rc.1] – release candidate (not published)
-Minor release: additions only, binary compatible with 1.0.0 (`apiCompatCheck` against the 1.0.0 baseline: 0 breaking
+## [1.20.1-1.1.0] – 2026-12-07 (prepared; not tagged or published)
+Validated as release candidate `1.20.1-1.1.0-rc.1` (release regression 20261207-103913, production client check rows
+1–18); the final artifacts differ from it only by the version. Minor release: additions only, binary compatible with 1.0.0 (`apiCompatCheck` against the 1.0.0 baseline: 0 breaking
 changes, 1 stable type added). Mods built against 1.0.0 run unchanged. First consumer: Pyrotech M2.1 (campfire).
 
 ### Added
@@ -13,7 +14,7 @@ changes, 1 stable type added). Mods built against 1.0.0 run unchanged. First con
 ### Build and verification (not shipped in the jar)
 - API baselines: one file per release in `api/` (1.0.0 kept); `apiCompatCheck` checks against **every** kept baseline, so compatibility with 1.0.0 stays checked after later baselines are added (D-A67); `apiBaseline` writes the current release's file and refuses SNAPSHOT versions.
 - Development JDK Temurin 17.0.21.1 (D-A63); targeted verification after 1.0.0 (D-A64); dependency-boundary rule for Forge's common-side client extension interfaces (D-A66); the final-release check derives Pyrotech's expected Athenaeum range from the version (D-A67).
-- Version `1.20.1-1.1.0-rc.1`.
+- Version `1.20.1-1.1.0`.
 
 
 ## [1.20.1-1.0.0] – 2026-12-06 (published on GitHub, tag `v1.20.1-1.0.0`)
