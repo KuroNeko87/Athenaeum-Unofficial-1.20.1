@@ -445,3 +445,13 @@ bytecode and javadoc resources).
   (V2 after V1; V6/V6R and the Pyrotech boundary checks after V5); game logs older than the start of the Gradle
   invocation that should have written them are never copied into the run folder, so earlier runs cannot be read as
   evidence of the current one.
+
+### D-A65 · RECORDED (within D-42 / D-A64, 2026-12-07) · `ZoneRenderers.ghost` for custom zone renderers
+- Pyrotech's campfire draws its logs with its own `ZoneRenderer` (1.12 TESR transforms) and must preview the next log in
+  the same ghost style as Athenaeum's item-slot zones. The ghost buffers were internal (`internal.client`), and V14
+  forbids Pyrotech from using internal packages.
+- Added `ZoneRenderers.ghost(MultiBufferSource)`: returns a buffer source that redirects geometry to the ghost render
+  types in the configured `ghostStyle`. **Experimental** in 1.1.0 (one consumer so far); additive, binary compatible with
+  1.0.0. Covered by the 1.1.0 API baseline and the 1.1.0 release regression (library change: D-A64 requires Athenaeum's
+  own regression before release).
+

@@ -3,6 +3,7 @@
 ## [Unreleased]
 ### 1.1.0 in development (Pyrotech M2.1, D-42)
 - Added `api.inventory.LifoItemHandler` (stable): an ordered stack of single items for a campfire's logs and a slag pile's layers. `push`/`pop` for the owner; `IItemHandler` keeps Forge's per-slot contract (inserts only at the first empty slot, extracts only from the top, refuses other slots), so hoppers and pipes stack and unstack in LIFO order. Contract in the class javadoc; GameTests `lifo*` (ordering, per-slot contract and invalid indices, simulation, filter, full/empty, gaps and `compact`, notifications and sync deltas, persistence and drops, vanilla hoppers).
+- Added `api.client.render.ZoneRenderers#ghost(MultiBufferSource)` (experimental, client only): wraps a buffer source so a custom `ZoneRenderer` draws its ghost preview in the same translucent style as the built-in item-slot ghost (`ghostStyle` client config). First use: Pyrotech's campfire log preview (D-A65).
 - API baselines: one file per release in `api/` (1.0.0 kept); `apiCompatCheck` compares with the newest, `apiBaseline` writes the current release's file and refuses SNAPSHOT versions.
 - Version `1.20.1-1.1.0-SNAPSHOT`.
 
