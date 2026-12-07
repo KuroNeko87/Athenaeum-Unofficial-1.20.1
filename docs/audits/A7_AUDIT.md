@@ -1,7 +1,7 @@
 # A7 audit: release readiness of Athenaeum Unofficial 1.20.1-1.0.0
 
-Status: **release build complete (A7.6)**; closes when the read-only privacy audit of the finalized history reports no
-findings (§5). Nothing below is marked passed unless it ran.
+Status: **closed (2026-12-06)**. Athenaeum Unofficial 1.20.1-1.0.0 is built, verified and ready for publication by
+KuroNeko87. Nothing below is marked passed unless it ran.
 
 ## 1. Sub-milestones
 | Step | State | Evidence |
@@ -11,7 +11,7 @@ findings (§5). Nothing below is marked passed unless it ran.
 | A7.3 Downstream validation | accepted | run 20261206-144511 (rc, clean-server; RC-pyrotech test defect fixed); production client check 15/15 (D-A60) |
 | A7.4 Consumer documentation | accepted; device-verified | V1 run 20261206-165643: compileExamplesJava, 16/16 snippets; V1X |
 | A7.5 Pyrotech transition review | accepted | 201/201 classes dispositioned; ATHENAEUM_REUSE.md; D-A62 |
-| A7.6 Audit, regression, 1.0.0 | final build PASS; closure pending the privacy audit (§5) | runs 20261206-165643, -201511, -211133 |
+| A7.6 Audit, regression, 1.0.0 | **done** (final build PASS; privacy re-audit clean) | runs 20261206-165643, -201511, -211133 |
 
 ## 2. Requirements of the final audit
 | Requirement (KuroNeko87, 2026-12-06) | How it is verified | Result |
@@ -27,7 +27,7 @@ findings (§5). Nothing below is marked passed unless it ran.
 | Optional dependency boundaries | IntegrationBoundary (cloud 8/8), V13 and CS-athenaeum (Athenaeum alone on a production server) in the regression | **PASS** (cloud; V13 8/8 + 5/5; CS-athenaeum) |
 | Licensing | full Apache-2.0 LICENSE and NOTICE in both repositories; modification notice in every Athenaeum source file (`licenseHeaderCheck`) and now every Pyrotech source file (finding F1); LICENSE/NOTICE in every jar (`verifyReleaseJar`, `verifyReleaseArtifacts`) | **PASS** (cloud; V1 licenseHeaderCheck, verifyReleaseJar, verifyReleaseArtifacts) |
 | Documented limitations and deferred functionality retained | KNOWN_ISSUES AKI-18 to AKI-23 unchanged; INTEGRATIONS.md lists them for users; deferred: GUI library (A8 candidate), energy storage, texture packer; five post-1.0 gaps (ROADMAP §2, D-A62) | PASS (document review) |
-| Public repository privacy and attribution cleanup intact | cloud scan of both working trees: 0 findings. Device: `consolidate-history.ps1 -AuditOnly` refuses once a remote exists (by design: it is the one-time consolidation tool), so the published repositories are audited read-only by a local script (same file rules on the committed tree, plus every commit's identity and message, and the local development notes untracked and excluded). First run: Pyrotech clean; Athenaeum 2 findings (F9, F10), both only in unpushed commits | cloud PASS; findings fixed; re-audit pending (§5) |
+| Public repository privacy and attribution cleanup intact | cloud scan of both working trees: 0 findings. Device: `consolidate-history.ps1 -AuditOnly` refuses once a remote exists (by design: it is the one-time consolidation tool), so the published repositories are audited read-only by a local script (same file rules on the committed tree, plus every commit's identity and message, and the local development notes untracked and excluded). First run: Pyrotech clean; Athenaeum 2 findings (F9, F10), both only in unpushed commits; fixed in the unpushed history; re-audit: **0 findings** in both repositories | **PASS** |
 
 ## 3. Findings (classified before any change)
 | # | Finding | Class | Action |
@@ -76,6 +76,10 @@ Retained: limitations AKI-18 to AKI-23 and the incidents AKI-24, AKI-25 (KNOWN_I
 INTEGRATIONS.md); deferred functionality (GUI library as A8 candidate, energy storage, texture packer) and the five
 post-1.0 gaps (ROADMAP §2, D-A62).
 
-A7 closes when the read-only privacy audit of the finalized history (F9 removed from the unpushed commits, F10 amended)
-reports no findings in either repository. Publication (tag, push, GitHub release, CurseForge/Modrinth) is
-KuroNeko87's decision and is not part of A7.
+Privacy finalization (2026-12-06): the unpushed Athenaeum history was backed up as a verified bundle, the installer log
+removed from all six unpushed commits and the release commit amended (F9, F10); afterwards no commit contains the log or
+the reworded line. Read-only re-audit of both repositories (committed tree, every commit's identity and message, local
+notes untracked and excluded): **0 findings** (Athenaeum 348 files, 7 commits; Pyrotech 196 files, 5 commits).
+
+**A7 is closed.** Publication (tag `v1.20.1-1.0.0`, push, GitHub release, CurseForge/Modrinth) is KuroNeko87's decision
+and is not part of A7 (RELEASE_CHECKLIST, section Publication).

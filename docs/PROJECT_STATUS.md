@@ -12,7 +12,7 @@
 | A4 Rendering & client feedback | ✅ closed 2026-12-05 (audits/A4_AUDIT.md) | V11 + RenderHarness 45 + RackRenderHarness 15 | full regression ✅, manual ✅ |
 | A5 Recipe infrastructure & integrations | ✅ **complete** (closed 2026-12-05; A5.1–A5.6 accepted; full regression 20261205-214528 no failures; D-A39–D-A48) | audits/A5_AUDIT.md | javac ✅ · ForgeGradle ✅ (KuroNeko87) |
 | A6 API validation, automated tests, dedicated server | ✅ **closed 2026-12-06** (A6.1–A6.6; full regression 20261206-031727 44/45, C-openpac environmental and PASS on rerun 20261206-115506; D-A49–D-A54, D-A52 amended) | audits/A6_AUDIT.md | javac ✅ · ForgeGradle ✅ (KuroNeko87) |
-| A7 Release readiness, Athenaeum 1.0.0 | 🔨 plan approved (D-A55–D-A61); **A7.1–A7.3 complete** (API freeze, release artifacts with rc.1 byte-reproducible, RC validation incl. production client); repository published; A7.4 and A7.5 accepted; **A7.6: 1.20.1-1.0.0 built and verified** (run 20261206-211133; audits/A7_AUDIT.md); A7 closes with a clean privacy re-audit; publication awaits KuroNeko87's approval | A7_PLAN.md | javac ✅ · ForgeGradle ✅ |
+| A7 Release readiness, Athenaeum 1.0.0 | 🔨 plan approved (D-A55–D-A61); **A7.1–A7.3 complete** (API freeze, release artifacts with rc.1 byte-reproducible, RC validation incl. production client); repository published; A7.4 and A7.5 accepted; **A7 closed (2026-12-06): 1.20.1-1.0.0 built and verified** (run 20261206-211133; audits/A7_AUDIT.md; privacy re-audit clean); publication awaits KuroNeko87's approval | A7_PLAN.md | javac ✅ · ForgeGradle ✅ |
 | A8 candidate: GUI library | deferred (kept on the roadmap) | — | — |
 
 ## Identity & toolchain

@@ -7,7 +7,7 @@ Prepared in A7.2 (D-A57). Items marked **KuroNeko87** are the maintainer's actio
       and rerun 20261206-201511).
 - [x] Production client check done (D-A60, docs/release/PRODUCTION_CLIENT_CHECK.md; 15/15).
 - [x] `R-release`: two clean builds compared; byte-identical, recorded in RELEASING.md §5.
-- [ ] A7 audit closed (after the final build and the read-only privacy audit `git-backups\audit-public.ps1`).
+- [x] A7 audit closed (2026-12-06).
 
 ## Final build (after acceptance)
 - [x] `mod_version=1.20.1-1.0.0` in gradle.properties; CHANGELOG section `[1.20.1-1.0.0]` with the date.
@@ -27,4 +27,5 @@ Prepared in A7.2 (D-A57). Items marked **KuroNeko87** are the maintainer's actio
       game version 1.20.1, loader Forge, environment client and server.
 - [ ] Maven (optional): copy `build/repo` to the chosen host; consumers then use `com.kuroneko87:athenaeum:1.20.1-1.0.0`.
 - [x] Pyrotech: commit the final dependency declaration.
-- [ ] Before pushing: read-only privacy audit of both repositories reports no findings.
+- [x] Before pushing: read-only privacy audit of both repositories reports no findings (2026-12-06; repeat it if
+      anything is committed before the push).
