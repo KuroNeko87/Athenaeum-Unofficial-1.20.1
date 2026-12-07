@@ -419,3 +419,19 @@ The five A7.5 gaps stay post-1.0 work; none is implemented in A7. When the resiz
 handler, growing large-stack handler, growing handler with per-item limits), evaluate shared infrastructure between
 them first and avoid needless duplication, but prescribe no design until the actual requirements of their first
 consumers (Pyrotech campfire, compost and compacting bins, pit kiln, bags) have been examined.
+
+### D-A63 · DIRECTIVE (KuroNeko87, 2026-12-06) · Development JDK after 1.0.0
+Development moves to a maintained Java 17 release (Eclipse Temurin 17, current update) before Pyrotech M2, because
+HotSpot 17.0.5 crashed three times in its C2 compiler during A7.6 (AKI-25). The documented 1.0.0 release toolchain is
+preserved: the OpenJDK 17.0.5 installation in `C:\Modding\Minecraft\jdk` stays untouched and reproduces the published
+artifacts. The new JDK goes to `C:\Modding\Minecraft\jdk-17-dev` and is the verification script's default. The change
+is verified by a targeted run (build, GameTests, dev server and client, Pyrotech, scripted multiplayer, and a rebuild of
+1.0.0 compared with the published artifacts), not by the full regression. Future releases are built with the
+development JDK of their time and record it.
+Approved by KuroNeko87 (2026-12-06) with refinements: record the exact JDK; both projects and every verification
+subprocess use the selected JDK; classify any difference of the rebuilt 1.0.0; never touch the published artifacts or the
+tag. Outcome: Eclipse Temurin 17.0.21.1+2; Gradle toolchains pinned to `JAVA_HOME` in both gradle.properties (keys
+checked equal by Pyrotech's `checkToolchain`); verify step V0-jdk checks the Java version every game log reports.
+Targeted run 20261206-221324: all checks PASS except the expected F-diff of the 1.0.0 rebuild (classified: toolchain
+bytecode and javadoc resources).
+

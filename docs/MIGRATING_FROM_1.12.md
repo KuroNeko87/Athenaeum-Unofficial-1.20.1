@@ -35,7 +35,7 @@ per 1.12 class, with the decision behind it in DECISION_LOG.md). Edit the CSV, n
 
 ## Class by class
 
-**All 201 classes of Athenaeum 1.12.2:** use vanilla/Forge 62 · ported 53 · dropped (no consumer) 35 · deferred (not in 1.0) 23 · replaced by another Athenaeum API 19 · not yet: planned with its first consumer 5 · belongs in your mod 4.
+**All 201 classes of Athenaeum 1.12.2:** use vanilla/Forge 62 · ported 53 · dropped (no consumer) 35 · deferred (not in 1.0) 23 · replaced by another Athenaeum API 19 · not yet: planned with its first consumer 4 · belongs in your mod 4 · in progress 1.
 
 ### `(root)`
 
@@ -175,7 +175,7 @@ per 1.12 class, with the decision behind it in DECISION_LOG.md). Edit the CSV, n
 | `IObservableEnergyStorage` | deferred (not in 1.0) | Forge IEnergyStorage + listener (Artisan Automation only; not needed by Pyrotech) |
 | `IObservableFluidTank` | ported | ObservableFluidTank.Listener |
 | `IObservableStackHandler` | ported | ObservableItemHandler.Listener |
-| `LIFOStackHandler` | not yet: planned with its first consumer | last-in-first-out item handler; also slag pile (M5); first consumer: campfire (Pyrotech M2) |
+| `LIFOStackHandler` | in progress | api.inventory.LifoItemHandler (Athenaeum 1.1.0, stable; push/pop + per-slot IItemHandler contract); first consumer: Pyrotech campfire (M2.1); later: slag pile (M5) |
 | `LargeDynamicItemLimitedStackHandler` | not yet: planned with its first consumer | resizable large handler with per-item limit; first consumer: bags (Pyrotech M4) |
 | `LargeDynamicStackHandler` | not yet: planned with its first consumer | resizable variant of the experimental LargeItemHandler (counts above 64, CountLarge NBT); also pit ash (M3), stone machines (M5); first consumer: pit kiln (Pyrotech M3) |
 | `LargeItemStackHandler` | ported | api.inventory.LargeItemHandler + LargeStacks (CountLarge kept) |

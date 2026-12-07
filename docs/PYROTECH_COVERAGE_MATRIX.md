@@ -11,13 +11,15 @@ Every Athenaeum class Pyrotech 1.12.2 depends on (directly or transitively), the
 | A3 | 12 | 156 |
 | A4 | 10 | 99 |
 | A5 | 15 | 222 |
+| 1.1.0 | 1 | 2 |
 | A3+A4 | 1 | 25 |
-| post-1.0 | 5 | 15 |
+| post-1.0 | 4 | 13 |
 
-**Progress** (Pyrotech-needed classes, from `audit/ath_status.csv`): consumer 4 · done 51 · gap 5 · replaced 15 · replaced_native 59. `done` = 1.20.1 equivalent exists in Athenaeum; `replaced_native` = Forge/vanilla provides it; `replaced` = superseded by another Athenaeum API; `consumer` = belongs in the consumer mod, no library API; `not_needed` = no consumer; `deferred` = only other downstream mods need it; `gap` = needed by Pyrotech, not in Athenaeum 1.0.0 (milestone post-1.0; the status names the first consumer) (A7.5; Pyrotech docs/ATHENAEUM_REUSE.md).
+**Progress** (Pyrotech-needed classes, from `audit/ath_status.csv`): consumer 4 · done 51 · gap 4 · in_progress 1 · replaced 15 · replaced_native 59. `done` = 1.20.1 equivalent exists in Athenaeum; `replaced_native` = Forge/vanilla provides it; `replaced` = superseded by another Athenaeum API; `consumer` = belongs in the consumer mod, no library API; `not_needed` = no consumer; `deferred` = only other downstream mods need it; `gap` = needed by Pyrotech, not in Athenaeum 1.0.0 (milestone post-1.0; the status names the first consumer) (A7.5; Pyrotech docs/ATHENAEUM_REUSE.md).
 
 | Class | Package | Pyrotech files | Classification | 1.16 starting point | Delivered in | Pyrotech-called methods (refs) | Status |
 |---|---|---|---|---|---|---|---|
+| `LIFOStackHandler` | inventory | 2 | Modernize | yes | 1.1.0 | insertItem(6), extractItem(8), getLastNonEmptyIndex(1), getFirstEmptyIndex(2) | in_progress → api.inventory.LifoItemHandler (Athenaeum 1.1.0, stable; push/pop + per-slot IItemHandler contract); first consumer: Pyrotech campfire (M2.1); later: slag pile (M5) (Pyrotech D-42) |
 | `Registry` | registry | 39 | Replace with native |  | A1 | getModId(1), registerBlockRegistrationStrategy(1), registerBlock(31), registerBlockWithItem(76), registerBlock(31), registerItemRegistrationStrategy(3), registerItem(195), registerItem(195), registerItem(195), registerIt… | done → RegistryBundle (DeferredRegister/RegistryObject) (D-A04) |
 | `BlockPartialBase` | spi | 36 | Modernize |  | A1 | isSideSolid(19), isFullBlock(4), isFullCube(1), isOpaqueCube(7), getBlockFaceShape(3), shouldSideBeRendered(2), doesSideBlockRendering(2) | done → PartialBlocks.properties(...) (D-A13) |
 | `IVariant` | spi | 20 | Modernize |  | A1 |  | replaced_native → StringRepresentable + flattened registry names (Pyrotech D-02) (D-A13) |
@@ -150,5 +152,4 @@ Every Athenaeum class Pyrotech 1.12.2 depends on (directly or transitively), the
 | `InteractionBucketBase` | interaction.spi | 5 | Modernize |  | post-1.0 |  | gap → fluid-container zone (fill/drain a tank with a bucket or container) over the experimental fluid API; also barrel (M3), tank (M4), crucible (M5); first consumer: soaking pot (Pyrotech M3) (A7.5) |
 | `DynamicStackHandler` | inventory | 4 | Modernize | yes | post-1.0 | getTotalItemCount(9), getFirstNonEmptyItemStack(3), insertItem(14), extractItem(16), extractItem(16), insertItem(14), clearStacks(1) | gap → resizable item handler (getTotalItemCount, first non-empty); also bloomery (M5), carcass (M6); first consumer: compost bin / compacting bin (Pyrotech M3) (D-A22) |
 | `LargeDynamicStackHandler` | inventory | 3 | Modernize | yes | post-1.0 | serializeNBT(5), deserializeNBT(5), <init>(1) | gap → resizable variant of the experimental LargeItemHandler (counts above 64, CountLarge NBT); also pit ash (M3), stone machines (M5); first consumer: pit kiln (Pyrotech M3) (D-A22) |
-| `LIFOStackHandler` | inventory | 2 | Modernize | yes | post-1.0 | insertItem(6), extractItem(8), getLastNonEmptyIndex(1), getFirstEmptyIndex(2) | gap → last-in-first-out item handler; also slag pile (M5); first consumer: campfire (Pyrotech M2) (D-A22) |
 | `LargeDynamicItemLimitedStackHandler` | inventory | 1 | Modernize | yes | post-1.0 | insertItem(4), insertItem(4) | gap → resizable large handler with per-item limit; first consumer: bags (Pyrotech M4) (D-A22) |

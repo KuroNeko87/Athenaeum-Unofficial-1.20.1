@@ -63,7 +63,7 @@ ATH-C-061,inventory,DynamicStackHandler,gap,post-1.0,"resizable item handler (ge
 ATH-C-062,inventory,IObservableEnergyStorage,deferred,,Forge IEnergyStorage + listener (Artisan Automation only; not needed by Pyrotech),D-A22
 ATH-C-063,inventory,IObservableFluidTank,done,A2,ObservableFluidTank.Listener,D-A20
 ATH-C-064,inventory,IObservableStackHandler,done,A2,ObservableItemHandler.Listener,D-A20
-ATH-C-065,inventory,LIFOStackHandler,gap,post-1.0,last-in-first-out item handler; also slag pile (M5); first consumer: campfire (Pyrotech M2),D-A22
+ATH-C-065,inventory,LIFOStackHandler,in_progress,1.1.0,"api.inventory.LifoItemHandler (Athenaeum 1.1.0, stable; push/pop + per-slot IItemHandler contract); first consumer: Pyrotech campfire (M2.1); later: slag pile (M5)",Pyrotech D-42
 ATH-C-066,inventory,LargeDynamicItemLimitedStackHandler,gap,post-1.0,resizable large handler with per-item limit; first consumer: bags (Pyrotech M4),D-A22
 ATH-C-067,inventory,LargeDynamicStackHandler,gap,post-1.0,"resizable variant of the experimental LargeItemHandler (counts above 64, CountLarge NBT); also pit ash (M3), stone machines (M5); first consumer: pit kiln (Pyrotech M3)",D-A22
 ATH-C-068,inventory,LargeItemStackHandler,done,A2,api.inventory.LargeItemHandler + LargeStacks (CountLarge kept),D-A22

@@ -21,9 +21,10 @@ Prepared in A7.2 (D-A57). Items marked **KuroNeko87** are the maintainer's actio
 ## Publication (KuroNeko87)
 - [x] Repository URL and issue tracker set to the published repository (`mod_display_url`, `mod_issue_tracker`; set before
       the A7.6 regression so the validated candidate already carries them).
-- [ ] Tag the release commit `v1.20.1-1.0.0`.
-- [ ] GitHub release: upload the four files and both checksum files from `build/release`; text from the CHANGELOG.
-- [ ] CurseForge / Modrinth: project page from docs/release/STORE_PAGE.md; upload `athenaeum-1.20.1-1.0.0.jar` only;
+- [x] Tag the release commit `v1.20.1-1.0.0` (annotated, on 0ad4b10; pushed 2026-12-06).
+- [x] GitHub release: upload the four files and both checksum files from `build/release`; text from the CHANGELOG.
+      Published 2026-12-06: https://github.com/KuroNeko87/Athenaeum-Unofficial-1.20.1/releases/tag/v1.20.1-1.0.0
+- [ ] CurseForge / Modrinth (not yet published): project page from docs/release/STORE_PAGE.md; upload `athenaeum-1.20.1-1.0.0.jar` only;
       game version 1.20.1, loader Forge, environment client and server.
 - [ ] Maven (optional): copy `build/repo` to the chosen host; consumers then use `com.kuroneko87:athenaeum:1.20.1-1.0.0`.
 - [x] Pyrotech: commit the final dependency declaration.

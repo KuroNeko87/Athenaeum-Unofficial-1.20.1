@@ -64,6 +64,11 @@ public final class AthenaeumTestMod {
       REG.blockWithItem("capability_test_block", () -> new com.kuroneko87.athenaeum.testmod.inventory.CapabilityTestBlock(BlockBehaviour.Properties.of()), new Item.Properties());
   public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.kuroneko87.athenaeum.testmod.inventory.CapabilityTestBlockEntity>> CAPABILITY_TEST_BLOCK_ENTITY =
       REG.blockEntity("capability_test_block", com.kuroneko87.athenaeum.testmod.inventory.CapabilityTestBlockEntity::new, CAPABILITY_TEST_BLOCK);
+  // 1.1.0: LifoItemHandler (campfire-like stack of logs)
+  public static final RegistryObject<Block> LIFO_TEST_BLOCK =
+      REG.blockWithItem("lifo_test_block", () -> new com.kuroneko87.athenaeum.testmod.inventory.LifoTestBlock(BlockBehaviour.Properties.of()), new Item.Properties());
+  public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.kuroneko87.athenaeum.testmod.inventory.LifoTestBlockEntity>> LIFO_TEST_BLOCK_ENTITY =
+      REG.blockEntity("lifo_test_block", com.kuroneko87.athenaeum.testmod.inventory.LifoTestBlockEntity::new, LIFO_TEST_BLOCK);
   public static final RegistryObject<Block> INTERACTION_TEST_BLOCK =
       REG.blockWithItem("interaction_test_block", () -> new com.kuroneko87.athenaeum.testmod.interaction.InteractionTestBlock(BlockBehaviour.Properties.of(), com.kuroneko87.athenaeum.testmod.interaction.InteractionTestBlockEntity::new), new Item.Properties());
   public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.kuroneko87.athenaeum.testmod.interaction.InteractionTestBlockEntity>> INTERACTION_TEST_BLOCK_ENTITY =

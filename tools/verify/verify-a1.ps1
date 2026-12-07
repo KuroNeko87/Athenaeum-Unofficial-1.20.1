@@ -41,7 +41,9 @@ param(
   # A7.6 step `final`: the build\release folder of the validated release candidate (e.g. <run>\release-2)
   [string] $CandidateDir = '',
   # JDK 17 used for every Gradle call (A7.2): the machine-specific org.gradle.java.home left the committed gradle.properties.
-  [string] $JavaHome = 'C:\Modding\Minecraft\jdk',
+  # Default (D-A63): the maintained development JDK C:\Modding\Minecraft\jdk-17-dev; falls back to the release JDK of
+  # 1.0.0 (C:\Modding\Minecraft\jdk, 17.0.5) with a warning. Reproducing 1.0.0: -JavaHome C:\Modding\Minecraft\jdk.
+  [string] $JavaHome = '',
   [int] $StartupTimeoutSec = 600
 )
 
@@ -54,12 +56,21 @@ $Scenarios = @($Scenarios | ForEach-Object { $_ -split ',' } | ForEach-Object { 
 $unknown = @($Steps | Where-Object { $Known -notcontains $_ })
 if ($unknown.Count -gt 0) { Write-Host "Unknown step(s): $($unknown -join ', '). Known: $($Known -join ', ')" -ForegroundColor Red; exit 2 }
 $Ath = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+if (-not $JavaHome) {
+  $JavaHome = 'C:\Modding\Minecraft\jdk-17-dev'
+  if (-not (Test-Path (Join-Path $JavaHome 'bin\java.exe'))) {
+    Write-Host "Development JDK $JavaHome not found: using the 1.0.0 release JDK C:\Modding\Minecraft\jdk (D-A63)" -ForegroundColor Yellow
+    $JavaHome = 'C:\Modding\Minecraft\jdk'
+  }
+}
 if ($JavaHome -and (Test-Path (Join-Path $JavaHome 'bin\java.exe'))) {
   $env:JAVA_HOME = (Resolve-Path $JavaHome).Path
   $env:Path = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:Path
 } elseif (-not $env:JAVA_HOME) {
   Write-Host "No JDK: $JavaHome has no bin\java.exe and JAVA_HOME is not set. Pass -JavaHome <JDK 17>." -ForegroundColor Red; exit 2
 }
+$JdkVersion = ((& cmd.exe /c "`"$env:JAVA_HOME\bin\java.exe`" -version 2>&1") | Select-Object -First 2) -join ' / '
+Write-Host "JDK:       $env:JAVA_HOME ($JdkVersion)"
 $Pyro = if (Test-Path $PyrotechDir) { (Resolve-Path $PyrotechDir).Path } else { $null }
 $Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 # Never under build\: `gradlew clean` deletes build\ and fails on the open log file (run 20261204-093012).
@@ -904,7 +915,7 @@ if ($Steps -contains 'final') {
     Copy-Item $CandidateDir (Join-Path $Out 'release-candidate-compared') -Recurse -Force
     ($versionOnly + @('--- problems ---') + $problems) | Set-Content (Join-Path $Out 'final-diff.txt')
     Add-Result 'F-diff' "Final artifacts ($ver) differ from the validated release candidate ($candVer) only by the version string (A7.6)" `
-      ($(if ($problems.Count -eq 0 -and $versionOnly.Count -gt 0) { 'PASS' } else { 'FAIL' })) `
+      ($(if ($problems.Count -eq 0 -and ($versionOnly.Count -gt 0 -or $candVer -eq $ver)) { 'PASS' } else { 'FAIL' })) `
       ("identical entries: $same; version-only differences: $($versionOnly.Count) ($(($versionOnly | Select-Object -First 8) -join ', ')); other differences: $($problems.Count)$(if ($problems.Count) { ' (' + (($problems | Select-Object -First 5) -join '; ') + ')' }); full list: final-diff.txt; " +
        "SHA-256: $(if (Test-Path (Join-Path $finalDir 'SHA256SUMS')) { (Get-Content (Join-Path $finalDir 'SHA256SUMS')) -join ' ; ' } else { 'missing' })")
   }
@@ -1055,6 +1066,23 @@ if ($Steps -contains 'claims') {
     Add-Result "C-$c" "Scroll protection with $name (A6.5, D-A52): insert and take refused in another player's claim with nothing changed, allowed in the player's own claim and outside claims; adapter reported at startup" `
       ($(if ($ok) { 'PASS' } else { 'FAIL' })) ("$(Get-ScriptedEvidence $r 6); observer: $(if ($r.ObserverLine) { ($r.ObserverLine -replace '^.*\[scripted/observer\] ', '').Trim() } else { 'no RESULT line' }); startup: $(if ($startup) { ($startup.Line -replace '^.*Scroll protection: ', '').Trim() } else { 'no scroll-protection line' }); refusals by $name in the debug log: $refused; claim commands: $($claimLines -join ' | ')")
   }
+}
+
+# --------------------------------------------------------------------------- JDK consistency (D-A63)
+# Every game, server and GameTest JVM started by Gradle must be the JDK in JAVA_HOME (Gradle toolchains are pinned to
+# JAVA_HOME in gradle.properties); ModLauncher logs "java version X by Vendor" at start.
+$jdkRelease = Join-Path $env:JAVA_HOME 'release'
+$expectedJava = if (Test-Path $jdkRelease) { ((Get-Content $jdkRelease | Select-String '^JAVA_VERSION="(.+)"$' | Select-Object -First 1).Matches[0].Groups[1].Value) } else { '' }
+$seen = @{}
+foreach ($l in Get-ChildItem $Out -Filter '*-latest.log' -ErrorAction SilentlyContinue) {
+  $m = Select-String -Path $l.FullName -Pattern 'java version (\S+) by ([^;]+);' -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($m) { $seen[$l.Name] = $m.Matches[0].Groups[1].Value + ' (' + $m.Matches[0].Groups[2].Value.Trim() + ')' }
+}
+if ($seen.Count -gt 0) {
+  $versions = @($seen.Values | Sort-Object -Unique)
+  $others = @($seen.GetEnumerator() | Where-Object { -not $_.Value.StartsWith("$expectedJava ") } | ForEach-Object { "$($_.Key)=$($_.Value)" })
+  Add-Result 'V0-jdk' "Every game JVM started by Gradle runs the JDK in JAVA_HOME ($expectedJava; D-A63)" `
+    ($(if ($expectedJava -and $others.Count -eq 0) { 'PASS' } else { 'FAIL' })) "logs checked: $($seen.Count); versions seen: $($versions -join ', ')$(if ($others.Count) { '; other: ' + ($others -join '; ') })"
 }
 
 # --------------------------------------------------------------------------- summary

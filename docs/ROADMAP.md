@@ -38,7 +38,7 @@ After A7, Pyrotech M2–M12 continue as in Pyrotech PORTING_ROADMAP, depending o
 
 | Item | First consumer | Release |
 |---|---|---|
-| LIFO item handler (`LIFOStackHandler`) | Pyrotech campfire (M2) | minor |
+| LIFO item handler (`LIFOStackHandler`) | Pyrotech campfire (M2) | minor: **1.1.0, in development** (`LifoItemHandler`, D-42) |
 | Growing item handler (`DynamicStackHandler`) | compost bin, compacting bin (M3) | minor |
 | Growing large-stack handler (`LargeDynamicStackHandler`) | pit kiln, pit ash (M3) | minor (with `LargeItemHandler` promotion) |
 | Fluid-container zones (`InteractionBucketBase`) | soaking pot, barrel (M3) | minor (with fluid API promotion) |

@@ -124,7 +124,7 @@ Per-class exceptions (e.g. util classes, unused classes → Remove, Pyrotech-use
 | ATH-C-062 | inventory | `IObservableEnergyStorage` | interface | 14 | 0 | Remove | 0 |  |  | inventory/spi/IObservableEnergyStorage.java | A2 |
 | ATH-C-063 | inventory | `IObservableFluidTank` | interface | 14 | 0 | Modernize | 0 | yes |  | inventory/spi/IObservableFluidTank.java | A2 |
 | ATH-C-064 | inventory | `IObservableStackHandler` | interface | 14 | 0 | Modernize | 2 |  |  | inventory/spi/IObservableStackHandler.java | A2 |
-| ATH-C-065 | inventory | `LIFOStackHandler` | class | 124 | 7 | Modernize | 2 |  |  | inventory/spi/LIFOStackHandler.java | post-1.0 |
+| ATH-C-065 | inventory | `LIFOStackHandler` | class | 124 | 7 | Modernize | 2 |  |  | inventory/spi/LIFOStackHandler.java | 1.1.0 |
 | ATH-C-066 | inventory | `LargeDynamicItemLimitedStackHandler` | class | 78 | 2 | Modernize | 1 |  |  | inventory/spi/LargeDynamicItemLimitedStackHandler.java | post-1.0 |
 | ATH-C-067 | inventory | `LargeDynamicStackHandler` | class | 54 | 2 | Modernize | 3 |  |  | inventory/spi/LargeDynamicStackHandler.java | post-1.0 |
 | ATH-C-068 | inventory | `LargeItemStackHandler` | class | 67 | 2 | Modernize | 0 | yes |  | inventory/spi/LargeItemStackHandler.java | A2 |

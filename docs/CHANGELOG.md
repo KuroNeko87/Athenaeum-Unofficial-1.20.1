@@ -1,8 +1,13 @@
 # Changelog (Athenaeum 1.20.1)
 
 ## [Unreleased]
+### 1.1.0 in development (Pyrotech M2.1, D-42)
+- Added `api.inventory.LifoItemHandler` (stable): an ordered stack of single items for a campfire's logs and a slag pile's layers. `push`/`pop` for the owner; `IItemHandler` keeps Forge's per-slot contract (inserts only at the first empty slot, extracts only from the top, refuses other slots), so hoppers and pipes stack and unstack in LIFO order. Contract in the class javadoc; GameTests `lifo*` (ordering, per-slot contract and invalid indices, simulation, filter, full/empty, gaps and `compact`, notifications and sync deltas, persistence and drops, vanilla hoppers).
+- API baselines: one file per release in `api/` (1.0.0 kept); `apiCompatCheck` compares with the newest, `apiBaseline` writes the current release's file and refuses SNAPSHOT versions.
+- Version `1.20.1-1.1.0-SNAPSHOT`.
 
-## [1.20.1-1.0.0] – 2026-12-06 (final build; publication by KuroNeko87)
+
+## [1.20.1-1.0.0] – 2026-12-06 (published on GitHub, tag `v1.20.1-1.0.0`)
 First stable release of Athenaeum Unofficial for Minecraft 1.20.1 / Forge 47.3+. Library for Forge mods: module toggles,
 registration helpers, synced block entities, guarded capabilities and inventories, in-world interaction zones with
 server-validated clicks and scrolls, item display rendering, recipe lookup, post-processing and inheritance, data

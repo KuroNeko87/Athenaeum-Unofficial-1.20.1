@@ -12,7 +12,7 @@ Draft for KuroNeko87 (A7.2, D-A57). Credits name only KuroNeko87.
 | Loader | Forge 47.3 or newer |
 | Environment | required on client and server |
 | License | Apache-2.0 |
-| Source / issues | to be confirmed by KuroNeko87 (RELEASE_CHECKLIST) |
+| Source / issues | https://github.com/KuroNeko87/Athenaeum-Unofficial-1.20.1 · …/issues |
 | Dependencies | none required; optional: JEI, CraftTweaker, KubeJS, GameStages, FTB Chunks, Open Parties and Claims |
 
 ## Description
