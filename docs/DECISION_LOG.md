@@ -455,3 +455,13 @@ bytecode and javadoc resources).
   1.0.0. Covered by the 1.1.0 API baseline and the 1.1.0 release regression (library change: D-A64 requires Athenaeum's
   own regression before release).
 
+### D-A66 · RECORDED (verification tooling, 2026-12-07) · Forge's common-side client extension interfaces
+- Finding (run 20261207-034148, V14): `DependencyBoundaryHarness` C1 flagged Pyrotech's `CampfireMobEffects$Base` for
+  referring to `net.minecraftforge.client.extensions.common.IClientMobEffectExtensions`. Classification: **harness false
+  positive**. The reference is the signature of `MobEffect#initializeClient(Consumer<IClientMobEffectExtensions>)`, a hook
+  declared by Forge's common `MobEffect` (as `Item`, `Block` and `FluidType` declare theirs) and called by Forge only on the
+  physical client; the interfaces sit in a `common` package for that reason. The implementation stays in Pyrotech's
+  `client` package, and the dedicated server of the same run started normally.
+- Change: L2 and C1 treat `net/minecraftforge/client/extensions/common/` as common; every other `net/minecraftforge/client`
+  type stays client-only. Tooling only; no library code changed.
+

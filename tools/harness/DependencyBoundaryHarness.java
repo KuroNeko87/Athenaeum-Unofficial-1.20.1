@@ -24,7 +24,9 @@ import java.util.zip.ZipFile;
  *       mod. Any other type root (a consumer such as {@code com/kuroneko87/pyrotech}, 1.12 {@code com/codetaylor}, an
  *       unlisted library) fails.</li>
  *   <li><b>L2 client isolation</b>: client-only types ({@code net/minecraft/client}, {@code com/mojang/blaze3d},
- *       {@code net/minecraftforge/client}, {@code org/lwjgl}) only in classes under a {@code /client/} package.</li>
+ *       {@code net/minecraftforge/client}, {@code org/lwjgl}; not Forge's common-side
+ *       {@code net/minecraftforge/client/extensions/common/IClient*Extensions}, D-A66) only in classes under a
+ *       {@code /client/} package.</li>
  *   <li><b>L3 hardcoded references</b>: string constants shaped like registry ids ({@code ns:path}) use only the
  *       library's own, {@code minecraft} or {@code forge} namespace; strings shaped like class names (reflection) name the
  *       library, the platform, or the optional mod of the integration package they are in.</li>
@@ -52,6 +54,18 @@ public class DependencyBoundaryHarness {
     OPTIONAL.put("openpac", List.of("xaero/pac/"));
   }
   static final List<String> CLIENT = List.of("net/minecraft/client/", "com/mojang/blaze3d/", "net/minecraftforge/client/", "org/lwjgl/");
+  /**
+   * Forge's {@code IClient*Extensions} live in {@code net/minecraftforge/client/extensions/common/} because common classes
+   * declare them: {@code Item}, {@code Block}, {@code MobEffect} and {@code FluidType} have an {@code initializeClient}
+   * hook that Forge calls only on the physical client. Overriding that hook in a common class is the platform's
+   * pattern, so these interfaces are not client-only types (D-A66).
+   */
+  static final String COMMON_CLIENT_EXTENSIONS = "net/minecraftforge/client/extensions/common/";
+
+  static boolean clientOnly(String type) {
+
+    return CLIENT.stream().anyMatch(type::startsWith) && !type.startsWith(COMMON_CLIENT_EXTENSIONS);
+  }
   static final Pattern DESCRIPTOR_TYPE = Pattern.compile("L([a-zA-Z_$][\\w$]*(?:/[\\w$]+)+)[;<]");
   static final Pattern REGISTRY_ID = Pattern.compile("([a-z0-9_.-]+):[a-z0-9_./-]+");
   static final Pattern CLASS_NAME = Pattern.compile("[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+\\.[A-Z][\\w$]*");
@@ -94,7 +108,7 @@ public class DependencyBoundaryHarness {
 
       for (String t : c.types()) {
         if (t.startsWith(LIB) || PLATFORM.stream().anyMatch(t::startsWith)) {
-          if (CLIENT.stream().anyMatch(t::startsWith) && !c.name().contains("/client/")) l2.add(c.name() + " -> " + t);
+          if (clientOnly(t) && !c.name().contains("/client/")) l2.add(c.name() + " -> " + t);
           continue;
         }
         if (!allowedOptional(integration, t)) l1.add(c.name() + " -> " + t);
@@ -122,7 +136,7 @@ public class DependencyBoundaryHarness {
       for (ClassInfo c : cc) {
         for (String t : c.types()) {
           if (t.startsWith(LIB + "internal/")) internal.add(c.name() + " -> " + t);
-          if (CLIENT.stream().anyMatch(t::startsWith) && !c.name().contains("/client/") && !c.name().contains("/integration/jei/")) {
+          if (clientOnly(t) && !c.name().contains("/client/") && !c.name().contains("/integration/jei/")) {
             client.add(c.name() + " -> " + t);
           }
         }
