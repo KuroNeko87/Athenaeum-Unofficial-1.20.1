@@ -770,7 +770,9 @@ if ($Steps -contains 'clean-server') {
       if (-not (Test-Path (Join-Path $base 'libraries\net\minecraftforge\forge\1.20.1-47.3.0\win_args.txt'))) {
         New-Item -ItemType Directory -Force -Path $base | Out-Null
         $installLog = Join-Path $Out 'clean-server-install.log'
-        & cmd.exe /c "`"$env:JAVA_HOME\bin\java.exe`" -jar `"$installer`" --installServer `"$base`" > `"$installLog`" 2>&1"
+        # the installer writes <installer>.log into its working directory: run it inside run\clean-server (git-ignored),
+        # never the repository root (A7.6 audit finding F9)
+        & cmd.exe /c "cd /d `"$csRoot`" && `"$env:JAVA_HOME\bin\java.exe`" -jar `"$installer`" --installServer `"$base`" > `"$installLog`" 2>&1"
         $installOk = $LASTEXITCODE -eq 0
       }
     } catch { $installOk = $false; Write-Host "  Forge installer: $($_.Exception.Message)" -ForegroundColor Yellow }

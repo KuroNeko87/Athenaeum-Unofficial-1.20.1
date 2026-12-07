@@ -1,6 +1,20 @@
 # Changelog (Athenaeum 1.20.1)
 
 ## [Unreleased]
+
+## [1.20.1-1.0.0] – 2026-12-06 (final build; publication by KuroNeko87)
+First stable release of Athenaeum Unofficial for Minecraft 1.20.1 / Forge 47.3+. Library for Forge mods: module toggles,
+registration helpers, synced block entities, guarded capabilities and inventories, in-world interaction zones with
+server-validated clicks and scrolls, item display rendering, recipe lookup, post-processing and inheritance, data
+registries, progression stages, optional integrations (CraftTweaker, KubeJS, GameStages, JEI ordering, FTB Chunks,
+Open Parties and Claims). Stable API frozen in `api/athenaeum-1.0.0.api`; experimental types marked (COMPATIBILITY.md).
+Identical to the validated release candidate 1.20.1-1.0.0-rc.1 except for the version (A7.6). Known limitations:
+KNOWN_ISSUES.md and docs/INTEGRATIONS.md. The entries below record how the release was built.
+
+### A7.6 – Release audit, regression and 1.0.0 (2026-12-06)
+- Full regression on rc.1 (run 20261206-165643, rerun 20261206-201511): candidate validated; examples, snippet check and artifact exclusion verified in the real build; audits/A7_AUDIT.md.
+- Test fixes only: scripted client re-picks before reading the crosshair target; perf alarm text. AKI-24 and AKI-25 record two development-environment incidents.
+- Repository URL, issue tracker and mod description updated before the candidate regression; version set to 1.20.1-1.0.0.
 ### A7.4 and A7.5 – Consumer documentation and Pyrotech transition review (2026-12-06; cloud-verified)
 - docs/DEVELOPER_GUIDE.md: setup and every part of the API, quoting a compiled example mod (`src/examples`, never distributed); `exampleSnippetCheck` in `check` keeps the guide equal to the sources (D-A58).
 - docs/INTEGRATIONS.md (tested versions, unsupported claim mods, user-facing limitations) and docs/MIGRATING_FROM_1.12.md (concepts and all 201 classes of Athenaeum 1.12.2); README links them.

@@ -18,3 +18,5 @@ __pycache__/
 !/verification/perf-baseline.txt
 # pending commit message, consumed by tools/git/commit-pending.ps1
 .commitmsg
+# Forge installer log (written to the working directory of an installer run)
+*-installer.jar.log
