@@ -12,10 +12,11 @@ import com.kuroneko87.athenaeum.api.inventory.ItemFilter;
 import com.kuroneko87.athenaeum.api.inventory.LifoItemHandler;
 import com.kuroneko87.athenaeum.testmod.AthenaeumTestMod;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** A campfire-like LIFO of 4 logs, synced and exposed on every side to automation. */
+/** A campfire-like LIFO of 4 logs, synced and exposed to automation on every face and unsided. */
 public class LifoTestBlockEntity extends SyncedBlockEntity {
 
   public final LifoItemHandler stack = new LifoItemHandler(4, ItemFilter.tag(ItemTags.LOGS));
@@ -25,6 +26,12 @@ public class LifoTestBlockEntity extends SyncedBlockEntity {
 
     super(AthenaeumTestMod.LIFO_TEST_BLOCK_ENTITY.get(), pos, state);
     this.data.add("stack", new SyncedItemHandler(this.stack));
-    this.exposeCapabilities(CapabilityLayout.builder().unsidedItems(ItemAccess.full(this.stack)).build());
+    // every face (hoppers and pipes query a side) and unsided; run 20261206-231948 exposed only the unsided entry,
+    // which sided queries never see (CapabilityLayout), so the hopper test found no handler
+    CapabilityLayout.Builder layout = CapabilityLayout.builder().unsidedItems(ItemAccess.full(this.stack));
+    for (Direction side : Direction.values()) {
+      layout.items(side, ItemAccess.full(this.stack));
+    }
+    this.exposeCapabilities(layout.build());
   }
 }
