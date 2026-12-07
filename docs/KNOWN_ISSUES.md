@@ -47,3 +47,13 @@
 - **Mitigation:** `interaction.ghost_style = TRANSLUCENT` in the client config uses plain translucency, which shader packs handle like other translucent geometry (D-A34). The quantity text and the outline have no alternative.
 - **Not tested:** no shader pack is part of the automated verification and no manual shader testing is planned (D-A53). Reports with the shader pack, its version and a screenshot are welcome.
 
+
+### AKI-24 · test environment (not a product defect; cause not established) · Dev client receives no login handshake
+- **Seen twice:** A6.6 C-openpac (run 20261206-031727) and A7.6 P-ladder-rc (run 20261206-165643). Identical signature: the client opens the connection (`Starting new vanilla impl connection`), the server runs Forge's login handshake and sends all 23 handshake packets within a second, the client's debug log shows **none received**, and the server drops the login after Minecraft's 30 s login timeout. Different projects (Athenaeum test mod, Pyrotech), different steps; each passed in the same run or on rerun with the same configuration.
+- **Not Athenaeum code:** nothing of Athenaeum runs on the client before the first handshake packet is received; the production client check (D-A60) and every other scripted connection in both runs logged in normally.
+- **Status:** retained as a recurring incident of the maintainer's development environment (loopback connection on IPv6 `::1`, HotSpot 17.0.5, see AKI-25). Evidence is kept in the run folders. If it is ever seen outside dev runs or with a newer JDK, it is reopened as a defect.
+
+### AKI-25 · test environment (JVM) · HotSpot C2 compiler crashes on the maintainer's machine
+- **Seen three times:** Dec 5 18:16 (Pyrotech GameTests), Dec 6 17:28 (V6R) and 17:50 (P-crafttweaker-rc), run 20261206-165643. Each is an `EXCEPTION_ACCESS_VIOLATION` inside `jvm.dll` on a **C2 CompilerThread** while JIT-compiling unrelated methods (JDK `asm.Frame::execute`, a Minecraft `PalettedContainer` lambda, Forge `CraftingHelper::getIngredient`); no mod frame on the stack. JDK 17.0.5 (Oct 2022), Windows 11 build 26100, i9-11900K. hs_err files: `Pyrotech/run/hs_err_pid41328.log`, `Pyrotech/run/lifecycle-crafttweaker/hs_err_pid3956.log`, `Pyrotech/run/hs_err_pid24448.log`.
+- **Classification:** environmental (JVM or machine). Not reproducible on demand; the affected steps pass on rerun.
+- **Not changed for 1.0.0:** the documented toolchain (RELEASING.md §1, JDK 17.0.5) built the validated candidate, so the final build keeps it. Recommended after the release: move the development JDK to a current 17 update and re-establish reproducibility under it (a toolchain change with its own release record).

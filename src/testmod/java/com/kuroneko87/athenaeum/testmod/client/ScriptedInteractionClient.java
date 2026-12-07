@@ -444,6 +444,9 @@ public final class ScriptedInteractionClient {
   private static void pickIs(BlockPos pos, String expected, String what) {
 
     Minecraft mc = Minecraft.getInstance();
+    // mc.hitResult is refreshed per rendered frame; a check one tick after aim() could read the previous aim when no
+    // frame was drawn in between (run 20261206-165643, ghost scene). Re-pick from the current rotation first.
+    mc.gameRenderer.pick(1.0f);
     String got = mc.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(pos)
         ? Interactions.pick(mc.level, pos, mc.player.getEyePosition(), hit.getLocation(), InteractionHand.MAIN_HAND, InteractionType.USE)
             .map(ZoneHit::zone).map(zone -> zone.id()).orElse("none")

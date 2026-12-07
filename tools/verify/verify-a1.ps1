@@ -1020,7 +1020,9 @@ if ($Steps -contains 'perf') {
             if (-not $base.ContainsKey($m) -or -not $values.ContainsKey($m)) { continue }
             $b = [double]$base[$m]; $c = [double]$values[$m]
             $compared += ("{0} {1} -> {2}" -f $m, $b, $c)
-            if ($c -gt 1.5 * $b -and ($c - $b) -gt $metrics[$m]) { $alarms += ("{0}: {1} -> {2} (+{3:N0} %)" -f $m, $b, $c, (($c / [math]::Max($b, 1e-9)) - 1) * 100) }
+            # the percentage is computed first: `-f a, b, (x) * 100` multiplied the whole argument array (run 20261206-165643)
+            $pct = (($c / [math]::Max($b, 1e-9)) - 1) * 100
+            if ($c -gt 1.5 * $b -and ($c - $b) -gt $metrics[$m]) { $alarms += ("{0}: {1} -> {2} (+{3:N0} %)" -f $m, $b, $c, $pct) }
           }
           Add-Result 'P-perf-baseline' 'Performance against the baseline: +50 % regression alarm (D-A51)' ($(if ($alarms.Count) { 'ALARM' } else { 'PASS' })) `
             ($(if ($alarms.Count) { 'above +50 %: ' + ($alarms -join '; ') } else { 'no metric above +50 % of the baseline' }) + ' | ' + ($compared -join '; '))
