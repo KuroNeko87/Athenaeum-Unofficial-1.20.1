@@ -465,3 +465,18 @@ bytecode and javadoc resources).
 - Change: L2 and C1 treat `net/minecraftforge/client/extensions/common/` as common; every other `net/minecraftforge/client`
   type stays client-only. Tooling only; no library code changed.
 
+### D-A67 · RECORDED (within the 1.1.0 directive, 2026-12-07) · Athenaeum 1.1.0 release preparation
+- **Candidate** `1.20.1-1.1.0-rc.1`, same procedure as 1.0.0 (candidate, regression, final with a version-only diff).
+  No tag, push or publication without the maintainer's authorization.
+- **Backward compatibility:** against the 1.0.0 baseline, 0 breaking changes, 1 stable type added (`LifoItemHandler`);
+  `ZoneRenderers#ghost` is experimental and outside the baseline. `apiCompatCheck` now checks every kept baseline,
+  oldest first, so 1.0.0 stays checked after the 1.1.0 baseline is added at the final build.
+- **Finding (classified: dependency-declaration defect, Pyrotech):** Pyrotech declared `[1.20.1-1.0.0,1.20.1-2.0.0)` but
+  M2.1 uses 1.1.0 API (`LifoItemHandler`, `ZoneRenderers#ghost`); with Athenaeum 1.0.0 it would load and then fail with
+  missing classes. The range now starts at the candidate, and at the final build at `1.20.1-1.1.0`.
+- **Final check:** `F-version` / `F-pyrotech` derive the expected range from the version (`[<version>,1.20.1-<major+1>.0.0)`)
+  instead of the hard-coded 1.0.0 range.
+- **Targeted release regression (D-A64):** steps `build, release, gametest, server, client, maven, pyrotech, rc,
+  clean-server`, plus the production client check (rows 1–18). Not rerun: `scripted`, `stages`, `lifecycle`,
+  `perf`, `claims` (interaction scrolling, stage adapters, recipe lifecycle and performance code unchanged since 1.0.0;
+  the combined regression at Pyrotech M2.7 covers them again).

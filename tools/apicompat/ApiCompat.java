@@ -112,34 +112,44 @@ public final class ApiCompat {
     List<String> report = new ArrayList<>();
     List<String> selfTest = selfTest(model);
     List<String> exposure = exposure(model);
-    String baselineText = Files.readString(baselineFile, StandardCharsets.UTF_8);
-    String baselineVersion = baselineText.lines().filter(l -> l.startsWith("# version "))
-        .map(l -> l.substring(10).trim()).findFirst().orElse("?");
-    Map<String, Type> baseline = parse(baselineText);
-    List<String> breaks = new ArrayList<>(), additions = new ArrayList<>();
-    compare(baseline, model.stable, breaks, additions);
-    int baseMajor = major(baselineVersion), currentMajor = major(version);
-    boolean majorBump = currentMajor > baseMajor;
-
-    report.add("apiCompatCheck: version " + version + " against baseline " + baselineVersion + " (" + baselineFile.getFileName() + ")");
+    report.add("apiCompatCheck: version " + version);
     report.add("stable types " + model.stable.size() + ", members "
         + model.stable.values().stream().mapToInt(t -> t.members.size()).sum());
     report.add("self-test: " + (selfTest.isEmpty() ? "PASS" : "FAIL"));
     selfTest.forEach(s -> report.add("  " + s));
     report.add("exposure: " + exposure.size() + " problem(s)");
     exposure.forEach(s -> report.add("  " + s));
-    report.add("breaking changes: " + breaks.size() + (majorBump && !breaks.isEmpty() ? " (allowed: major version increased)" : ""));
-    breaks.forEach(s -> report.add("  " + s));
-    report.add("additions: " + additions.size());
-    additions.forEach(s -> report.add("  " + s));
+    // every kept baseline of the same major version must still hold (1.1.0: D-A67); args[2] lists them, separated by
+    // the path separator, newest last
+    int failingBreaks = 0, totalBreaks = 0, newestAdditions = 0;
+    List<String> baselineFiles = List.of(args[2].split(java.util.regex.Pattern.quote(java.io.File.pathSeparator)));
+    for (String file : baselineFiles) {
+      Path path = Path.of(file);
+      String baselineText = Files.readString(path, StandardCharsets.UTF_8);
+      String baselineVersion = baselineText.lines().filter(l -> l.startsWith("# version "))
+          .map(l -> l.substring(10).trim()).findFirst().orElse("?");
+      Map<String, Type> baseline = parse(baselineText);
+      List<String> breaks = new ArrayList<>(), additions = new ArrayList<>();
+      compare(baseline, model.stable, breaks, additions);
+      boolean majorBump = major(version) > major(baselineVersion);
+      report.add("against baseline " + baselineVersion + " (" + path.getFileName() + "): breaking changes " + breaks.size()
+          + (majorBump && !breaks.isEmpty() ? " (allowed: major version increased)" : "") + ", additions " + additions.size());
+      breaks.forEach(s -> report.add("  break: " + s));
+      additions.forEach(s -> report.add("  added: " + s));
+      totalBreaks += breaks.size();
+      if (!majorBump) failingBreaks += breaks.size();
+      newestAdditions = additions.size();
+    }
+    int breaksForSummary = totalBreaks;
+    boolean breaksFail = failingBreaks > 0;
     Path reportFile = Path.of(args[4]);
     Files.createDirectories(reportFile.toAbsolutePath().getParent());
     Files.writeString(reportFile, String.join("\n", report) + "\n", StandardCharsets.UTF_8);
 
-    boolean fail = !selfTest.isEmpty() || !exposure.isEmpty() || (!breaks.isEmpty() && !majorBump);
+    boolean fail = !selfTest.isEmpty() || !exposure.isEmpty() || breaksFail;
     String summary = "[apicompat] " + (fail ? "FAIL" : "OK") + ": self-test " + (selfTest.isEmpty() ? "PASS" : "FAIL")
-        + ", exposure " + exposure.size() + ", breaking " + breaks.size() + ", additions " + additions.size()
-        + " (report " + reportFile.getFileName() + ")";
+        + ", exposure " + exposure.size() + ", baselines " + baselineFiles.size() + ", breaking " + breaksForSummary
+        + ", additions since the newest " + newestAdditions + " (report " + reportFile.getFileName() + ")";
     System.out.println(summary);
     if (fail) {
       report.stream().limit(80).forEach(System.err::println);

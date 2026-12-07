@@ -1,11 +1,19 @@
 # Changelog (Athenaeum 1.20.1)
 
 ## [Unreleased]
-### 1.1.0 in development (Pyrotech M2.1, D-42)
-- Added `api.inventory.LifoItemHandler` (stable): an ordered stack of single items for a campfire's logs and a slag pile's layers. `push`/`pop` for the owner; `IItemHandler` keeps Forge's per-slot contract (inserts only at the first empty slot, extracts only from the top, refuses other slots), so hoppers and pipes stack and unstack in LIFO order. Contract in the class javadoc; GameTests `lifo*` (ordering, per-slot contract and invalid indices, simulation, filter, full/empty, gaps and `compact`, notifications and sync deltas, persistence and drops, vanilla hoppers).
-- Added `api.client.render.ZoneRenderers#ghost(MultiBufferSource)` (experimental, client only): wraps a buffer source so a custom `ZoneRenderer` draws its ghost preview in the same translucent style as the built-in item-slot ghost (`ghostStyle` client config). First use: Pyrotech's campfire log preview (D-A65).
-- API baselines: one file per release in `api/` (1.0.0 kept); `apiCompatCheck` compares with the newest, `apiBaseline` writes the current release's file and refuses SNAPSHOT versions.
-- Version `1.20.1-1.1.0-SNAPSHOT`.
+
+## [1.20.1-1.1.0-rc.1] – release candidate (not published)
+Minor release: additions only, binary compatible with 1.0.0 (`apiCompatCheck` against the 1.0.0 baseline: 0 breaking
+changes, 1 stable type added). Mods built against 1.0.0 run unchanged. First consumer: Pyrotech M2.1 (campfire).
+
+### Added
+- `api.inventory.LifoItemHandler` (**stable**): an ordered stack of single items for a campfire's logs and a slag pile's layers. `push`/`pop` for the owner; `IItemHandler` keeps Forge's per-slot contract (inserts only at the first empty slot, extracts only from the top, refuses other slots), so hoppers and pipes stack and unstack in LIFO order. Contract in the class javadoc; GameTests `lifo*` (ordering, per-slot contract and invalid indices, simulation, filter, full/empty, gaps and `compact`, notifications and sync deltas, persistence and drops, vanilla hoppers).
+- `api.client.render.ZoneRenderers#ghost(MultiBufferSource)` (**experimental**, client only): wraps a buffer source so a custom `ZoneRenderer` draws its ghost preview in the same translucent style as the built-in item-slot ghost (`ghostStyle` client config). First use: Pyrotech's campfire log preview (D-A65).
+
+### Build and verification (not shipped in the jar)
+- API baselines: one file per release in `api/` (1.0.0 kept); `apiCompatCheck` checks against **every** kept baseline, so compatibility with 1.0.0 stays checked after later baselines are added (D-A67); `apiBaseline` writes the current release's file and refuses SNAPSHOT versions.
+- Development JDK Temurin 17.0.21.1 (D-A63); targeted verification after 1.0.0 (D-A64); dependency-boundary rule for Forge's common-side client extension interfaces (D-A66); the final-release check derives Pyrotech's expected Athenaeum range from the version (D-A67).
+- Version `1.20.1-1.1.0-rc.1`.
 
 
 ## [1.20.1-1.0.0] – 2026-12-06 (published on GitHub, tag `v1.20.1-1.0.0`)

@@ -48,8 +48,9 @@ in §5 below for the released version.
 
 ## 4. Release procedure
 1. Version: `mod_version` in gradle.properties (`1.20.1-X.Y.Z`, candidates `-rc.N`). CHANGELOG section for the version.
-2. API: `gradlew apiCompatCheck` passes; at a major or minor release with additions, `gradlew apiBaseline` rewrites
-   `api/athenaeum-1.0.0.api` deliberately (commit it with the release).
+2. API: `gradlew apiCompatCheck` passes against every kept baseline (`api/athenaeum-<release>.api`, never deleted;
+   D-A67). At the **final** build of a release with additions, `gradlew apiBaseline` writes that release's own file
+   (`api/athenaeum-1.1.0.api` for 1.1.0); commit it with the release. Candidates do not write a baseline.
 3. Run the verification (`tools/verify/verify-a1.ps1`; a release candidate gets the full regression including `rc` and
    `clean-server`, plus the production client check (docs/release/PRODUCTION_CLIENT_CHECK.md); a version-only change
    from a validated candidate gets `-Steps build,clean-server,final -CandidateDir <the candidate's build\release copy>`:
@@ -64,3 +65,4 @@ in §5 below for the released version.
 | 1.20.1-1.0.0-rc.1 (after D-A61 metadata) | not re-measured | | Superseded before A7.6: the repository URL, issue tracker and mod description were updated (gradle.properties). Checksums from run 20261206-144511, for the record: jar `e92997880762152002e4109832f685b3903c8619117c8f5d74daea43babfcc7d`, sources `0d09b112952998bac5a943f2b0913c8fb2db79e4d1207179f7179f7a7932c89a`, javadoc `d21e8e268ab2ea98a827bd0b8d27db74fc6174e4a22fc60a0bea59b9e798b2b1`, POM `36c9f8def9b008c2fdf3d4cc5c54d2a0656f38cad7c508020cc41dd8de8d2d16` |
 | 1.20.1-1.0.0-rc.1 (A7.6 candidate: repository URLs, current description) | byte-identical twice (R-release, run 20261206-165643) | jar `5564380a274a131bfa73e847ce6ac371a6fc53cf418c087839bfae7e41e7326d`, sources `0d09b112952998bac5a943f2b0913c8fb2db79e4d1207179f7179f7a7932c89a`, javadoc `d21e8e268ab2ea98a827bd0b8d27db74fc6174e4a22fc60a0bea59b9e798b2b1`, POM `2641f95c7b72c1043984797b1594929921408572b9b6a6cad933ba0263123ca5` | **Validated** (runs 20261206-165643 + rerun 20261206-201511). Reference for the final comparison: `verification\20261206-165643\release-2` |
 | **1.20.1-1.0.0** (release) | F-diff against the validated rc.1: version-only (489 identical, 145 version-string, 0 other) | jar `bf9d6b369a7c74e9e492ba58aa71b9c23a35ca3ac75156aba3342fbfc528e97c`, sources `0d09b112952998bac5a943f2b0913c8fb2db79e4d1207179f7179f7a7932c89a`, javadoc `d19aa788d33445bce4e45799bab6894b5ce100bcb6f70b855f2c9b7afd28d8b1`, POM `8eaedb4a5456018cd5c64b5e5866824821578c5ca0a6948fab766420798cae2d` (SHA-512 in audits/A7_AUDIT.md §4 and `SHA512SUMS`) | Run 20261206-211133: V1, V1X, CS-* smoke test, F-version, F-diff, F-pyrotech PASS. Toolchain: JDK 17.0.5, Gradle 8.8. **Published 2026-12-06** (tag `v1.20.1-1.0.0` on 0ad4b10; GitHub release https://github.com/KuroNeko87/Athenaeum-Unofficial-1.20.1/releases/tag/v1.20.1-1.0.0) |
+| 1.20.1-1.1.0-rc.1 | pending (R-release of the candidate regression) | | Candidate prepared 2026-12-07 (D-A67). Development JDK Temurin 17.0.21.1+2 (D-A63), Gradle 8.8 wrapper. API: 0 breaking changes against 1.0.0, `LifoItemHandler` added (stable), `ZoneRenderers#ghost` (experimental) |

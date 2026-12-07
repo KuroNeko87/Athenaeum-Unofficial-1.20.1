@@ -616,13 +616,14 @@ tasks.named('check') { dependsOn apiDocCheck }
 // Stable API baseline and structural compatibility check (A7.1, D-A55, D-A56; policy in docs/COMPATIBILITY.md).
 // The baseline is written deliberately at a release (gradlew apiBaseline) and committed; the check runs in `check`.
 // One baseline per release is kept (api/athenaeum-<MAJOR.MINOR.PATCH>.api, never deleted: compatibility history). The
-// check compares with the newest committed baseline; `apiBaseline` writes the current release's file (not for SNAPSHOTs).
+// check compares with every committed baseline (D-A67); `apiBaseline` writes the current release's file (not for SNAPSHOTs).
 def apiReleaseNumber = { String v ->
     def m = (v =~ /^1\.20\.1-(\d+)\.(\d+)\.(\d+)/)
     m.find() ? [m.group(1) as int, m.group(2) as int, m.group(3) as int] : null
 }
 def apiBaselineFiles = fileTree('api') { include 'athenaeum-*.api' }.files.findAll { it.name ==~ /athenaeum-\d+\.\d+\.\d+\.api/ }
-def apiBaselineFile = apiBaselineFiles.max { f -> def vm = (f.name =~ /(\d+)\.(\d+)\.(\d+)/); vm.find(); (vm.group(1) as int) * 1_000_000 + (vm.group(2) as int) * 1_000 + (vm.group(3) as int) }
+def apiBaselineOrder = { f -> def vm = (f.name =~ /(\d+)\.(\d+)\.(\d+)/); vm.find(); (vm.group(1) as int) * 1_000_000 + (vm.group(2) as int) * 1_000 + (vm.group(3) as int) }
+def apiBaselinesOldestFirst = apiBaselineFiles.sort(false, apiBaselineOrder)
 def apiCurrent = apiReleaseNumber(project.version.toString())
 def apiBaselineWriteFile = file("api/athenaeum-${apiCurrent ? apiCurrent.join('.') : 'unknown'}.api")
 def apiCompatTask = { String name, String mode, String desc ->
@@ -637,16 +638,17 @@ def apiCompatTask = { String name, String mode, String desc ->
         def report = layout.buildDirectory.file('reports/apiCompatCheck.txt')
         inputs.dir(classesDir)
         if (mode == 'check') {
-            inputs.file(apiBaselineFile)
+            inputs.files(apiBaselinesOldestFirst)
             outputs.file(report)
         }
         doFirst {
             if (mode == 'write' && project.version.toString().contains('SNAPSHOT')) {
                 throw new GradleException("apiBaseline is for releases and release candidates, not ${project.version}")
             }
-            def target = mode == 'write' ? apiBaselineWriteFile : apiBaselineFile
-            logger.lifecycle("[apicompat] ${mode == 'write' ? 'writing' : 'checking against'} ${target.name}")
-            args mode, classesDir.get().asFile.path, target.path, project.version.toString()
+            // write: the current release's file; check: every kept baseline, oldest first (D-A67)
+            def targets = mode == 'write' ? [apiBaselineWriteFile] : apiBaselinesOldestFirst
+            logger.lifecycle("[apicompat] ${mode == 'write' ? 'writing' : 'checking against'} ${targets*.name.join(', ')}")
+            args mode, classesDir.get().asFile.path, targets*.path.join(File.pathSeparator), project.version.toString()
             if (mode == 'check') args report.get().asFile.path
         }
     }

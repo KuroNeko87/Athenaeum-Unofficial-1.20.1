@@ -76,14 +76,14 @@ with a DECISION_LOG entry. Stable signatures never mention experimental or inter
 | Widening visibility, removing `final` from a method of a final class, adding an interface | yes |
 | Moving a stable member to experimental or internal | no (it is a removal) |
 
-`apiCompatCheck` compares the compiled classes with the committed baseline `api/athenaeum-1.0.0.api` (types: kind,
+`apiCompatCheck` compares the compiled classes with every committed baseline `api/athenaeum-<release>.api` (1.0.0 kept for the whole 1.x line; D-A67) (types: kind,
 modifiers, superclass, interfaces, generic signature, extendability; members: public and, for non-final types,
 protected fields and methods with descriptor, modifiers, generic signature and exceptions). It also checks that no
 stable signature exposes an experimental, internal or non-public Athenaeum type, and runs a self-test of deliberate
 breaks (removal, descriptor change, narrowed visibility, abstract method added to an implementable interface,
 extendable class made final, type moved out of the stable tier, interface removed) before every check. A breaking
-change fails the build unless the major version is higher than the baseline's. The baseline is rewritten only at a
-release (`gradlew apiBaseline`).
+change fails the build unless the major version is higher than the baseline's. A release with additions adds its own
+baseline at the final build (`gradlew apiBaseline`); existing baselines are never rewritten or deleted.
 
 ## 4. Behavioural obligations (stable API, within a major line)
 Documented in API_CONTRACTS.md, each with its verifying test. Within a major line Athenaeum keeps:

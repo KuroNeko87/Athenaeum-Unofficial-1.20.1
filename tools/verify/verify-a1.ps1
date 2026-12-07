@@ -885,7 +885,9 @@ if ($Steps -contains 'final') {
   $pyroVer = if ($pyroVer) { $pyroVer.Matches[0].Groups[1].Value.Trim() } else { '' }
   $pyroRange = if ($pyroRange) { $pyroRange.Matches[0].Groups[1].Value.Trim() } else { '' }
   $stable = $ver -match '^1\.20\.1-\d+\.\d+\.\d+$'
-  $expectedRange = '[1.20.1-1.0.0,1.20.1-2.0.0)'
+  # the release itself as the lower bound, below the next major version (1.0.0: [1.20.1-1.0.0,1.20.1-2.0.0); D-A67)
+  $nextMajor = if ($ver -match '^1\.20\.1-(\d+)\.') { [int]$Matches[1] + 1 } else { 2 }
+  $expectedRange = "[$ver,1.20.1-$nextMajor.0.0)"
   Add-Result 'F-version' "Final version $ver (no pre-release suffix); Pyrotech declares athenaeum_version=$ver and $expectedRange" `
     ($(if ($stable -and $pyroVer -eq $ver -and $pyroRange -eq $expectedRange) { 'PASS' } else { 'FAIL' })) "mod_version=$ver; Pyrotech athenaeum_version=$pyroVer; range=$pyroRange"
 

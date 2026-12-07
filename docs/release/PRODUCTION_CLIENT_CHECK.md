@@ -18,7 +18,7 @@ Write PASS / FAIL and a note for each line; take a screenshot (F2) of any failur
 
 | # | Do | Expected |
 |---|---|---|
-| 1 | Title screen → **Mods** | Forge 47.3.0; **Athenaeum Unofficial 1.20.1-1.0.0-rc.1** (credits: KuroNeko87, codetaylor); Pyrotech; JEI 15.20.0.130. No error screen while loading | PASS
+| 1 | Title screen → **Mods** | Forge 47.3.0; **Athenaeum Unofficial <candidate version>** (1.0.0: 1.20.1-1.0.0-rc.1; 1.1.0: 1.20.1-1.1.0-rc.1) (credits: KuroNeko87, codetaylor); Pyrotech; JEI 15.20.0.130. No error screen while loading | PASS
 | 2 | Singleplayer → Create New World: Creative, **More → World Type: Superflat**, Allow Cheats ON; **Data Packs → Open Pack Folder**, copy `rc-check-datapack` from the instance's `minecraft` folder into it, move it to the selected side; Create | World loads | PASS
 | 3 | `/give @p pyrotech:crude_drying_rack 2`, `/give @p wheat 8`, `/give @p fern 4`, then `/gamemode survival` | Items in the hotbar | PASS
 | 4 | Place a crude drying rack; look at it | Rack model and texture; aiming at it shows its outline | PASS
@@ -33,6 +33,15 @@ Write PASS / FAIL and a note for each line; take a screenshot (F2) of any failur
 | 13 | In the inventory, hover the wheat and press **U** (uses) | JEI shows the **Crude Drying Rack** category with the wheat → straw recipe and its duration; the **Drying Rack** category lists recipes inherited from the crude rack | PASS
 | 14 | In the JEI crude drying rack category, page to the fern recipe | fern → 4 straw from the check datapack | PASS
 | 15 | Quit to the title screen; in Prism open the instance log, search `ERROR` | No error lines from athenaeum or pyrotech | PASS
+
+The PASS marks above are the 1.0.0-rc.1 session (2026-12-06). For a later candidate, record the results in TEST_MATRIX.
+
+### Added for 1.1.0 (before row 15; the 1.1.0 client API in the reobfuscated client)
+| # | Do | Expected |
+|---|---|---|
+| 16 | `/give @p pyrotech:tinder`, `/give @p oak_log 8`, `/give @p birch_log 4`; place the tinder, add logs (right click), mixing oak and birch | The logs are drawn on the campfire with their own wood (LifoItemHandler contents, synced) |
+| 17 | Hold a log and look at the campfire (no sneaking needed); then look with an empty hand; then sneak | A translucent log at the next position; with an empty hand the top log; the same while sneaking (`ZoneRenderers#ghost`, 1.12 behaviour) |
+| 18 | Take logs back (empty-hand right click) | The last log added comes back first (LIFO) |
 
 ## Record
 Copy the results into TEST_MATRIX (A7.3, production client): date, launcher version, the jar names and the first 16
