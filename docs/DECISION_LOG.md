@@ -446,7 +446,7 @@ bytecode and javadoc resources).
   invocation that should have written them are never copied into the run folder, so earlier runs cannot be read as
   evidence of the current one.
 
-### D-A65 · RECORDED (within D-42 / D-A64, 2026-12-07) · `ZoneRenderers.ghost` for custom zone renderers
+### D-A65 · APPROVED (KuroNeko87, 2026-12-07) · RECORDED (within D-42 / D-A64, 2026-12-07) · `ZoneRenderers.ghost` for custom zone renderers
 - Pyrotech's campfire draws its logs with its own `ZoneRenderer` (1.12 TESR transforms) and must preview the next log in
   the same ghost style as Athenaeum's item-slot zones. The ghost buffers were internal (`internal.client`), and V14
   forbids Pyrotech from using internal packages.
@@ -455,7 +455,7 @@ bytecode and javadoc resources).
   1.0.0. Covered by the 1.1.0 API baseline and the 1.1.0 release regression (library change: D-A64 requires Athenaeum's
   own regression before release).
 
-### D-A66 · RECORDED (verification tooling, 2026-12-07) · Forge's common-side client extension interfaces
+### D-A66 · APPROVED (KuroNeko87, 2026-12-07) · RECORDED (verification tooling, 2026-12-07) · Forge's common-side client extension interfaces
 - Finding (run 20261207-034148, V14): `DependencyBoundaryHarness` C1 flagged Pyrotech's `CampfireMobEffects$Base` for
   referring to `net.minecraftforge.client.extensions.common.IClientMobEffectExtensions`. Classification: **harness false
   positive**. The reference is the signature of `MobEffect#initializeClient(Consumer<IClientMobEffectExtensions>)`, a hook
@@ -465,7 +465,7 @@ bytecode and javadoc resources).
 - Change: L2 and C1 treat `net/minecraftforge/client/extensions/common/` as common; every other `net/minecraftforge/client`
   type stays client-only. Tooling only; no library code changed.
 
-### D-A67 · RECORDED (within the 1.1.0 directive, 2026-12-07) · Athenaeum 1.1.0 release preparation
+### D-A67 · APPROVED (KuroNeko87, 2026-12-07) · RECORDED (within the 1.1.0 directive, 2026-12-07) · Athenaeum 1.1.0 release preparation
 - **Candidate** `1.20.1-1.1.0-rc.1`, same procedure as 1.0.0 (candidate, regression, final with a version-only diff).
   No tag, push or publication without the maintainer's authorization.
 - **Backward compatibility:** against the 1.0.0 baseline, 0 breaking changes, 1 stable type added (`LifoItemHandler`);
@@ -481,4 +481,14 @@ bytecode and javadoc resources).
   `perf`, `claims` (interaction scrolling, stage adapters, recipe lifecycle and performance code unchanged since 1.0.0;
   the combined regression at Pyrotech M2.7 covers them again).
 - **Correction (run 20261207-144446):** `ApiCompat` parsed the baseline argument as one path before branching, which failed on Windows once two baselines were passed; the path is now parsed in write mode only.
+
+### Approval 2026-12-07 (maintainer) · D-A65, D-A66, D-A67 approved; Athenaeum 1.20.1-1.1.0 release-ready
+- Accepted evidence: rc regression 20261207-103913, production client check 18/18, final run 20261207-150148 (72/72
+  Athenaeum and 55/55 Pyrotech GameTests, restart persistence, the four scripting and JEI scenarios, 0 breaking changes
+  against both baselines, reproducible candidate, version-only final diff, three clean production servers). No further
+  regression or manual verification required.
+- `LifoItemHandler` stays stable, `ZoneRenderers.ghost` experimental; every historical stable baseline stays checked.
+- Release-ready subject to the final read-only privacy audit. Tagging and publication remain the maintainer's; the
+  published 1.0.0 tag and artifacts are preserved.
+- AKI-25: the Temurin recurrence is recorded; no speculative production change.
 

@@ -2,9 +2,9 @@
 
 ## [Unreleased]
 
-## [1.20.1-1.1.0] – 2026-12-07 (prepared; not tagged or published)
+## [1.20.1-1.1.0] – 2026-12-07 (built and verified; not tagged or published)
 Validated as release candidate `1.20.1-1.1.0-rc.1` (release regression 20261207-103913, production client check rows
-1–18); the final artifacts differ from it only by the version. Minor release: additions only, binary compatible with 1.0.0 (`apiCompatCheck` against the 1.0.0 baseline: 0 breaking
+1–18); the final artifacts differ from it only by the version (run 20261207-150148). Minor release: additions only, binary compatible with 1.0.0 (`apiCompatCheck` against the 1.0.0 baseline: 0 breaking
 changes, 1 stable type added). Mods built against 1.0.0 run unchanged. First consumer: Pyrotech M2.1 (campfire).
 
 ### Added

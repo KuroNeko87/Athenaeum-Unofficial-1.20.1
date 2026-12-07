@@ -13,10 +13,10 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is tagged, pus
 
 ### Final 1.20.1-1.1.0 (after the candidate is accepted)
 - [x] `mod_version=1.20.1-1.1.0`; CHANGELOG section `[1.20.1-1.1.0]` with the date.
-- [ ] `gradlew apiBaseline` writes `api/athenaeum-1.1.0.api` (1.0.0 kept); `apiCompatCheck` passes against both.
+- [x] `gradlew apiBaseline` writes `api/athenaeum-1.1.0.api` (1.0.0 kept); `apiCompatCheck` passes against both (run 20261207-150148: baselines 2, breaking 0).
 - [x] Pyrotech `athenaeum_version=1.20.1-1.1.0`, `athenaeum_version_range=[1.20.1-1.1.0,1.20.1-2.0.0)`.
-- [ ] `verify-a1.ps1 -Steps build,clean-server,final -AcceptEula -CandidateDir <candidate run>\release-candidate`: F-version, F-diff (version-only), F-pyrotech.
-- [ ] `build/release` archived with SHA256SUMS and SHA512SUMS; RELEASING.md §5.
+- [x] `verify-a1.ps1 -Steps build,clean-server,final -AcceptEula -CandidateDir <candidate run>\release-candidate`: F-version, F-diff (version-only), F-pyrotech (run 20261207-150148, no failures).
+- [x] `build/release` archived with SHA256SUMS and SHA512SUMS (`verification\20261207-150148\release-final`); RELEASING.md §5.
 - [ ] Read-only privacy audit of both repositories before any push.
 - [ ] **KuroNeko87**: tag `v1.20.1-1.1.0`, GitHub release with the four files and both checksum files.
 
