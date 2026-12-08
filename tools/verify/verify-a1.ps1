@@ -13,8 +13,11 @@
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1 -Steps build,gametest
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1 -Steps lifecycle -Scenarios kubejs
 
-  Steps: build, gametest, server, client, scripted, stages, pyrotech, maven, lifecycle, pyrotech-lifecycle, pyrotech-jei, pyrotech-scripted, perf, claims, rc, clean-server (default: all of these); final (A7.6, explicit only: -Steps build,final,clean-server -CandidateDir <validated build\release copy>)
+  Steps: build, gametest, server, client, scripted, stages, pyrotech, maven, lifecycle, pyrotech-lifecycle, pyrotech-modules, pyrotech-jei, pyrotech-scripted, perf, claims, rc, clean-server (default: all of these); final (A7.6, explicit only: -Steps build,final,clean-server -CandidateDir <validated build\release copy>)
   pyrotech-lifecycle (A5.4): Pyrotech's CraftTweaker / KubeJS scripting checks, one run per -Scenarios entry.
+  pyrotech-modules (Pyrotech M2.2 closing, D-54): Pyrotech's tool module on, off, on again across three server runs on
+  one world (run\modules-tool, recreated): recipes, creative tab, registry, stored stacks, missing-mapping and registry
+  errors; about 4-6 minutes.
   pyrotech-jei (A5.5): Pyrotech's automatic JEI client check (a game window opens and closes by itself), one run per
   -Scenarios entry; restores the upstream JEI texture first (KI-16) and collects the screenshots.
   stages: the scripted pair again with GameStages installed (A5.2 adapter check); about 4-6 minutes.
@@ -33,7 +36,7 @@
   Athenaeum Unofficial - KuroNeko87.
 #>
 param(
-  [string[]] $Steps = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server'),
+  [string[]] $Steps = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-modules', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server'),
   [string[]] $Scenarios = @('none', 'crafttweaker', 'kubejs', 'both'),
   [string[]] $Claims = @('ftbchunks', 'openpac'),
   [string] $PyrotechDir = (Join-Path $PSScriptRoot '..\..\..\Pyrotech'),
@@ -50,7 +53,7 @@ param(
 $ErrorActionPreference = 'Stop'
 # `powershell -File script.ps1 -Steps build,gametest` passes ONE string "build,gametest" (comma lists are only
 # parsed as arrays inside PowerShell), which matched no step and ran nothing (run 20261204-233117). Split them.
-$Known = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server', 'final')
+$Known = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-modules', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server', 'final')
 $Steps = @($Steps | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $Scenarios = @($Scenarios | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $unknown = @($Steps | Where-Object { $Known -notcontains $_ })
@@ -640,6 +643,40 @@ function Invoke-PyrotechLifecycle([string]$Sfx) {
   }
 }
 if ($Steps -contains 'pyrotech-lifecycle') { Invoke-PyrotechLifecycle '' }
+
+# --------------------------------------------------------------------------- Pyrotech module switch (M2.2 closing, D-54)
+# Three GameTest server runs on one world: tool module on (writes a chest of tool stacks), off, on again. Each run checks
+# the module states, every Pyrotech recipe file against its module conditions, the creative tab and the registry; the
+# second and third runs also that the stacks are unchanged. The logs must show no missing mappings or registry errors.
+if ($Steps -contains 'pyrotech-modules') {
+  if (-not $Pyro) { Add-Result 'M-tool' 'Pyrotech tool module switch' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
+  else {
+    $runDir = 'run\modules-tool'
+    $full = Join-Path $Pyro $runDir
+    if (Test-Path $full) { Remove-Item $full -Recurse -Force }
+    $logs = @()
+    $previousOk = $true
+    foreach ($phase in 'on1', 'off', 'on2') {
+      if (-not $previousOk) { Add-Result "M-tool-$phase" "Pyrotech tool module switch, phase $phase" 'SKIPPED' 'the previous phase failed'; continue }
+      $rc = Invoke-Gradle $Pyro "pyrotech-modules-$phase.log" ($script:PyroArgs + @("-Ppyrotech.modules=$phase", 'runGameTestServer'))
+      Save-GameLogs $Pyro $runDir "pyrotech-modules-$phase"
+      $latest = Join-Path $Out "pyrotech-modules-$phase-latest.log"
+      $logs += "pyrotech-modules-$phase-latest.log"
+      $r = Get-GameTestResult $latest
+      $enabled = $(if ($phase -eq 'off') { 'false' } else { 'true' })
+      $state = (Test-Path $latest) -and (Select-String -Path $latest -Pattern "\[modules\] phase ${phase}: tool enabled=$enabled" -Quiet)
+      $recipes = if (Test-Path $latest) { Select-String -Path $latest -Pattern "\[modules\] phase ${phase}: recipes ok" | Select-Object -First 1 } else { $null }
+      $stacks = (Test-Path $latest) -and (Select-String -Path $latest -Pattern $(if ($phase -eq 'on1') { '\[modules\] phase on1: wrote' } else { "\[modules\] phase ${phase}: VERIFIED" }) -Quiet)
+      $mapping = if (Test-Path $latest) { @(Select-String -Path $latest -Pattern 'Unidentified mapping|[Mm]issing mappings|Missing registry entr|registry.*corrupt') } else { @() }
+      $ok = ($rc -eq 0 -and $r -and $r.Ok -and $state -and $recipes -and $stacks -and $mapping.Count -eq 0)
+      $what = $(switch ($phase) { 'on1' { 'tool module on (fresh world, stacks written)' } 'off' { 'tool module off after a restart' } 'on2' { 'tool module on again after a restart' } })
+      Add-Result "M-tool-$phase" "Pyrotech tool module switch, phase ${phase}: $what; module states, recipes per module condition (core hammers and stone tools kept), creative tab, registry, stored stacks, crafting" `
+        ($(if ($ok) { 'PASS' } else { 'FAIL' })) "exit $rc; $(if ($r) { $r.Line } else { 'no GameTest summary' }); state=$state; $(if ($recipes) { $recipes.Line.Trim() -replace '^.*\[modules\]', '[modules]' } else { 'no recipe line' }); stacks=$stacks; missing-mapping/registry error lines=$($mapping.Count)"
+      $previousOk = $ok
+    }
+    Add-RegistryWarnings 'R-modules' $logs
+  }
+}
 
 # --------------------------------------------------------------------------- Pyrotech JEI (A5.5)
 function Invoke-PyrotechJei([string]$Sfx) {
