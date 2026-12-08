@@ -113,7 +113,9 @@ public final class ScriptedInteractionClient {
         started = true;
         plan();
         log("arena visible, " + STEPS.size() + " scripted steps");
-      } else if (++waited > JOIN_TIMEOUT_TICKS) {
+      } else if (++waited == ThreadDumps.DUMP_AFTER_TICKS && mc.player == null) {
+        ThreadDumps.log("client still not connected " + waited + " ticks after the connect request (screen: " + mc.screen + ")");
+      } else if (waited > JOIN_TIMEOUT_TICKS) {
         FAILURES.add("not connected or arena never became visible within " + JOIN_TIMEOUT_TICKS + " ticks (screen: " + mc.screen + ")");
         finish();
       }

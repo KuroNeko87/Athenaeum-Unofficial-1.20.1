@@ -20,3 +20,6 @@ __pycache__/
 .commitmsg
 # Forge installer log (written to the working directory of an installer run)
 *-installer.jar.log
+# JVM crash reports (hs_err) and compiler replay files: local evidence only (AKI-25)
+hs_err_pid*.log
+replay_pid*.log

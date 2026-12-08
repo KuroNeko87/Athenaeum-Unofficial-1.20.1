@@ -122,7 +122,9 @@ public final class ScriptedObserverClient {
         started = true;
         plan();
         log("joined the running arena, " + STEPS.size() + " scripted steps");
-      } else if (++waited > JOIN_TIMEOUT_TICKS) {
+      } else if (++waited == ThreadDumps.DUMP_AFTER_TICKS && mc.player == null) {
+        ThreadDumps.log("observer still not connected " + waited + " ticks after the connect request (screen: " + mc.screen + ")");
+      } else if (waited > JOIN_TIMEOUT_TICKS) {
         FAILURES.add("not connected or not placed in the arena within " + JOIN_TIMEOUT_TICKS + " ticks (screen: " + mc.screen + ")");
         finish();
       }
