@@ -13,11 +13,15 @@
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1 -Steps build,gametest
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1 -Steps lifecycle -Scenarios kubejs
 
-  Steps: build, gametest, server, client, scripted, stages, pyrotech, maven, lifecycle, pyrotech-lifecycle, pyrotech-modules, pyrotech-jei, pyrotech-scripted, perf, claims, rc, clean-server (default: all of these); final (A7.6, explicit only: -Steps build,final,clean-server -CandidateDir <validated build\release copy>)
+  Steps: build, gametest, server, client, scripted, stages, pyrotech, maven, lifecycle, pyrotech-lifecycle, pyrotech-modules, pyrotech-worldgen, pyrotech-jei, pyrotech-scripted, perf, claims, rc, clean-server (default: all of these); final (A7.6, explicit only: -Steps build,final,clean-server -CandidateDir <validated build\release copy>)
   pyrotech-lifecycle (A5.4): Pyrotech's CraftTweaker / KubeJS scripting checks, one run per -Scenarios entry.
   pyrotech-modules (Pyrotech M2.2 closing, D-54): Pyrotech's tool module on, off, on again across three server runs on
   one world (run\modules-tool, recreated): recipes, creative tab, registry, stored stacks, missing-mapping and registry
   errors; about 4-6 minutes.
+  pyrotech-worldgen (Pyrotech M2.5c, D-67): two dedicated servers on fresh worlds with a fixed seed, Pyrotech's world_gen
+  module on and off (run\worldgen-on, run\worldgen-off, recreated): a bounded chunk sample in the overworld, Nether and
+  End, generated and scanned (kinds, heights, abundance, biomes, dimension restrictions, unsupported rocks, nothing
+  generated with the module off); reports pyrotech-worldgen-<phase>.txt; about 4-8 minutes.
   pyrotech-jei (A5.5): Pyrotech's automatic JEI client check (a game window opens and closes by itself), one run per
   -Scenarios entry; restores the upstream JEI texture first (KI-16) and collects the screenshots.
   stages: the scripted pair again with GameStages installed (A5.2 adapter check); about 4-6 minutes.
@@ -36,7 +40,7 @@
   Athenaeum Unofficial - KuroNeko87.
 #>
 param(
-  [string[]] $Steps = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-modules', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server'),
+  [string[]] $Steps = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-modules', 'pyrotech-worldgen', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server'),
   [string[]] $Scenarios = @('none', 'crafttweaker', 'kubejs', 'both'),
   [string[]] $Claims = @('ftbchunks', 'openpac'),
   [string] $PyrotechDir = (Join-Path $PSScriptRoot '..\..\..\Pyrotech'),
@@ -53,7 +57,7 @@ param(
 $ErrorActionPreference = 'Stop'
 # `powershell -File script.ps1 -Steps build,gametest` passes ONE string "build,gametest" (comma lists are only
 # parsed as arrays inside PowerShell), which matched no step and ran nothing (run 20261204-233117). Split them.
-$Known = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-modules', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server', 'final')
+$Known = @('build', 'release', 'gametest', 'server', 'client', 'scripted', 'stages', 'pyrotech', 'maven', 'lifecycle', 'pyrotech-lifecycle', 'pyrotech-modules', 'pyrotech-worldgen', 'pyrotech-jei', 'pyrotech-scripted', 'perf', 'claims', 'rc', 'clean-server', 'final')
 $Steps = @($Steps | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $Scenarios = @($Scenarios | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ })
 $unknown = @($Steps | Where-Object { $Known -notcontains $_ })
@@ -159,6 +163,10 @@ function Invoke-GradleUntil([string]$ProjectDir, [string]$RunDir, [string]$Log, 
     }
   }
   if (-not $p.HasExited) { & taskkill.exe /PID $p.Id /T /F | Out-Null; Start-Sleep -Seconds 3 }
+  # a run that stops itself right after its last line (e.g. the world-generation smoke check) ends the loop first
+  if (-not $hit -and (Test-Path $gameLog)) {
+    $hit = Select-String -Path $gameLog -Pattern $ReadyPattern -ErrorAction SilentlyContinue | Select-Object -First 1
+  }
   if ($hit) { return $hit.Line } else { return $null }
 }
 
@@ -675,6 +683,39 @@ if ($Steps -contains 'pyrotech-modules') {
       $previousOk = $ok
     }
     Add-RegistryWarnings 'R-modules' $logs
+  }
+}
+
+# --------------------------------------------------------------------------- Pyrotech world generation (M2.5c, D-67)
+# Two dedicated-server runs on fresh fixed-seed worlds, the world_gen module on, then off. WorldGenSmoke (Pyrotech's
+# gametest source set) generates and scans a bounded chunk sample, writes pyrotech-worldgen-<phase>.txt, logs
+# "[worldgen-smoke] RESULT PASS|FAIL" and stops the server. The logs must not show writes outside the generation region.
+if ($Steps -contains 'pyrotech-worldgen') {
+  if (-not $Pyro) { Add-Result 'W-worldgen' 'Pyrotech world generation smoke check' 'SKIPPED' "Pyrotech folder not found at $PyrotechDir" }
+  elseif (-not (Test-Eula $Pyro)) { Add-Result 'W-worldgen' 'Pyrotech world generation smoke check' 'SKIPPED' 'run\eula.txt is not eula=true' }
+  else {
+    foreach ($phase in 'on', 'off') {
+      $runRel = "run\worldgen-$phase"
+      $dir = Join-Path $Pyro $runRel
+      if (Test-Path $dir) { Remove-Item $dir -Recurse -Force }
+      New-Item -ItemType Directory -Force -Path $dir | Out-Null
+      Set-Content -Path (Join-Path $dir 'eula.txt') -Value 'eula=true' -Encoding ASCII
+      Set-Content -Path (Join-Path $dir 'server.properties') -Encoding ASCII -Value @(
+        'online-mode=false', 'enforce-secure-profile=false', 'server-port=25599', 'level-name=world', 'level-seed=20261209',
+        'generate-structures=true', 'max-tick-time=-1', 'view-distance=4', 'simulation-distance=4', 'spawn-protection=0')
+      $line = Invoke-GradleUntil $Pyro $runRel "pyrotech-worldgen-$phase.log" ($script:PyroArgs + @("-Ppyrotech.worldgen=$phase", 'runServer')) '\[worldgen-smoke\] RESULT'
+      Save-GameLogs $Pyro $runRel "pyrotech-worldgen-$phase"
+      $report = Join-Path $dir "pyrotech-worldgen-$phase.txt"
+      if (Test-Path $report) { Copy-Item $report (Join-Path $Out "pyrotech-worldgen-$phase.txt") -Force }
+      $latest = Join-Path $Out "pyrotech-worldgen-$phase-latest.log"
+      $far = if (Test-Path $latest) { @(Select-String -Path $latest -Pattern 'far chunk|Detected setBlock|cascad' -ErrorAction SilentlyContinue) } else { @() }
+      $errors = if (Test-Path $latest) { @(Select-String -Path $latest -CaseSensitive -Pattern 'Exception|ERROR' -ErrorAction SilentlyContinue | Where-Object { $_.Line -match 'pyrotech|kuroneko87|worldgen' }) } else { @() }
+      $pass = $line -and ($line -match 'RESULT PASS')
+      $ok = $pass -and $far.Count -eq 0 -and $errors.Count -eq 0
+      $what = $(if ($phase -eq 'on') { 'module on: the eight 1.12 generators and the D-63 rocks generate in their dimensions, heights within the configured ranges, no unsupported or lit-generated placements' } else { 'module off: no Pyrotech block generated, vanilla ores still present' })
+      Add-Result "W-worldgen-$phase" "Pyrotech world generation smoke check (fixed seed 20261209, bounded chunk sample), $what; no writes outside the generation region; report pyrotech-worldgen-$phase.txt" `
+        ($(if ($ok) { 'PASS' } else { 'FAIL' })) "$(if ($line) { ($line -replace '^.*\[worldgen-smoke\] ', '').Trim() } else { 'no RESULT line before timeout' }); far-chunk write lines $($far.Count); Pyrotech error lines $($errors.Count)$(if ($errors.Count) { ' (first: ' + $errors[0].Line.Trim() + ')' })"
+    }
   }
 }
 
