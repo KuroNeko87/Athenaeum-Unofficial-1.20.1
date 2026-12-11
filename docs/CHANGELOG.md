@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+- `api.inventory.DynamicItemHandler` (**experimental**): an observable item handler that adds slots when one past its end
+  is written, for outputs whose number of distinct stacks is not known in advance (1.12 `DynamicStackHandler` and
+  `LargeDynamicStackHandler`). `insert(ItemStack, simulate)` places a stack across the slots; the size and exact counts
+  are saved. First consumer: Pyrotech's pit kiln (D-A68). GameTests `dynamic*`.
+
+### Changed
+- `SyncedItemHandler` saves, loads and syncs the grown slots of a `DynamicItemHandler`; indices from 4096 up are ignored.
+  Fixed handlers and the wire format are unchanged.
+
 ## [1.20.1-1.1.0] – 2026-12-07 (built and verified; not tagged or published)
 Validated as release candidate `1.20.1-1.1.0-rc.1` (release regression 20261207-103913, production client check rows
 1–18); the final artifacts differ from it only by the version (run 20261207-150148). Minor release: additions only, binary compatible with 1.0.0 (`apiCompatCheck` against the 1.0.0 baseline: 0 breaking

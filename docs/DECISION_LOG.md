@@ -492,3 +492,25 @@ bytecode and javadoc resources).
   published 1.0.0 tag and artifacts are preserved.
 - AKI-25: the Temurin recurrence is recorded; no speculative production change.
 
+### D-A68 · RECORDED (within D-A62 and the Athenaeum 1.2.0 approval of 2026-12-10) · Growing item handler
+- **Consumers examined (D-A62):** 1.12 `DynamicStackHandler` and `LargeDynamicStackHandler` users: pit kiln output and pit
+  ash (Pyrotech M3.3, M3.5), stone machine outputs (M3.6/M5), compacting and compost bins (M3.4), bloomery (M5), carcass
+  (M6); `LargeDynamicItemLimitedStackHandler`: bags (storage). All share one behaviour: slots added when an index past
+  the end is written, standard per-slot limits (1.12's "large" variant only wrote counts as integers; no consumer stores
+  more than a max stack per slot), size kept in the save. The bins add their own admission rules by overriding
+  `insertItem`; bags add a total capacity. None needs counts above a max stack in one slot.
+- **Design:** one class, `api.inventory.DynamicItemHandler` (**experimental**, D-A56), on `ObservableItemHandler`:
+  growth on `insertItem`/`setStackInSlot` past the end (1.12: also when simulating; growth alone notifies nobody), empty
+  results instead of exceptions for reads and extracts past the end, `insert(ItemStack, simulate)` (1.12
+  `insertItem(ItemStack, boolean)`: merge, then new slots; returns the item when `isItemValid` refuses it instead of
+  looping forever as 1.12 did), `totalItemCount`, `isEmpty`, persistence with `Size` and exact counts (`LargeStacks`,
+  so 1.12's large variant needs no separate class). The 1.12 extras (first non-empty stack, last or random extraction,
+  `clearStacks`) are added with the consumer that needs them (M3.4), not now.
+- **SyncedItemHandler:** for a `DynamicItemHandler`, deltas may name slots past the client copy's end (added there) and
+  `load` sizes the handler to the highest saved slot, at least its current size. Indices from `MAX_DYNAMIC_SLOTS` (4096)
+  up are ignored (corrupt-data guard). Fixed handlers behave exactly as before; the wire format is unchanged.
+- **Not changed:** `LargeItemHandler` (per-item capacities above a max stack) stays the bags' and crates' base; a growing
+  large handler is not built until a consumer needs it.
+- **Tests:** GameTests `dynamic*` (growth and range, insert across slots with refusal and simulation, notifications,
+  persistence incl. Forge's format, sync and save with the corrupt-index guard). First consumer: Pyrotech pit kiln (M3.3a).
+

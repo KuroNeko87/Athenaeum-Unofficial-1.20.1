@@ -4,6 +4,7 @@
  */
 package com.kuroneko87.athenaeum.api.blockentity.data;
 
+import com.kuroneko87.athenaeum.api.inventory.DynamicItemHandler;
 import com.kuroneko87.athenaeum.api.inventory.LargeStacks;
 import com.kuroneko87.athenaeum.api.inventory.ObservableItemHandler;
 import net.minecraft.nbt.CompoundTag;
@@ -20,10 +21,16 @@ import java.util.BitSet;
  * <p>Saves keep the handler's capacity: slots beyond it in an old save are ignored and missing slots stay empty
  * (Forge's {@code deserializeNBT} would resize the handler instead).
  *
+ * <p>A {@link DynamicItemHandler} keeps its grown slots: deltas may name slots past the client copy's end (they are
+ * added there), and loading sizes the handler to the highest saved slot (at least its current size).
+ *
  * <p>Counts are exact for any size ({@link LargeStacks}: {@code CountLarge} in NBT, a varint on the wire), so the entry
  * also serves {@link com.kuroneko87.athenaeum.api.inventory.LargeItemHandler}.
  */
 public final class SyncedItemHandler extends SyncedDataBase {
+
+  /** Upper bound on the slot index a save or delta may create in a {@link DynamicItemHandler} (corrupt data guard). */
+  public static final int MAX_DYNAMIC_SLOTS = 4096;
 
   private final ObservableItemHandler handler;
   private final BitSet dirtySlots;
@@ -92,7 +99,7 @@ public final class SyncedItemHandler extends SyncedDataBase {
         int slot = buffer.readVarInt();
         ItemStack stack = LargeStacks.read(buffer);
 
-        if (slot >= 0 && slot < this.handler.getSlots()) {
+        if (this.accepts(slot)) {
           this.handler.setStackInSlot(slot, stack);
         }
       }
@@ -128,19 +135,41 @@ public final class SyncedItemHandler extends SyncedDataBase {
     this.applying = true;
 
     try {
-      for (int slot = 0; slot < this.handler.getSlots(); slot++) {
-        this.handler.setStackInSlot(slot, ItemStack.EMPTY);
+      if (this.handler instanceof DynamicItemHandler dynamic) {
+        int size = dynamic.getSlots();
+
+        for (int i = 0; i < items.size(); i++) {
+          int slot = items.getCompound(i).getInt("Slot");
+
+          if (this.accepts(slot)) {
+            size = Math.max(size, slot + 1);
+          }
+        }
+        dynamic.setSize(size); // all empty
+      } else {
+        for (int slot = 0; slot < this.handler.getSlots(); slot++) {
+          this.handler.setStackInSlot(slot, ItemStack.EMPTY);
+        }
       }
       for (int i = 0; i < items.size(); i++) {
         CompoundTag item = items.getCompound(i);
         int slot = item.getInt("Slot");
 
-        if (slot >= 0 && slot < this.handler.getSlots()) {
+        if (this.accepts(slot)) {
           this.handler.setStackInSlot(slot, LargeStacks.load(item));
         }
       }
     } finally {
       this.applying = false;
     }
+  }
+
+  /** Fixed handlers: an existing slot; a {@link DynamicItemHandler}: any slot below {@link #MAX_DYNAMIC_SLOTS}. */
+  private boolean accepts(int slot) {
+
+    if (slot < 0) {
+      return false;
+    }
+    return this.handler instanceof DynamicItemHandler ? slot < MAX_DYNAMIC_SLOTS : slot < this.handler.getSlots();
   }
 }
