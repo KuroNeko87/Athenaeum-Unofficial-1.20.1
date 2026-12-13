@@ -9,7 +9,6 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Observable handler whose slots may hold more than an item's max stack size (successor of 1.12
@@ -32,10 +31,9 @@ import org.jetbrains.annotations.ApiStatus;
  * </ul>
  *
  * @see com.kuroneko87.athenaeum.api.blockentity.data.SyncedItemHandler
- * <p><b>Experimental</b> (D-A56): no downstream consumer uses this yet; it may change in a minor release once its first
- * consumer shapes it.
+ * <p>Stable since 1.20.1-1.2.0 (D-A71; consumers: Pyrotech's pit kiln and soaking pot). Subclasses may override the
+ * {@code IItemHandler} methods and call {@code super}; {@link Limit} may gain default methods in a minor release.
  */
-@ApiStatus.Experimental
 public class LargeItemHandler extends ObservableItemHandler {
 
   /**

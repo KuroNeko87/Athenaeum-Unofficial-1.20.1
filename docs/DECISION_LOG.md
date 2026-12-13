@@ -514,3 +514,104 @@ bytecode and javadoc resources).
 - **Tests:** GameTests `dynamic*` (growth and range, insert across slots with refusal and simulation, notifications,
   persistence incl. Forge's format, sync and save with the corrupt-index guard). First consumer: Pyrotech pit kiln (M3.3a).
 
+
+### Approval 2026-12-13 (maintainer) · Athenaeum 1.20.1-1.2.0, proposals P1–P5 approved in their entirety
+- **P1 fluid API:** stabilize, with explicit contracts for notifications (only after actual mutations; never for
+  simulation, rejected or no-change operations), direct mutations, executed transfers, deserialization and
+  synchronization (no gameplay side effects on load or client sync), internal device operations (past outside
+  restrictions, but capacity, compatibility, conservation and invariants kept; never exposed through capabilities),
+  and per-fluid external insertion filters as generic predicates compatible with datapack fluid tags. Simulate/execute
+  semantics preserved; reentrancy, duplicate notifications and sync reviewed.
+- **P2:** move the fluid container interaction into Athenaeum: generic, no consumer classes, config or rules; Athenaeum
+  owns the transaction, consumers own eligibility, sounds and consequences. The Pyrotech implementation is removed once
+  verified.
+- **P3–P5:** stabilize the item handlers and zone renderers after a signature and contract review; stable API exposes no
+  experimental type; outdated consumer documentation corrected; no expansion beyond demonstrated needs.
+- Pyrotech migrates every relevant consumer without gameplay change; the 1.0.0 and 1.1.0 baselines stay checked, the
+  1.2.0 baseline is generated at the final build; the full established release process applies; Pyrotech's minimum
+  Athenaeum becomes 1.20.1-1.2.0. No publication or push without the maintainer's authorization.
+- **Correction recorded with the approval:** Pyrotech's D-86 and its M3.9 audit §5 said `FluidAccess` could not express
+  per-fluid rules. That was inaccurate: `fillIf(Predicate)` / `drainIf(Predicate)` existed since 1.0.0. What was missing
+  was rules that also bind player containers (the tank's own outside rules), an internal path, and a tag convenience.
+
+### D-A69 · RECORDED (within the 2026-12-13 approval) · Fluid API contracts and promotion (P1)
+- **Two access paths on `ObservableFluidTank`.** The tank's own `fill`/`drain` are the *outside* path: capacity, the
+  validator and the new outside rules (`outsideFillIf`, `outsideDrainIf`; predicates that may read live state, such as
+  "not while sealed"). `internal()` returns the *internal* view for the device's own transfers: capacity, validator and
+  conservation kept, outside rules ignored. `FluidAccess` throws for an internal view, so it cannot reach a sided or
+  unsided capability. Outside drain rules are checked on a simulated drain, so `drain(int)` cannot bypass them, and
+  `drain(FluidStack)` now delegates to `drain(int)`. `isFluidValid(tank, stack)` includes the outside fill rules.
+- **Two notification kinds.** `Listener` (observation, unchanged contract except no-change suppression): after every
+  real content change, including loads and sync. New `MutationListener` (gameplay): `FILL`/`DRAIN` with the amount
+  actually moved after an executed transfer that moved fluid, `SET` after a content-changing `setFluid`; each carries
+  `internal`. Never for `loadFluid`, `readFromNBT` (now through `loadFluid`) or `SyncedFluidTank` loads and deltas (now
+  through `loadFluid`). Dispatch happens after the mutation, observation listeners first; a mutation caused inside a
+  mutation listener is queued and delivered after the current one to every listener in order (no nesting, no
+  duplicates). Simulations, rejections, zero transfers and identical `setFluid` notify nobody.
+- **Tags:** `FluidAccess.inTag(TagKey<Fluid>)` (`FluidState#is`, evaluated per call, so datapack reloads apply) and the
+  `fillIf`/`drainIf` overloads taking a tag.
+- **Promotion:** `ObservableFluidTank`, `SyncedFluidTank`, `FluidAccess` and the `CapabilityLayout` fluid members are
+  stable (five Pyrotech consumers: oil lamp, compost bin, tar tanks, soaking pot, barrel).
+- **Compatibility:** binary compatible with both baselines (additions only). Behaviour changes are confined to formerly
+  experimental types and listed in COMPATIBILITY.md; fill and drain results are unchanged.
+- **Tests:** GameTests `fluidNotificationContract`, `fluidReentrantMutationsAreQueued`, `fluidOutsideRulesAndInternalView`,
+  `fluidCapabilitiesApplyTankAndFaceRules`, `fluidLoadAndSyncHaveNoGameplaySideEffects`; the existing sync and
+  capability tests are reused unchanged.
+
+### D-A70 · RECORDED (within the 2026-12-13 approval) · `FluidContainerInteraction` (P2)
+- `api.interaction.FluidContainerInteraction<T>`: constructed with a function returning the device's **outside** fluid
+  handler; `onlyIf(BiPredicate<T, ItemStack>)` adds consumer eligibility. The transaction is Forge's
+  `FluidUtil.interactWithFluidHandler` (as Pyrotech's version since M2.4c): vanilla and modded buckets and any Forge
+  fluid container; empty into the handler, else fill from it; conservation; partial transfers where the container
+  allows; the changed container replaces the held one or goes to the inventory, dropped when it is full; creative keeps
+  the container; server only (an `Interaction`). PASS when the held item is no container, eligibility refuses or nothing
+  moved.
+- Consumers own gameplay: which handler, eligibility, zone gating, consequences (through the tank's listeners, which see
+  an ordinary outside transfer). Forge's fluid fill/empty sound is part of the container rule and kept.
+- **Tests:** `fluidContainerInteractionTransfers` (both directions, refused by an outside rule, by eligibility, a bucket
+  that cannot take less than 1000 mB, a locked tank), `fluidContainerCreativeAndRemainders`.
+
+### D-A71 · RECORDED (within the 2026-12-13 approval) · Item handler and zone renderer promotion (P3–P5)
+- **Review.** `LargeItemHandler(int, Limit)` with `Limit.items`/`stacks`, and `DynamicItemHandler` (`setSize`,
+  `insert`, `totalItemCount`, `isEmpty`, protected `ensureSlot`) expose only stable or Minecraft/Forge types. Their
+  javadoc claimed "no downstream consumer"; consumers: `LargeItemHandler` 2 (pit kiln, soaking pot),
+  `DynamicItemHandler` 5 (stone machines, pit ash, compost bin, compacting bin, pit kiln). `ZoneRenderer`: six Pyrotech
+  renderers implement it; its single abstract method is `renderSolid`, the rest have defaults, and methods added later
+  will too. `ZoneRenderers.register/resolve/ghost`: register and resolve used by six devices, `ghost` by two.
+- **Promoted to stable:** `LargeItemHandler` (+ `Limit`), `DynamicItemHandler`, `ZoneRenderer`, `ZoneRenderers`.
+- **Kept experimental:** `LargeStacks` (no direct downstream consumer; Athenaeum's handlers and synced entries use it and
+  their `CountLarge` format is stable; no stable signature exposes it) and `BlockEntitySync` (no consumer).
+- **Composition documented:** `InteractableRenderer` javadoc and the developer guide say to hold an
+  `InteractableRenderer` and call its `render` instead of subclassing and calling `super.render`, which compiles in a
+  development workspace but fails against the reobfuscated jar (Pyrotech M3.7b finding, its preflight rule H).
+- No new members (no expansion beyond demonstrated needs).
+
+### D-A72 · RECORDED (within D-A67's procedure) · 1.2.0 release preparation
+- **Candidate** `1.20.1-1.2.0-rc.1`: candidate, regression, final with a version-only diff; the 1.2.0 baseline
+  (`api/athenaeum-1.2.0.api`) is written by `apiBaseline` at the final build; 1.0.0 and 1.1.0 stay checked.
+- **Finding (classified: dependency-declaration defect, Pyrotech; same class as D-A67):** Pyrotech's M3 code used
+  `DynamicItemHandler` (added after 1.1.0) while declaring `[1.20.1-1.1.0,...)`. With the migration it also uses the new
+  fluid API and `FluidContainerInteraction`. The range now starts at the candidate and at the final build at
+  `1.20.1-1.2.0`.
+- **Cloud pre-checks** before every delivery now include `ApiCompat` against every kept baseline and the `apiDocCheck`
+  javadoc completeness rule (both device build gates; Pyrotech rule 8).
+- **Verification plan:** (1) targeted implementation run `build, gametest, pyrotech, maven` (the new GameTests, all
+  Athenaeum and Pyrotech GameTests for equivalence, Pyrotech against the published candidate jar); (2) the D-A67 release
+  regression on the unchanged candidate (`build, release, gametest, server, client, maven, pyrotech, rc, clean-server`
+  plus the production client check); (3) the final build (`final`) with the version-only diff, the 1.2.0 baseline,
+  reproducibility, licence/notice/metadata, sources/javadoc/checksums, and the privacy and repository audits.
+- **Run 20261213-011920** (`build, gametest, pyrotech, maven`), classified:
+  - V1, V1X, V5 passed (apiCompat 0 breaking against both baselines; 17 snippets).
+  - V2/V2R: 83 of 84 Athenaeum GameTests passed; the six other `fluid*` tests passed. `fluidContainerCreativeAndRemainders`
+    failed on its last assertion (no dropped water bucket found near the player). **Test defect:** the assertion fixed
+    where Forge must put the filled bucket. It now checks what the contract promises, conservation: exactly one filled
+    bucket in the inventory, the offhand or on the ground around the device (the message names where it was).
+  - V6: the Pyrotech GameTest server's JVM crashed in `jvm.dll` before any mod code (`EXCEPTION_ACCESS_VIOLATION`,
+    compiler replay data): **environmental, AKI-25**. The script then stopped on a missing log
+    (`Select-String` on a path that does not exist under `ErrorActionPreference=Stop`): **verification-tool defect**,
+    fixed by a script-wide wrapper that reads a missing log as "no match", so the run continues and reports FAIL. The
+    cloud pre-check now parses `verify-a1.ps1`. V6R, the boundary checks and V9 did not run.
+- **Run 20261213-014545** (`build, gametest, pyrotech, maven`): **no failures.** V1, V1X (candidate jars), V2 84/84
+  Athenaeum GameTests (the seven `fluid*` included), V2R, V5, V6 279/279 Pyrotech GameTests (the migrated devices'
+  existing tests: equivalence), V6R, V13, V14 (Pyrotech uses no Athenaeum internal package), V9 (Pyrotech against the
+  published candidate jar), V0-jdk. The implementation is verified; next is the candidate regression (step 2 above).

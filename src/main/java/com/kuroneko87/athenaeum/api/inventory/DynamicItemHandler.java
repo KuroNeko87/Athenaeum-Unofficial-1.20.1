@@ -9,7 +9,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -35,10 +34,9 @@ import org.jetbrains.annotations.NotNull;
  *   <li><b>Notifications:</b> listeners hear about content changes only; growth alone notifies nobody.</li>
  * </ul>
  *
- * <p><b>Experimental</b> (D-A56): first consumer Pyrotech's pit kiln (M3.3); the compacting and compost bins (M3.4) are
- * the next. It may change in a minor release while those shape it.
+ * <p>Stable since 1.20.1-1.2.0 (D-A71; consumers: Pyrotech's stone machines, pit ash, compost bin, compacting bin and pit
+ * kiln). Subclasses may override the {@code IItemHandler} methods and {@link #ensureSlot}, calling {@code super}.
  */
-@ApiStatus.Experimental
 public class DynamicItemHandler extends ObservableItemHandler {
 
   /** Creates {@code initialSize} slots of up to 64 items (and the item's max stack size). */

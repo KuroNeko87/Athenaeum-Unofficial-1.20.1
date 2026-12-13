@@ -4,9 +4,11 @@
  */
 package com.kuroneko87.athenaeum.api.capability;
 
+import com.kuroneko87.athenaeum.api.inventory.ObservableFluidTank;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-import org.jetbrains.annotations.ApiStatus;
 
 import java.util.Objects;
 import java.util.function.Predicate;
@@ -21,10 +23,11 @@ import java.util.function.Predicate;
  *   <li>Simulation applies the same checks and never changes anything; the handler is server-authoritative and stops
  *       working when invalidated, exactly like {@link ItemAccess}.</li>
  * </ul>
- * <p><b>Experimental</b> (D-A56): no downstream consumer uses this yet; it may change in a minor release once its first
- * consumer shapes it.
+ * Per-fluid rules are ordinary predicates ({@link #fillIf(Predicate)}, {@link #drainIf(Predicate)}); {@link #inTag}
+ * builds one from a fluid tag, evaluated on every call so datapack reloads apply. Rules that must also hold for player
+ * containers belong on the tank instead ({@link ObservableFluidTank#outsideFillIf}); a face rule adds to those.
+ * The handler must not be an {@link ObservableFluidTank#internal() internal view}. Stable since 1.20.1-1.2.0 (D-A69).
  */
-@ApiStatus.Experimental
 public final class FluidAccess {
 
   private static final Predicate<FluidStack> ALWAYS = fluid -> true;
@@ -36,6 +39,9 @@ public final class FluidAccess {
 
   private FluidAccess(IFluidHandler handler, Predicate<FluidStack> fill, Predicate<FluidStack> drain) {
 
+    if (ObservableFluidTank.isInternalView(handler)) {
+      throw new IllegalArgumentException("an ObservableFluidTank's internal view must not be exposed; pass the tank itself");
+    }
     this.handler = Objects.requireNonNull(handler);
     this.fill = fill;
     this.drain = drain;
@@ -71,6 +77,35 @@ public final class FluidAccess {
   public FluidAccess fillIf(Predicate<FluidStack> rule) {
 
     return new FluidAccess(this.handler, this.fill.and(rule), this.drain);
+  }
+
+  /**
+   * @return a copy whose fills also require the offered fluid to be in {@code tag}; since 1.20.1-1.2.0
+   */
+  public FluidAccess fillIf(TagKey<Fluid> tag) {
+
+    return this.fillIf(inTag(tag));
+  }
+
+  /**
+   * @return a copy whose drains also require the leaving fluid to be in {@code tag}; since 1.20.1-1.2.0
+   */
+  public FluidAccess drainIf(TagKey<Fluid> tag) {
+
+    return this.drainIf(inTag(tag));
+  }
+
+  /**
+   * A rule accepting fluids in {@code tag}. Membership is looked up on every test, so it follows datapack reloads.
+   * Since 1.20.1-1.2.0.
+   *
+   * @param tag a fluid tag (for example {@code FluidTags.WATER} or a datapack tag)
+   * @return the rule
+   */
+  public static Predicate<FluidStack> inTag(TagKey<Fluid> tag) {
+
+    Objects.requireNonNull(tag);
+    return fluid -> !fluid.isEmpty() && fluid.getFluid().defaultFluidState().is(tag);
   }
 
   /**

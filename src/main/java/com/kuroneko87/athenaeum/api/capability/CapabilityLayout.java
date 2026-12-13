@@ -5,7 +5,6 @@
 package com.kuroneko87.athenaeum.api.capability;
 
 import net.minecraft.core.Direction;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
@@ -80,7 +79,6 @@ public final class CapabilityLayout {
    * @param facing the block's current facing (for {@link RelativeSide} entries)
    * @return the access, or {@code null} when that face exposes no fluid capability
    */
-  @ApiStatus.Experimental // FluidAccess is experimental (D-A56)
   public @Nullable FluidAccess fluids(@Nullable Direction side, Direction facing) {
 
     if (side == null) {
@@ -139,24 +137,21 @@ public final class CapabilityLayout {
     }
 
     /** Fluid access on a fixed world face, whatever the block's facing. */
-    @ApiStatus.Experimental // FluidAccess is experimental (D-A56)
-    public Builder fluids(Direction side, FluidAccess access) {
+      public Builder fluids(Direction side, FluidAccess access) {
 
       this.fluidsAbsolute.put(side, access);
       return this;
     }
 
     /** Fluid access on a face relative to the block's facing; makes the layout orientation-dependent. */
-    @ApiStatus.Experimental // FluidAccess is experimental (D-A56)
-    public Builder fluids(RelativeSide side, FluidAccess access) {
+      public Builder fluids(RelativeSide side, FluidAccess access) {
 
       this.fluidsRelative.put(side, access);
       return this;
     }
 
     /** Fluid access for {@code null}-side queries only (never a fallback for faces). */
-    @ApiStatus.Experimental // FluidAccess is experimental (D-A56)
-    public Builder unsidedFluids(FluidAccess access) {
+      public Builder unsidedFluids(FluidAccess access) {
 
       this.fluidsUnsided = access;
       return this;

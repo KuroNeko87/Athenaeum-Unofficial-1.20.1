@@ -304,7 +304,7 @@ public class InventoryHarness {
     ObservableFluidTank tankTarget = new ObservableFluidTank(1000);
     tankTarget.addListener(t -> tankEvents.incrementAndGet());
     tankTarget.readFromNBT(savedTank);
-    check("tank listener: readFromNBT notifies once (Forge routes it through setFluid; documented)", tankEvents.get() == 1 && tankTarget.getFluidAmount() == 250);
+    check("tank listener: readFromNBT notifies once (through loadFluid: observed, not a mutation; documented)", tankEvents.get() == 1 && tankTarget.getFluidAmount() == 250);
     tankTarget.setFluid(FluidStack.EMPTY);
     check("tank listener: setFluid notifies", tankEvents.get() == 2);
 

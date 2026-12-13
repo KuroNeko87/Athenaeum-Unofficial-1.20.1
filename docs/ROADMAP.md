@@ -39,11 +39,11 @@ After A7, Pyrotech M2–M12 continue as in Pyrotech PORTING_ROADMAP, depending o
 | Item | First consumer | Release |
 |---|---|---|
 | LIFO item handler (`LIFOStackHandler`) | Pyrotech campfire (M2) | minor: **1.1.0, in development** (`LifoItemHandler`, D-42) |
-| Growing item handler (`DynamicStackHandler`) | compost bin, compacting bin (M3) | minor |
-| Growing large-stack handler (`LargeDynamicStackHandler`) | pit kiln, pit ash (M3) | minor (with `LargeItemHandler` promotion) |
-| Fluid-container zones (`InteractionBucketBase`) | soaking pot, barrel (M3) | minor (with fluid API promotion) |
+| Growing item handler (`DynamicStackHandler`) | compost bin, compacting bin (M3) | minor: **1.2.0** (`DynamicItemHandler`, stable, D-A68, D-A71) |
+| Growing large-stack handler (`LargeDynamicStackHandler`) | pit kiln, pit ash (M3) | covered by `DynamicItemHandler` in **1.2.0** (D-A68) |
+| Fluid-container zones (`InteractionBucketBase`) | soaking pot, barrel (M3) | minor: **1.2.0** (`FluidContainerInteraction`, D-A70) |
 | Growing large handler with per-item limit (`LargeDynamicItemLimitedStackHandler`) | bags (M4) | minor |
-| Promotion of experimental APIs (fluids, large stacks, zone renderers, sync diagnostics) | first Pyrotech device that uses each | minor, with a DECISION_LOG entry |
+| Promotion of experimental APIs (fluids, large stacks, zone renderers, sync diagnostics) | first Pyrotech device that uses each | fluids, `LargeItemHandler`, `DynamicItemHandler`, zone renderers: **1.2.0** (D-A69, D-A71); `LargeStacks` and `BlockEntitySync` stay experimental |
 | A8 candidate: GUI library | only if Artisan Worktables is authorized | — |
 
 The three resizable handlers are evaluated together for shared infrastructure when the first of them is needed, from the real consumer requirements and without a design fixed in advance (D-A62).

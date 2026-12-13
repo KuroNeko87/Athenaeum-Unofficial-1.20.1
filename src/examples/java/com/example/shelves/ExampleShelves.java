@@ -62,6 +62,13 @@ public final class ExampleShelves {
       REG.register(Registries.RECIPE_SERIALIZER, "drying", DryingRecipe.Serializer::new);
   // endregion:registry
 
+  /** The fluid example (developer guide section 4): a water basin. */
+  public static final RegistryObject<BasinBlock> BASIN = REG.blockWithItem("basin",
+      () -> new BasinBlock(BlockBehaviour.Properties.of().strength(1.0f).noOcclusion()), new Item.Properties());
+
+  public static final RegistryObject<BlockEntityType<BasinBlockEntity>> BASIN_BLOCK_ENTITY =
+      REG.blockEntity("basin", BasinBlockEntity::new, BASIN);
+
   // region:data-registry
   /** Values from data/<namespace>/exampleshelves/heat_sources/<path>.json, reloaded with every /reload. */
   public static final DataRegistry<HeatSource> HEAT_SOURCES = DataRegistry.create(MOD_ID, "heat_sources", HeatSource.CODEC);

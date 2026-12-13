@@ -13,7 +13,7 @@ per 1.12 class, with the decision behind it in DECISION_LOG.md). Edit the CSV, n
 | Disabled module = its blocks and items not registered | Registry objects **always register**; recipes and loot use the `athenaeum:module_enabled` condition; behaviour checks `isEnabled` | Missing registry entries break worlds and servers with different configs |
 | `Registry` + registration strategies, `Injector` | `RegistryBundle` (`DeferredRegister`/`RegistryObject`) | Native registration (D-A04, D-A06) |
 | `TileEntityBase` + `TileDataService` with per-mod packet services | `SyncedBlockEntity` + `Synced*` values on one Athenaeum channel; full state on chunk tracking, then deltas | Same model, fewer moving parts; the 1.12 leak of unloaded tiles (#8) fixed (D-A20) |
-| `ObservableStackHandler`, `LargeItemStackHandler` | `ObservableItemHandler`, `LargeItemHandler` (experimental), `FilteredItemHandler`, `CombinedItemHandler` | Forge `IItemHandler` capability (D-A22) |
+| `ObservableStackHandler`, `LargeItemStackHandler` | `ObservableItemHandler`, `LargeItemHandler`, `DynamicItemHandler`, `FilteredItemHandler`, `CombinedItemHandler` | Forge `IItemHandler` capability (D-A22) |
 | `CapabilityProvider` code in each tile | `CapabilityLayout` declared once: per side, relative to facing, with guarded access | Rules enforced for every side in one place |
 | Interaction framework (`IInteraction`, `InteractionItemStack`, `InteractionBounds`, `TESRInteractable`) | `InteractionLayout` of `InteractionZone`s with `Interaction`s (`ItemSlotInteraction`), `Interactions.use`, `InteractableRenderer` | Rebuilt: server re-traces every click and scroll, sides rotate with the facing, protection events and claim mods respected (D-A28, D-A31, D-A52) |
 | `RecipeHelper.inherit`, recipe registries filled in code | Datapack recipes; `RecipeInheritance` rules and `RecipePostProcessors` run after datapacks, KubeJS and CraftTweaker on every reload | Recipes are data and reload at runtime (D-A45) |
@@ -154,7 +154,7 @@ per 1.12 class, with the decision behind it in DECISION_LOG.md). Edit the CSV, n
 | `IInteractionRenderer` | ported | api.client.render.ZoneRenderer |
 | `ITileInteractable` | ported | api.interaction.Interactable (+ InteractionLayout) |
 | `InteractionBase` | ported | api.interaction.InteractionZone (sides/hands/types/priority) |
-| `InteractionBucketBase` | not yet: planned with its first consumer | fluid-container zone (fill/drain a tank with a bucket or container) over the experimental fluid API; also barrel (M3), tank (M4), crucible (M5); first consumer: soaking pot (Pyrotech M3) |
+| `InteractionBucketBase` | ported | api.interaction.FluidContainerInteraction (Athenaeum 1.2.0, stable; Forge container rules, consumer eligibility through `onlyIf`, D-A70); consumers: Pyrotech soaking pot, barrel, compost bin, oil lamp |
 | `InteractionItemStack` | ported | api.interaction.ItemSlotInteraction (display hooks A4: display/textOffset) |
 | `InteractionUseItemBase` | replaced by another Athenaeum API | api.interaction.Interaction implemented by the consumer (use a held tool or item on a zone) |
 | `TESRInteractable` | ported | api.client.render.InteractableRenderer (generic; register per type) |
@@ -171,17 +171,17 @@ per 1.12 class, with the decision behind it in DECISION_LOG.md). Edit the CSV, n
 | 1.12 class | Status | In 1.20.1 |
 |---|---|---|
 | `DynamicItemLimitedStackHandler` | dropped (no consumer) | resizable handler with per-item limit (not used by Pyrotech or any surveyed downstream mod) |
-| `DynamicStackHandler` | not yet: planned with its first consumer | resizable item handler (getTotalItemCount, first non-empty); also bloomery (M5), carcass (M6); first consumer: compost bin / compacting bin (Pyrotech M3) |
+| `DynamicStackHandler` | ported | api.inventory.DynamicItemHandler (Athenaeum 1.2.0, stable; D-A68, D-A71); consumers: Pyrotech pit kiln, pit ash, compost and compacting bins, stone machines |
 | `IObservableEnergyStorage` | deferred (not in 1.0) | Forge IEnergyStorage + listener (Artisan Automation only; not needed by Pyrotech) |
-| `IObservableFluidTank` | ported | ObservableFluidTank.Listener |
+| `IObservableFluidTank` | ported | ObservableFluidTank.Listener (observation) and ObservableFluidTank.MutationListener (gameplay, since 1.2.0) |
 | `IObservableStackHandler` | ported | ObservableItemHandler.Listener |
 | `LIFOStackHandler` | in progress | api.inventory.LifoItemHandler (Athenaeum 1.1.0, stable; push/pop + per-slot IItemHandler contract); first consumer: Pyrotech campfire (M2.1); later: slag pile (M5) |
 | `LargeDynamicItemLimitedStackHandler` | not yet: planned with its first consumer | resizable large handler with per-item limit; first consumer: bags (Pyrotech M4) |
-| `LargeDynamicStackHandler` | not yet: planned with its first consumer | resizable variant of the experimental LargeItemHandler (counts above 64, CountLarge NBT); also pit ash (M3), stone machines (M5); first consumer: pit kiln (Pyrotech M3) |
+| `LargeDynamicStackHandler` | ported | api.inventory.DynamicItemHandler (exact counts saved with CountLarge; no consumer stores more than a max stack per slot, D-A68) |
 | `LargeItemStackHandler` | ported | api.inventory.LargeItemHandler + LargeStacks (CountLarge kept) |
 | `LargeObservableStackHandler` | ported | api.inventory.LargeItemHandler (observable) |
 | `ObservableEnergyStorage` | deferred (not in 1.0) | Forge IEnergyStorage + listener (Artisan Automation only; not needed by Pyrotech) |
-| `ObservableFluidTank` | ported | api.inventory.ObservableFluidTank (also reports setFluid) |
+| `ObservableFluidTank` | ported | api.inventory.ObservableFluidTank (observation listeners incl. setFluid and loads; mutation listeners for gameplay; outside rules and internal view, D-A69) |
 | `ObservableStackHandler` | ported | api.inventory.ObservableItemHandler |
 | `PredicateSlotItemHandler` | replaced by another Athenaeum API | FilteredItemHandler + ItemFilter (menu Slot part: A8 GUI library) |
 

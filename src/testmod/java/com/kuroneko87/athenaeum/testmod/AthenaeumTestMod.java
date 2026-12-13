@@ -81,6 +81,10 @@ public final class AthenaeumTestMod {
       REG.blockWithItem("tool_test_block", () -> new com.kuroneko87.athenaeum.testmod.interaction.InteractionTestBlock(BlockBehaviour.Properties.of(), com.kuroneko87.athenaeum.testmod.interaction.ToolTestBlockEntity::new), new Item.Properties());
   public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.kuroneko87.athenaeum.testmod.interaction.ToolTestBlockEntity>> TOOL_TEST_BLOCK_ENTITY =
       REG.blockEntity("tool_test_block", com.kuroneko87.athenaeum.testmod.interaction.ToolTestBlockEntity::new, TOOL_TEST_BLOCK);
+  public static final RegistryObject<Block> FLUID_TEST_BLOCK =
+      REG.blockWithItem("fluid_test_block", () -> new com.kuroneko87.athenaeum.testmod.interaction.InteractionTestBlock(BlockBehaviour.Properties.of(), com.kuroneko87.athenaeum.testmod.inventory.FluidTestBlockEntity::new), new Item.Properties());
+  public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.kuroneko87.athenaeum.testmod.inventory.FluidTestBlockEntity>> FLUID_TEST_BLOCK_ENTITY =
+      REG.blockEntity("fluid_test_block", com.kuroneko87.athenaeum.testmod.inventory.FluidTestBlockEntity::new, FLUID_TEST_BLOCK);
   public static final RegistryObject<Block> DISPLAY_SHELF =
       REG.blockWithItem("display_shelf", () -> new com.kuroneko87.athenaeum.testmod.interaction.InteractionTestBlock(BlockBehaviour.Properties.of().noOcclusion(), com.kuroneko87.athenaeum.testmod.interaction.DisplayShelfBlockEntity::new), new Item.Properties());
   public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.kuroneko87.athenaeum.testmod.interaction.DisplayShelfBlockEntity>> DISPLAY_SHELF_BLOCK_ENTITY =

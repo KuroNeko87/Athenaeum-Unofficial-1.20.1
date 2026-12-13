@@ -9,7 +9,6 @@ import com.kuroneko87.athenaeum.api.interaction.ItemSlotInteraction;
 import com.kuroneko87.athenaeum.internal.client.render.ItemSlotRenderer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.jetbrains.annotations.ApiStatus;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,10 +29,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * {@link ItemSlotInteraction} → the item renderer. A specialised interaction may reuse an existing renderer by
  * registering it for its own class ({@code register(MyInteraction.class, ZoneRenderers.resolve(Other.class))}) or
  * register its own. Register from client setup, before the first frame.
- * <p><b>Experimental</b> (D-A56): no downstream consumer uses this yet; it may change in a minor release once its first
- * consumer shapes it.
+ * <p>Stable since 1.20.1-1.2.0 (D-A71), including {@link #ghost}.
  */
-@ApiStatus.Experimental
 public final class ZoneRenderers {
 
   private static final Logger LOGGER = LoggerFactory.getLogger("Athenaeum/render");

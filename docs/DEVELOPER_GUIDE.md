@@ -15,7 +15,7 @@ Contents: [1 Setup](#1-setup) · [2 Modules](#2-modules) · [3 Registration](#3-
 `gradlew publishToMavenLocal` in a checkout of Athenaeum), then:
 ```groovy
 dependencies {
-    implementation fg.deobf("com.kuroneko87:athenaeum:1.20.1-1.0.0")
+    implementation fg.deobf("com.kuroneko87:athenaeum:1.20.1-1.2.0")
 }
 ```
 **mods.toml**:
@@ -23,14 +23,16 @@ dependencies {
 [[dependencies.yourmod]]
     modId="athenaeum"
     mandatory=true
-    versionRange="[1.20.1-1.0.0,1.20.1-2.0.0)"
+    versionRange="[1.20.1-1.2.0,1.20.1-2.0.0)"
     ordering="AFTER"
     side="BOTH"
 ```
+Start the range at the release whose API you use (the examples here use 1.2.0 API, such as `FluidContainerInteraction`);
+a lower bound that is too old lets the game load your mod with an Athenaeum that lacks those classes.
 Athenaeum must be installed on both client and server. Versioning, API tiers and what may change between releases:
 [COMPATIBILITY.md](COMPATIBILITY.md). Use only `com.kuroneko87.athenaeum.api..` and `..integration..`; never
-`..internal..`. Types marked `@ApiStatus.Experimental` (fluid support, large stacks, custom zone renderers, sync
-diagnostics) may change in a minor release.
+`..internal..`. Types marked `@ApiStatus.Experimental` (at 1.2.0: `LargeStacks` and `BlockEntitySync`) may change in a
+minor release.
 
 ## 2. Modules
 Modules are named feature toggles with a config file; content checks them where it acts (recipes, loot, behaviour).
@@ -120,6 +122,52 @@ tells you which changed). Inventories: `FilteredItemHandler` + `ItemFilter`, `Co
 (drops, emptiness). Capability access: `ItemAccess.full / insertOnly / extractOnly / readOnly`, per side or relative
 to the block's facing (`RelativeSide`).
 
+**Fluids** (stable since 1.2.0). `ObservableFluidTank` is the device's own tank. Its `fill` and `drain` are the
+*outside* path, used by pipes (through `FluidAccess`, which may add face rules) and by player containers
+(`FluidContainerInteraction`); `outsideFillIf` / `outsideDrainIf` add rules that apply to both. `internal()` is the
+device's own path (recipes, evaporation, emptying into the world): capacity and the validator still hold, the outside
+rules do not, and it can never be exposed as a capability. Two kinds of listener: `addListener` observes every real
+content change (save, sync, light, rendering), including loads and client updates; `addMutationListener` receives each
+executed fill, drain or `setFluid` once, after the change, and never a load or a client update, so gameplay reactions
+(a hot fluid breaking the block, a splash) cannot fire when a world loads. `FluidAccess.inTag` builds a rule from a
+fluid tag that follows datapack reloads.
+
+<!-- example: BasinBlockEntity.java#fluid-tank -->
+```java
+private final ObservableFluidTank tank = new ObservableFluidTank(2000, FluidAccess.inTag(FluidTags.WATER));
+private boolean covered;
+private final InteractionLayout<BasinBlockEntity> layout;
+
+@SuppressWarnings("this-escape") // listeners, synced entries and capabilities are declared in the constructor
+public BasinBlockEntity(BlockPos pos, BlockState state) {
+
+  super(ExampleShelves.BASIN_BLOCK_ENTITY.get(), pos, state);
+  // outside rules: pipes and buckets alike; the basin's own transfers use tank.internal() and ignore them
+  this.tank.outsideFillIf(fluid -> !this.covered).outsideDrainIf(fluid -> !this.covered);
+  // gameplay reaction: only real transfers, never a world load or a client update
+  this.tank.addMutationListener((tank, mutation) -> {
+    if (mutation.kind() == ObservableFluidTank.Kind.FILL && !mutation.internal() && this.level != null) {
+      this.level.playSound(null, this.worldPosition, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.5f, 1.0f);
+    }
+  });
+  this.data.add("tank", new SyncedFluidTank(this.tank)); // saved and synced; loading is not a mutation
+  this.exposeCapabilities(CapabilityLayout.builder()
+      .fluids(Direction.UP, FluidAccess.fillOnly(this.tank)) // a face rule adds to the tank's outside rules
+      .build());
+  // buckets and other fluid containers, through the tank's outside rules
+  this.layout = InteractionLayout.builder(BasinBlockEntity.class)
+      .add(InteractionZone.<BasinBlockEntity>builder("fluid").pixels(0, 0, 0, 16, 16, 16)
+          .build(new FluidContainerInteraction<>(basin -> basin.tank)))
+      .build();
+}
+
+/** The basin's own use: drains through the internal view, so the cover does not stop it. */
+public void evaporate(int millibuckets) {
+
+  this.tank.internal().drain(millibuckets, IFluidHandler.FluidAction.EXECUTE);
+}
+```
+
 ## 5. Interaction zones
 A block entity that implements `Interactable` describes click zones: boxes on the block that react to right click and
 to sneak + mouse wheel. The server re-traces every click and scroll and decides; the client only sends the request.
@@ -189,8 +237,11 @@ public final class ExampleClient {
 ```
 
 `ProgressParticles` spawns the standard progress particles from client-side state; players can switch item display
-details in `athenaeum-client.toml` (for example `interaction.ghost_style`). Custom zone renderers
-(`ZoneRenderer`, `ZoneRenderers`) are experimental.
+details in `athenaeum-client.toml` (for example `interaction.ghost_style`). Custom zone renderers: implement
+`ZoneRenderer` and register it for your interaction class with `ZoneRenderers.register` (client setup);
+`ZoneRenderers.ghost` draws a custom ghost in the player's chosen style. To draw more than the zones (a fluid surface, a
+lid), write your own `BlockEntityRenderer` that holds an `InteractableRenderer` and calls its `render`; do not subclass
+it and call `super.render`, which fails against the published jar.
 
 ## 7. Recipes
 **Parsing.** `RecipeJson` reads fields with errors that name the recipe, the field and the bad value:

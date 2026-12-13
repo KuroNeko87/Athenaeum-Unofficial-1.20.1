@@ -10,7 +10,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Client rendering for one kind of {@link Interaction} (1.12 {@code IInteractionRenderer}). Called by
@@ -21,10 +20,9 @@ import org.jetbrains.annotations.ApiStatus;
  * @param <I> the interaction type
  *
  * <p><b>Framework callback:</b> the client renderer calls it every frame; implement, do not call.
- * <p><b>Experimental</b> (D-A56): no downstream consumer uses this yet; it may change in a minor release once its first
- * consumer shapes it.
+ * <p>Stable since 1.20.1-1.2.0 (D-A71; six Pyrotech devices implement it). Methods added in a minor release always have
+ * a default that draws nothing, so existing implementations keep compiling.
  */
-@ApiStatus.Experimental
 public interface ZoneRenderer<I extends Interaction<?>> {
 
   /** Draws the zone's contents (1.12 solid pass). Every frame, for every zone with this renderer. */

@@ -9,14 +9,13 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.fluids.FluidStack;
-import org.jetbrains.annotations.ApiStatus;
 
 /**
  * Fluid tank entry (1.16 {@code TileDataFluidTank}). Persists and sends the tank's fluid; the capacity is code-defined.
- * <p><b>Experimental</b> (D-A56): no downstream consumer uses this yet; it may change in a minor release once its first
- * consumer shapes it.
+ * Loading and receiving apply the contents through {@link ObservableFluidTank#loadFluid}: observation listeners see the
+ * change, mutation listeners do not, so neither a world load nor client sync has gameplay side effects. Stable since
+ * 1.20.1-1.2.0 (D-A69).
  */
-@ApiStatus.Experimental
 public final class SyncedFluidTank extends SyncedDataBase {
 
   private final ObservableFluidTank tank;
@@ -87,7 +86,7 @@ public final class SyncedFluidTank extends SyncedDataBase {
     this.applying = true;
 
     try {
-      this.tank.setFluid(stack);
+      this.tank.loadFluid(stack);
     } finally {
       this.applying = false;
     }

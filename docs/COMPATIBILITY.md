@@ -62,6 +62,16 @@ Experimental at 1.0.0 (D-A56), because no consumer uses them yet and their first
 diagnostics (`BlockEntitySync`). Promotion to stable happens in a minor release once a real consumer has used the API,
 with a DECISION_LOG entry. Stable signatures never mention experimental or internal types (checked).
 
+Promoted in 1.2.0 after Pyrotech used them (D-A69, D-A71): the fluid types and `CapabilityLayout` fluid members,
+`LargeItemHandler`, `DynamicItemHandler` (added after 1.1.0), `ZoneRenderer`, `ZoneRenderers` (including `ghost`).
+Added stable in 1.2.0: `FluidContainerInteraction` (D-A70). Still experimental: `LargeStacks` (Athenaeum's own handlers
+use it; its saved format is part of their stable contract) and `BlockEntitySync`.
+
+**Behaviour change in 1.2.0 (formerly experimental API):** `ObservableFluidTank` no longer notifies listeners for a
+`setFluid` with identical contents, and its `drain(FluidStack, ...)` now goes through `drain(int, ...)` so outside
+drain rules apply to both forms; `readFromNBT` and `SyncedFluidTank` load through the new `loadFluid`. Fill and drain
+results, capacity and validator handling are unchanged.
+
 ## 3. Structural obligations (stable API, within a major line)
 | Change | Allowed in minor/patch |
 |---|---|

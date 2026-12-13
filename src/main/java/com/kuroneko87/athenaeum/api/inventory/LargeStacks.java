@@ -26,8 +26,9 @@ import java.util.List;
  * </ul>
  * Every {@code count} stays a plain {@code int}; arithmetic that adds counts must use {@code long} (see
  * {@link LargeItemHandler}).
- * <p><b>Experimental</b> (D-A56): no downstream consumer uses this yet; it may change in a minor release once its first
- * consumer shapes it.
+ * <p><b>Experimental</b> (D-A56, reviewed in D-A71): Athenaeum's own large-count handlers and synced entries use it, and
+ * their saved format ({@code CountLarge}) is stable; this helper class itself has no direct downstream consumer yet and
+ * may change in a minor release. No stable signature exposes it.
  */
 @ApiStatus.Experimental
 public final class LargeStacks {

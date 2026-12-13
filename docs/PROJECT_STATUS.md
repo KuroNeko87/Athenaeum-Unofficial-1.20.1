@@ -13,6 +13,8 @@
 | A5 Recipe infrastructure & integrations | ✅ **complete** (closed 2026-12-05; A5.1–A5.6 accepted; full regression 20261205-214528 no failures; D-A39–D-A48) | audits/A5_AUDIT.md | javac ✅ · ForgeGradle ✅ (KuroNeko87) |
 | A6 API validation, automated tests, dedicated server | ✅ **closed 2026-12-06** (A6.1–A6.6; full regression 20261206-031727 44/45, C-openpac environmental and PASS on rerun 20261206-115506; D-A49–D-A54, D-A52 amended) | audits/A6_AUDIT.md | javac ✅ · ForgeGradle ✅ (KuroNeko87) |
 | A7 Release readiness, Athenaeum 1.0.0 | 🔨 plan approved (D-A55–D-A61); **A7.1–A7.3 complete** (API freeze, release artifacts with rc.1 byte-reproducible, RC validation incl. production client); repository published; A7.4 and A7.5 accepted; **A7 closed (2026-12-06): 1.20.1-1.0.0 built and verified** (run 20261206-211133; audits/A7_AUDIT.md; privacy re-audit clean); **published 2026-12-06** on GitHub (tag `v1.20.1-1.0.0`); CurseForge/Modrinth pending | A7_PLAN.md | javac ✅ · ForgeGradle ✅ |
+| 1.1.0 | ✅ built and verified 2026-12-07 (D-A67; not tagged or published) | DECISION_LOG D-A67 | ForgeGradle ✅ |
+| 1.2.0 | 🔨 **candidate `1.20.1-1.2.0-rc.1` prepared 2026-12-13** (approved P1–P5: fluid API stable with mutation listeners, outside rules and internal view; `FluidContainerInteraction`; `LargeItemHandler`, `DynamicItemHandler`, `ZoneRenderer`, `ZoneRenderers` stable; D-A69–D-A72). Pyrotech migrated (D-89). Implementation verified (run 20261213-014545: 84/84 Athenaeum and 279/279 Pyrotech GameTests, V9 against the candidate jar); next the candidate regression and the final build | DECISION_LOG D-A69–D-A72 | javac ✅ (cloud) · apiCompat ✅ (cloud, both baselines) |
 | A8 candidate: GUI library | deferred (kept on the roadmap) | — | — |
 
 ## Identity & toolchain
@@ -22,7 +24,7 @@
 
 ## What exists
 - **Stable API:** `api.module` (`IModule`, `ModuleSpec`, `ModuleManager`, `ModuleConditions`), `api.registry.RegistryBundle`, `api.integration.IntegrationLoader`, `api.block.PartialBlocks`.
-- **Experimental API:** `api.recipe` (post-processing hook, atomic per processor).
+- **Experimental API (1.2.0):** `LargeStacks`, `BlockEntitySync`. (`api.recipe` is stable since D-A14.)
 - **Data conditions:** `athenaeum:module_enabled` for recipes and loot.
 - **Test mod:** 14 GameTests (10 A1 + 4 lifecycle), a client/JEI lifecycle driver, and lifecycle fixtures.
 - **Tools:**

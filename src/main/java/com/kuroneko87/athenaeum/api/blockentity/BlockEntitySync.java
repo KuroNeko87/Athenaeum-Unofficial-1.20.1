@@ -21,8 +21,8 @@ import org.jetbrains.annotations.ApiStatus;
  * tracking its chunk. A level's registry is dropped when the level unloads and everything is dropped when the server
  * stops, so nothing outlives its block entity (upstream issue #8: the 1.12 service leaked removed tiles).
  * <p>Threading: server main thread; calls from other threads are re-scheduled onto it.
- * <p><b>Experimental</b> (D-A56): no downstream consumer uses this yet; it may change in a minor release once its first
- * consumer shapes it.
+ * <p><b>Experimental</b> (D-A56, reviewed in D-A71): no downstream consumer uses this yet; it may change in a minor
+ * release once its first consumer shapes it.
  */
 @ApiStatus.Experimental
 public final class BlockEntitySync {

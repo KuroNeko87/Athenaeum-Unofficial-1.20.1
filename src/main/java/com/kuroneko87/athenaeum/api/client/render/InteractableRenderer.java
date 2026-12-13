@@ -52,6 +52,12 @@ import java.util.Map;
  * </ul>
  * Reads only synced client state; sends nothing. No allocation on the per-frame path except the targeted block's trace.
  *
+ * <p><b>Drawing more than the zones</b> (a fluid surface, a lid): compose, do not subclass. Write your own
+ * {@code BlockEntityRenderer}, hold an {@code InteractableRenderer} created with the same context and call its
+ * {@code render} from yours. A subclass that overrides {@code render} and calls {@code super.render} compiles in a
+ * development workspace but fails in another mod's build against the published (reobfuscated) jar, because the Minecraft
+ * method's name differs there.
+ *
  * @param <T> the block entity type
  */
 public class InteractableRenderer<T extends BlockEntity & Interactable> implements BlockEntityRenderer<T> {

@@ -1,16 +1,39 @@
 # Changelog (Athenaeum 1.20.1)
 
-## [Unreleased]
+## [Unreleased] – 1.20.1-1.2.0 (candidate `1.20.1-1.2.0-rc.1`, not yet verified)
+Minor release: additions and promotions, binary compatible with 1.0.0 and 1.1.0 (`apiCompatCheck` against both
+baselines: 0 breaking changes). Mods built against 1.0.0 or 1.1.0 run unchanged. Consumer: Pyrotech M3.
 
 ### Added
-- `api.inventory.DynamicItemHandler` (**experimental**): an observable item handler that adds slots when one past its end
-  is written, for outputs whose number of distinct stacks is not known in advance (1.12 `DynamicStackHandler` and
+- `api.inventory.DynamicItemHandler`: an observable item handler that adds slots when one past its end is written, for
+  outputs whose number of distinct stacks is not known in advance (1.12 `DynamicStackHandler` and
   `LargeDynamicStackHandler`). `insert(ItemStack, simulate)` places a stack across the slots; the size and exact counts
-  are saved. First consumer: Pyrotech's pit kiln (D-A68). GameTests `dynamic*`.
+  are saved (D-A68). GameTests `dynamic*`.
+- `ObservableFluidTank` (D-A69): `addMutationListener` (gameplay notifications: each executed fill, drain or
+  `setFluid` once, after the change, with the amount moved and whether it was internal; never for loads or client sync;
+  reentrant changes are queued), `outsideFillIf` / `outsideDrainIf` (rules for outside access, which may read live
+  state), `internal()` (the device's own access: capacity, validator and conservation kept, outside rules ignored; refused
+  by `FluidAccess`), `isInternalView`, `loadFluid` (apply loaded or received contents without a mutation).
+- `FluidAccess.fillIf(TagKey)`, `drainIf(TagKey)` and `inTag(TagKey)`: per-fluid rules from fluid tags, evaluated on
+  every call so datapack reloads apply (D-A69).
+- `api.interaction.FluidContainerInteraction` (D-A70): a zone action that empties a held fluid container into a
+  device's fluid handler or fills it from it (vanilla buckets, modded buckets, Forge fluid containers; conservation,
+  remainders, creative). Consumers add eligibility with `onlyIf` and react through the tank's listeners. GameTests
+  `fluid*`.
 
 ### Changed
+- **Promoted to stable (D-A69, D-A71):** `ObservableFluidTank`, `SyncedFluidTank`, `FluidAccess`, the `CapabilityLayout`
+  fluid members, `LargeItemHandler` (+ `Limit`), `DynamicItemHandler`, `ZoneRenderer`, `ZoneRenderers` (including
+  `ghost`). `LargeStacks` and `BlockEntitySync` stay experimental; no stable signature exposes them.
+- `ObservableFluidTank` (formerly experimental): listeners are no longer told about a `setFluid` with identical
+  contents; `drain(FluidStack, ...)` goes through `drain(int, ...)`, so outside drain rules cover both forms;
+  `readFromNBT` and `SyncedFluidTank` load through `loadFluid`. Fill and drain results are unchanged.
 - `SyncedItemHandler` saves, loads and syncs the grown slots of a `DynamicItemHandler`; indices from 4096 up are ignored.
   Fixed handlers and the wire format are unchanged.
+
+### Documentation
+- API contracts, developer guide (fluids, custom zone renderers by composition, dependency range from the release whose
+  API is used), compatibility, migration table and roadmap updated; the example mod gains a water basin.
 
 ## [1.20.1-1.1.0] – 2026-12-07 (built and verified; not tagged or published)
 Validated as release candidate `1.20.1-1.1.0-rc.1` (release regression 20261207-103913, production client check rows

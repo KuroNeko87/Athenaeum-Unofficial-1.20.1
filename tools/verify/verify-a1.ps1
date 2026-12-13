@@ -218,6 +218,27 @@ function Add-RegistryWarnings([string]$Id, [string[]]$Logs) {
   Add-Result $Id 'Forge registry ID warnings per run (first run on an older world may warn; the repeat run on the same world should show 0)' 'INFO' ($counts -join '; ')
 }
 
+# Wraps the cmdlet for the whole script: a -Path that does not exist (a JVM that crashed before writing its log) reads as
+# "no match" instead of aborting the run under ErrorActionPreference=Stop (run 20261213-011920, V6 after an AKI-25 crash).
+function Select-String {
+  [CmdletBinding()]
+  param([Parameter(ValueFromPipeline = $true)] $InputObject,
+        [Parameter(Position = 0)] [string[]] $Pattern,
+        [string[]] $Path, [switch] $Quiet, [switch] $SimpleMatch, [switch] $CaseSensitive)
+  begin { $items = New-Object System.Collections.Generic.List[object] }
+  process { if ($PSBoundParameters.ContainsKey('InputObject')) { $items.Add($InputObject) } }
+  end {
+    $opts = @{ Pattern = $Pattern; Quiet = $Quiet; SimpleMatch = $SimpleMatch; CaseSensitive = $CaseSensitive }
+    if ($Path) {
+      $existing = @($Path | Where-Object { $_ -and (Test-Path $_) })
+      if ($existing.Count -eq 0) { if ($Quiet) { return $false } else { return } }
+      return (Microsoft.PowerShell.Utility\Select-String @opts -Path $existing)
+    }
+    if ($items.Count -eq 0) { return }
+    return ($items | Microsoft.PowerShell.Utility\Select-String @opts)
+  }
+}
+
 function Get-GameTestResult([string]$GameLog) {
   if (-not (Test-Path $GameLog)) { return $null }
   $pass = Select-String -Path $GameLog -Pattern 'All (\d+) required tests passed' | Select-Object -Last 1
@@ -235,7 +256,7 @@ if ($Steps -contains 'build') {
   $buildLog = Join-Path $Out 'athenaeum-build.log'
   # A7.4/A7.6: the example mod compiles and the guide's snippets equal their source regions
   $gates = @('verifyReleaseJar: OK', 'verifyReleaseArtifacts: OK', 'apiDocCheck: OK', 'licenseHeaderCheck: OK', '[apicompat] OK',
-    '> Task :compileExamplesJava', 'exampleSnippetCheck: DEVELOPER_GUIDE.md: 16 snippets')
+    '> Task :compileExamplesJava', 'exampleSnippetCheck: DEVELOPER_GUIDE.md: 17 snippets')
   $missingGates = @($gates | Where-Object { -not (Select-String -Path $buildLog -SimpleMatch -Pattern $_ -Quiet) })
   $ok = ($rc -eq 0) -and $missingGates.Count -eq 0
   $compatLine = Select-String -Path $buildLog -SimpleMatch -Pattern '[apicompat] ' | Select-Object -Last 1
