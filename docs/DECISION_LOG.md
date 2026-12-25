@@ -657,3 +657,7 @@ bytecode and javadoc resources).
   plan entries), classified as attribution wording defects (documentation) and reworded. The device audit
   (`audit-public.ps1`, which also checks private terms and every commit) remains the gate before a push; earlier commits
   of those Pyrotech lines stay in its history unless the maintainer chooses to rewrite it.
+- **Published 2026-12-25 by the maintainer:** tag `v1.20.1-1.2.0` on 7a9ece8; GitHub release "Athenaeum Unofficial
+  1.20.1-1.2.0" marked Latest, with the four release files, SHA256SUMS and SHA512SUMS (8 assets including GitHub's two
+  source archives) and the release-notes text. 1.1.0 stays unpublished (superseded). M3 of Pyrotech closes on the
+  survival playthrough report.

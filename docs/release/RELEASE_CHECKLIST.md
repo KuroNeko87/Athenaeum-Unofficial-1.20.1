@@ -18,8 +18,8 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is tagged, pus
 - [x] `verify-a1.ps1 -Steps build,clean-server,final -AcceptEula -CandidateDir verification\20261213-021610\release-2`: run 20261225-121117 (F-version, F-diff version-only, F-pyrotech; CS-optional environmental on the fresh machine) + `clean-server` rerun 20261225-123210 (all PASS, same checksums).
 - [x] `build/release` archived with SHA256SUMS and SHA512SUMS: `verification\20261225-121117\release-final`; RELEASING.md §5.
 - [x] Release notes: docs/release/RELEASE_NOTES_1.2.0.md.
-- [ ] Read-only privacy audit of both repositories (`git-backups\audit-public.ps1`) after the last commit, before any push: 0 findings.
-- [ ] **KuroNeko87**: push Athenaeum `main`; annotated tag `v1.20.1-1.2.0` on the release commit; GitHub release with the four files, both checksum files and the release-notes text.
+- [ ] Read-only privacy audit of both repositories (`git-backups\audit-public.ps1`) after the last commit, before any push: result not recorded here (run by the maintainer before publishing).
+- [x] **KuroNeko87**: push Athenaeum `main`; tag `v1.20.1-1.2.0` on 7a9ece8; GitHub release with the four files, both checksum files and the release-notes text, marked Latest. Published 2026-12-25: https://github.com/KuroNeko87/Athenaeum-Unofficial-1.20.1/releases/tag/v1.20.1-1.2.0
 - [ ] **KuroNeko87** (optional): CurseForge / Modrinth upload of the main jar only; Maven copy of `build/repo`.
 - [ ] 1.1.0 is not published separately (superseded by 1.2.0, which carries its additions); its tag stays unused unless the maintainer decides otherwise.
 

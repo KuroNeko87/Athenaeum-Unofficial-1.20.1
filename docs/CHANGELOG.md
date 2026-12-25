@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [1.20.1-1.2.0] – 2026-12-25 (built and verified; not yet tagged or published)
+## [1.20.1-1.2.0] – 2026-12-25 (published on GitHub, tag `v1.20.1-1.2.0`)
 Minor release: additions and promotions, binary compatible with 1.0.0 and 1.1.0 (`apiCompatCheck` against both
 baselines: 0 breaking changes). Mods built against 1.0.0 or 1.1.0 run unchanged. Consumer: Pyrotech M3.
 
