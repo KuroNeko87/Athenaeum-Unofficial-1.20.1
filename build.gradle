@@ -1,7 +1,7 @@
 // Athenaeum Unofficial (Minecraft 1.20.1 Forge) - KuroNeko87
 //
 // This script must work in two modes (docs/GRADLE_STRATEGY.md):
-//   1. standalone:  C:\Modding\Minecraft\Athenaeum> gradlew build
+//   1. standalone:  <workspace>\Athenaeum> gradlew build
 //   2. as subproject ':athenaeum' of ../Pyrotech (flat multi-project). The plugin version therefore lives
 //      in settings.gradle -> pluginManagement, and all properties are read from THIS folder's
 //      gradle.properties explicitly (never from the including root project).

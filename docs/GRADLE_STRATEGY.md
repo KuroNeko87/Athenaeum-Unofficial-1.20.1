@@ -3,7 +3,7 @@
 Status: **Option B approved (D-A03) and implemented.** the maintainer's first run (2026-12-04) built Athenaeum standalone and ran Pyrotech with the sibling project. It exposed the classpath defect F9, which is now fixed. The full spike is automated by `tools/verify/verify-a1.ps1` (A1_AUDIT_ADDENDUM_1 §5).
 
 ## 1. Requirements (brief §1)
-- `C:\Modding\Minecraft\Athenaeum` and `C:\Modding\Minecraft\Pyrotech` build, version and release **independently** (each has its own `gradlew`, settings and release task).
+- `C:\Dev\Modding\Minecraft\Athenaeum` and `C:\Dev\Modding\Minecraft\Pyrotech` (sibling folders; moved from `C:\Modding\Minecraft` on 2026-12-25) build, version and release **independently** (each has its own `gradlew`, settings and release task).
 - Same Minecraft, Forge, Java and mappings in both.
 - During development, Pyrotech sees Athenaeum source changes **without copying jars**, and `runClient` / `runServer` / `runGameTestServer` load both mods.
 - Athenaeum never depends on Pyrotech.

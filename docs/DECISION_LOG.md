@@ -615,3 +615,36 @@ bytecode and javadoc resources).
   Athenaeum GameTests (the seven `fluid*` included), V2R, V5, V6 279/279 Pyrotech GameTests (the migrated devices'
   existing tests: equivalence), V6R, V13, V14 (Pyrotech uses no Athenaeum internal package), V9 (Pyrotech against the
   published candidate jar), V0-jdk. The implementation is verified; next is the candidate regression (step 2 above).
+- **Candidate regression run 20261213-021610** (`build, release, gametest, server, client, maven, pyrotech, rc,
+  clean-server`): **no failures** (34 checks). R-release byte-identical twice; V2 84/84 and V2R; V3, V3A, V4; V5–V9,
+  V13, V14; RC-pyrotech 279/279 against the reobfuscated candidate jar with restart; P-*-rc (4 scripting scenarios),
+  J-textures-rc, J-*-rc (4 JEI scenarios), P-ladder-rc; CS-install, CS-athenaeum, CS-pyrotech, CS-optional (clean
+  production servers); V0-jdk. Reference for the final comparison: `verification\20261213-021610\release-2`. Pending
+  for the candidate: the production client check (docs/release/PRODUCTION_CLIENT_CHECK.md).
+- **Workspace move (2026-12-25):** the repositories now live in `C:\Dev\Modding\Minecraft` (Athenaeum, Pyrotech and the
+  JDKs as siblings). Scripts already found each other by relative path; the verify script's default JDK was the one
+  absolute path and now resolves to `jdk-17-dev` (fallback `jdk`) next to the repositories. Historical records keep the
+  old paths. Classified: maintenance, no effect on artifacts.
+- **Production client check waived by the maintainer (2026-12-25)** for 1.2.0: nothing changed since the candidate
+  regression, and 1.2.0's changes are server-side (fluid API, fluid-container zone) or annotation-only on the client,
+  already exercised in the reobfuscated jar by RC-pyrotech (279/279) and the clean production servers. Recorded as
+  waived, not as passed. (`prepare-prism-instance.ps1` gained `-JeiJarPath` and reuses the previous instance's JEI jar
+  when the Gradle cache lacks it, as on a fresh machine.)
+- **Final build prepared (2026-12-25):** `mod_version=1.20.1-1.2.0`; Pyrotech `athenaeum_version=1.20.1-1.2.0`, range
+  `[1.20.1-1.2.0,1.20.1-2.0.0)`; CHANGELOG section dated. Baseline `api/athenaeum-1.2.0.api` (103 stable types, 681
+  members) written with the same tool `gradlew apiBaseline` runs (`ApiCompat write`, cloud classes of the same sources);
+  every 1.1.0 line is kept. The device's V1 checks the built classes against it (expected: breaking 0, additions 0, so
+  the file matches the device build exactly). Final run: `-Steps build,clean-server,final -CandidateDir
+  verification\20261213-021610\release-2` (F-version, F-diff version-only, F-pyrotech, CS-* on the final jars).
+- **Final run 20261225-121117** (`build, clean-server, final`, first run on the new machine): V1 (3 baselines, breaking 0,
+  additions 0: the committed 1.2.0 baseline matches the device build), V1X, CS-install, CS-athenaeum, CS-pyrotech,
+  F-version, F-diff (500 identical entries, 151 version-only, 0 other), F-pyrotech, V0-jdk passed. Final SHA-256: jar
+  `ff7a4b6c9a67dec3c7f90b66f7ce1ededaa8dd39c83b915b40bcf24fe7078a0c`, sources
+  `28d46bf8887999df5823976d787988936070ed9857cb8ff57bb054ef0f3e2b45` (identical to rc.1), javadoc
+  `8b6ea6a0c83b4fe35a3156627b145f951c6efaf886b387975abc6dfc481de764`, POM
+  `9de435d17269f053f7e69f77bf7fee3ccdf5683dd8ff9893ba0f10c0b5517d9f`. **CS-optional failed: environmental (fresh
+  machine)** — the clean server takes the optional mods from the Gradle cache, which held 1 of 7 (KubeJS, Rhino,
+  Architectury, GameStages, Bookshelf and JEI had never been downloaded here). Fixed in the script: when jars are
+  missing, clean-server resolves Pyrotech's runtime classpath with every optional mod first (no game starts);
+  `Find-CachedJar` honours `GRADLE_USER_HOME`. Rerun: `clean-server` (reproducible artifacts; CS-install prints the
+  same checksums).

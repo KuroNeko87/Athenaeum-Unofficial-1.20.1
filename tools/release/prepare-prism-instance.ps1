@@ -9,12 +9,16 @@
 
   Usage (from the Athenaeum folder; close Prism Launcher first, or use its "Folders > Instances" refresh):
     powershell -ExecutionPolicy Bypass -File tools\release\prepare-prism-instance.ps1 [-PrismDir <Prism data folder>] [-Force]
+      [-JeiJarPath <path to jei-1.20.1-forge-15.20.0.130.jar>]
+  JEI comes from -JeiJarPath, else the Gradle cache (GRADLE_USER_HOME or ~\.gradle), else the mods folder of the instance
+  being recreated (a previous check put the same jar there).
 #>
 param(
   [string] $PrismDir = (Join-Path $env:APPDATA 'PrismLauncher'),
   [string] $InstanceName = 'Athenaeum RC check',
   [string] $PyrotechDir = (Join-Path $PSScriptRoot '..\..\..\Pyrotech'),
   [string] $JavaHome = $env:JAVA_HOME,
+  [string] $JeiJarPath,
   [switch] $Force
 )
 $ErrorActionPreference = 'Stop'
@@ -26,19 +30,37 @@ if (-not (Test-Path $athJar)) { throw "missing ${athJar}: run the verify step cl
 $pyroJar = Get-ChildItem (Join-Path $PyrotechDir 'build\libs') -Filter 'pyrotech-*.jar' -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -notmatch '-(sources|javadoc)\.jar$' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $pyroJar) { throw "no Pyrotech jar in $PyrotechDir\build\libs: run the verify step clean-server first" }
-$jeiRoot = Join-Path $env:USERPROFILE '.gradle\caches\modules-2\files-2.1\mezz.jei\jei-1.20.1-forge\15.20.0.130'
-$jeiJar = Get-ChildItem $jeiRoot -Recurse -Filter 'jei-1.20.1-forge-15.20.0.130.jar' -ErrorAction SilentlyContinue | Select-Object -First 1
-if (-not $jeiJar) { throw "JEI 15.20.0.130 not found in the Gradle cache ($jeiRoot): run the verify step pyrotech-jei once" }
 if (-not (Test-Path (Join-Path $PrismDir 'instances'))) { throw "no Prism Launcher data folder at $PrismDir (pass -PrismDir)" }
-
 $inst = Join-Path $PrismDir "instances\$InstanceName"
+$jeiName = 'jei-1.20.1-forge-15.20.0.130.jar'
+$jeiFile = $null
+if ($JeiJarPath) {
+  if (-not (Test-Path $JeiJarPath)) { throw "-JeiJarPath $JeiJarPath not found" }
+  $jeiFile = Get-Item $JeiJarPath
+} else {
+  $gradleHome = if ($env:GRADLE_USER_HOME) { $env:GRADLE_USER_HOME } else { Join-Path $env:USERPROFILE '.gradle' }
+  $jeiRoot = Join-Path $gradleHome 'caches\modules-2\files-2.1\mezz.jei\jei-1.20.1-forge\15.20.0.130'
+  $jeiFile = Get-ChildItem $jeiRoot -Recurse -Filter $jeiName -ErrorAction SilentlyContinue | Select-Object -First 1
+  $previous = Join-Path $inst "minecraft\mods\$jeiName"
+  if (-not $jeiFile -and (Test-Path $previous)) {
+    # keep the previous check's copy before the instance is recreated
+    $keepDir = Join-Path $env:TEMP 'athenaeum-rc-check'
+    New-Item -ItemType Directory -Force -Path $keepDir | Out-Null
+    $keep = Join-Path $keepDir $jeiName
+    Copy-Item $previous $keep -Force
+    $jeiFile = Get-Item $keep
+    Write-Host "JEI taken from the previous '$InstanceName' instance" -ForegroundColor Yellow
+  }
+}
+if (-not $jeiFile) { throw "JEI 15.20.0.130 not found (Gradle cache $jeiRoot, previous instance): pass -JeiJarPath <path to $jeiName>" }
+
 if (Test-Path $inst) {
   if (-not $Force) { throw "instance '$InstanceName' exists; pass -Force to recreate it" }
   Remove-Item -Recurse -Force $inst
 }
 $mods = Join-Path $inst 'minecraft\mods'
 New-Item -ItemType Directory -Force -Path $mods | Out-Null
-foreach ($j in @((Get-Item $athJar), $pyroJar, $jeiJar)) { Copy-Item $j.FullName $mods }
+foreach ($j in @((Get-Item $athJar), $pyroJar, $jeiFile)) { Copy-Item $j.FullName $mods }
 
 $cfg = @('[General]', 'ConfigVersion=1.2', 'InstanceType=OneSix', "name=$InstanceName", 'iconKey=default',
   'notes=Athenaeum release-candidate production client check (docs/release/PRODUCTION_CLIENT_CHECK.md)')

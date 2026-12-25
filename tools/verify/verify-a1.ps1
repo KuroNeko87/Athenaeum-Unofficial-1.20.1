@@ -8,7 +8,7 @@
   Nothing is marked passed unless its
   evidence (exit code + log marker) was seen.
 
-  Usage, from C:\Modding\Minecraft\Athenaeum:
+  Usage, from the Athenaeum folder (for example C:\Dev\Modding\Minecraft\Athenaeum):
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1                # everything (~45-90 min)
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1 -Steps build,gametest
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-a1.ps1 -Steps lifecycle -Scenarios kubejs
@@ -48,8 +48,8 @@ param(
   # A7.6 step `final`: the build\release folder of the validated release candidate (e.g. <run>\release-2)
   [string] $CandidateDir = '',
   # JDK 17 used for every Gradle call (A7.2): the machine-specific org.gradle.java.home left the committed gradle.properties.
-  # Default (D-A63): the maintained development JDK C:\Modding\Minecraft\jdk-17-dev; falls back to the release JDK of
-  # 1.0.0 (C:\Modding\Minecraft\jdk, 17.0.5) with a warning. Reproducing 1.0.0: -JavaHome C:\Modding\Minecraft\jdk.
+  # Default (D-A63): the maintained development JDK jdk-17-dev next to the repositories; falls back to the release JDK of
+  # 1.0.0 (jdk next to the repositories, 17.0.5) with a warning. Reproducing 1.0.0: -JavaHome <workspace>\jdk.
   [string] $JavaHome = '',
   [int] $StartupTimeoutSec = 600
 )
@@ -64,10 +64,13 @@ $unknown = @($Steps | Where-Object { $Known -notcontains $_ })
 if ($unknown.Count -gt 0) { Write-Host "Unknown step(s): $($unknown -join ', '). Known: $($Known -join ', ')" -ForegroundColor Red; exit 2 }
 $Ath = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 if (-not $JavaHome) {
-  $JavaHome = 'C:\Modding\Minecraft\jdk-17-dev'
+  # The JDKs sit next to the repositories (<workspace>\jdk-17-dev, <workspace>\jdk), wherever the workspace lives
+  $workspace = Split-Path $Ath -Parent
+  $JavaHome = Join-Path $workspace 'jdk-17-dev'
   if (-not (Test-Path (Join-Path $JavaHome 'bin\java.exe'))) {
-    Write-Host "Development JDK $JavaHome not found: using the 1.0.0 release JDK C:\Modding\Minecraft\jdk (D-A63)" -ForegroundColor Yellow
-    $JavaHome = 'C:\Modding\Minecraft\jdk'
+    $releaseJdk = Join-Path $workspace 'jdk'
+    Write-Host "Development JDK $JavaHome not found: using the 1.0.0 release JDK $releaseJdk (D-A63)" -ForegroundColor Yellow
+    $JavaHome = $releaseJdk
   }
 }
 if ($JavaHome -and (Test-Path (Join-Path $JavaHome 'bin\java.exe'))) {
@@ -872,7 +875,8 @@ if ($Steps -contains 'rc') {
 # integrations (CraftTweaker, KubeJS + Rhino + Architectury, GameStages + Bookshelf, JEI) as their published jars from
 # the Gradle cache. The server starts, reaches Done, runs the queued `stop`, and its log is checked (A7_PLAN R3.3).
 function Find-CachedJar([string]$Group, [string]$Artifact, [string]$Version) {
-  $root = Join-Path $env:USERPROFILE ".gradle\caches\modules-2\files-2.1\$Group\$Artifact\$Version"
+  $gradleHome = if ($env:GRADLE_USER_HOME) { $env:GRADLE_USER_HOME } else { Join-Path $env:USERPROFILE '.gradle' }
+  $root = Join-Path $gradleHome "caches\modules-2\files-2.1\$Group\$Artifact\$Version"
   if (-not (Test-Path $root)) { return $null }
   Get-ChildItem $root -Recurse -Filter '*.jar' | Where-Object { $_.Name -notmatch '-(sources|javadoc|api)\.jar$' } | Select-Object -First 1
 }
@@ -918,6 +922,13 @@ if ($Steps -contains 'clean-server') {
         @('maven.modrinth', 'game-stages', 'El97XbC9'), @('maven.modrinth', 'bookshelf-lib', 'tNwsir0K'),
         @('mezz.jei', 'jei-1.20.1-forge', '15.20.0.130'))
       $optJars = @($optional | ForEach-Object { Find-CachedJar $_[0] $_[1] $_[2] } | Where-Object { $_ })
+      if ($optJars.Count -lt $optional.Count -and $Pyro) {
+        # A fresh machine has none of them cached (run 20261225-121117: 1/7): let Gradle download them by resolving
+        # Pyrotech's runtime classpath with every optional mod, as V7A runs it (no game starts).
+        $null = Invoke-Gradle $Pyro 'clean-server-optional-resolve.log' @('-Ppyrotech.lifecycle=both', '-Ppyrotech.gamestages=true',
+          '-Ppyrotech.jei=true', 'dependencies', '--configuration', 'runtimeClasspath')
+        $optJars = @($optional | ForEach-Object { Find-CachedJar $_[0] $_[1] $_[2] } | Where-Object { $_ })
+      }
       $sets = [ordered]@{
         'athenaeum' = @(Get-Item $athJar)
         'pyrotech'  = @((Get-Item $athJar), $pyroJar)

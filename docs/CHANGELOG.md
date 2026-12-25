@@ -1,6 +1,8 @@
 # Changelog (Athenaeum 1.20.1)
 
-## [Unreleased] – 1.20.1-1.2.0 (candidate `1.20.1-1.2.0-rc.1`, not yet verified)
+## [Unreleased]
+
+## [1.20.1-1.2.0] – 2026-12-25 (final build; not yet tagged or published)
 Minor release: additions and promotions, binary compatible with 1.0.0 and 1.1.0 (`apiCompatCheck` against both
 baselines: 0 breaking changes). Mods built against 1.0.0 or 1.1.0 run unchanged. Consumer: Pyrotech M3.
 
