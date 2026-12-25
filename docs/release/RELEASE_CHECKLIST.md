@@ -1,5 +1,30 @@
 # Release checklists: Athenaeum Unofficial
 
+## 1.20.1-1.2.0 (prepared 2026-12-13 to 2026-12-25, D-A69–D-A72)
+Items marked **KuroNeko87** are the maintainer's actions; nothing is tagged, pushed or published automatically.
+
+### Candidate 1.20.1-1.2.0-rc.1
+- [x] Implementation verified: run 20261213-014545 (84/84 Athenaeum, 279/279 Pyrotech GameTests, V9 against the candidate jar).
+- [x] API: 0 breaking changes against `api/athenaeum-1.0.0.api` and `api/athenaeum-1.1.0.api` (both kept).
+- [x] Pyrotech `athenaeum_version=1.20.1-1.2.0-rc.1`, range `[1.20.1-1.2.0-rc.1,1.20.1-2.0.0)`.
+- [x] Release regression `verify-a1.ps1 -Steps build,release,gametest,server,client,maven,pyrotech,rc,clean-server -AcceptEula`: run 20261213-021610, no failures (34 checks).
+- [~] Production client check: **waived by the maintainer** (2026-12-25; server-side and annotation-only changes, covered by RC-pyrotech and the clean servers).
+- [x] `R-release`: byte-identical twice; checksums in RELEASING.md §5.
+
+### Final 1.20.1-1.2.0
+- [x] `mod_version=1.20.1-1.2.0`; CHANGELOG section `[1.20.1-1.2.0]` dated 2026-12-25.
+- [x] `api/athenaeum-1.2.0.api` (1.0.0 and 1.1.0 kept); V1: baselines 3, breaking 0, additions 0.
+- [x] Pyrotech `athenaeum_version=1.20.1-1.2.0`, range `[1.20.1-1.2.0,1.20.1-2.0.0)` (Pyrotech commit 3be6cf0).
+- [x] `verify-a1.ps1 -Steps build,clean-server,final -AcceptEula -CandidateDir verification\20261213-021610\release-2`: run 20261225-121117 (F-version, F-diff version-only, F-pyrotech; CS-optional environmental on the fresh machine) + `clean-server` rerun 20261225-123210 (all PASS, same checksums).
+- [x] `build/release` archived with SHA256SUMS and SHA512SUMS: `verification\20261225-121117\release-final`; RELEASING.md §5.
+- [x] Release notes: docs/release/RELEASE_NOTES_1.2.0.md.
+- [ ] Read-only privacy audit of both repositories (`git-backups\audit-public.ps1`) after the last commit, before any push: 0 findings.
+- [ ] **KuroNeko87**: push Athenaeum `main`; annotated tag `v1.20.1-1.2.0` on the release commit; GitHub release with the four files, both checksum files and the release-notes text.
+- [ ] **KuroNeko87** (optional): CurseForge / Modrinth upload of the main jar only; Maven copy of `build/repo`.
+- [ ] 1.1.0 is not published separately (superseded by 1.2.0, which carries its additions); its tag stays unused unless the maintainer decides otherwise.
+
+---
+
 ## 1.20.1-1.1.0 (prepared 2026-12-07, D-A67)
 Items marked **KuroNeko87** are the maintainer's actions; nothing is tagged, pushed or published automatically.
 

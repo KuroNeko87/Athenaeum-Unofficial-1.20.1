@@ -648,3 +648,12 @@ bytecode and javadoc resources).
   missing, clean-server resolves Pyrotech's runtime classpath with every optional mod first (no game starts);
   `Find-CachedJar` honours `GRADLE_USER_HOME`. Rerun: `clean-server` (reproducible artifacts; CS-install prints the
   same checksums).
+- **clean-server rerun 20261225-123210:** all PASS (CS-optional 7/7 optional mods, no errors from our mods), same four
+  checksums as run 20261225-121117. **1.20.1-1.2.0 is built and verified.** Release notes:
+  docs/release/RELEASE_NOTES_1.2.0.md (also carry 1.1.0's additions, never published). Publication steps:
+  docs/release/RELEASE_CHECKLIST.md; nothing is tagged, pushed or published without the maintainer.
+- **Pre-publication privacy scan (cloud copy of both working trees, the audit script's file rules minus the private
+  terms list):** Athenaeum 0 findings; Pyrotech 6 lines naming the local development-notes file (M2 decision-log and
+  plan entries), classified as attribution wording defects (documentation) and reworded. The device audit
+  (`audit-public.ps1`, which also checks private terms and every commit) remains the gate before a push; earlier commits
+  of those Pyrotech lines stay in its history unless the maintainer chooses to rewrite it.
